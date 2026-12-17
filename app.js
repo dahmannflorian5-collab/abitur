@@ -112,13 +112,19 @@ function login(msg){
     if(error){$('#er').textContent='Anmeldung fehlgeschlagen: '+error.message;return}
     await boot();};
 }
+const cdText=p=>{if(!p||!p.von)return null;const t=new Date(p.von+'T08:00:00+01:00').getTime()-Date.now();const t2=p.bis?new Date(p.bis+'T16:00:00+02:00').getTime()-Date.now():t;
+  if(t2<0)return {big:'Prüfung vorbei',small:''};
+  const ab=t<0&&p.bis;const ms=ab?t2:t;const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  return {big:`${d} Tage ${h} Std ${m} Min`,small:ab?'bis zum Ende des Zeitraums':(p.bis?'bis zum Beginn des Zeitraums':'bis zur Prüfung (ab 08:00 Uhr)')}};
+const cdHTML=(p,cls)=>{if(!p)return'';const c=cdText(p);return `<div class="cd ${cls||''}" ${p.von?`data-cd="${p.von}|${p.bis||''}"`:''}>${c?`<b>${c.big}</b><span>${esc(c.small)}</span>`:`<b>${esc(p.txt)}</b>`}${c?`<small>${esc(p.txt)}</small>`:''}</div>`};
+setInterval(()=>{document.querySelectorAll('[data-cd]').forEach(e=>{const [v,b]=e.dataset.cd.split('|');const c=cdText({von:v,bis:b||undefined});if(c){e.querySelector('b').textContent=c.big;e.querySelector('span').textContent=c.small}})},30000);
 async function viewHome(){
   FACH=FACH.length?FACH:await getJSON('data/faecher.json');
   app.innerHTML=`<section class="hero"><h1>Road to Abitur</h1><p class="lead">Wähle ein Prüfungsfach. Wirtschaft, Deutsch und Mathe sind aufgebaut, Englisch und Chemie folgen.</p></section>
   <div class="grid fgrid">${FACH.map(f=>`<${f.aktiv?'a':'div'} class="card ${f.aktiv?'':'off'}" style="--c:${f.farbe}" ${f.aktiv?`href="${href('f',f.id)}"`:''}>
     ${f.aktiv?'':'<span class="pill soon">in Vorbereitung</span>'}
     <div class="ic">${esc(f.name.slice(0,2))}</div><h3>${esc(f.name)}</h3><p>${esc(f.sub)}</p>
-    <div class="foot"><span>${esc(f.art)}</span></div></${f.aktiv?'a':'div'}>`).join('')}</div>`;
+    ${cdHTML(f.pruefung,'sm')}<div class="foot"><span>${esc(f.art)}</span></div></${f.aktiv?'a':'div'}>`).join('')}</div>`;
 }
 async function viewFach(id){
   const d=await loadFach(id);await loadState(id);
@@ -126,7 +132,7 @@ async function viewFach(id){
   const amp={neu:0,rot:0,gelb:0,gruen:0};
   d.lbs.forEach(l=>l.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>amp[S.ampel[`${l.n}.${bi}.${ii}`]||'neu']++)));
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › ${esc(f.name)}</div>
-  <h1>${esc(f.name)}</h1><p class="lead">${d.intro?esc(d.intro):`${esc(f.sub)}. Sechs Lernbereiche, ${d.T.length} Aufgaben aus den Abiturprüfungen ${Object.keys(d.pdfs)[0]} bis 2024-25.`}</p>
+  ${cdHTML(f.pruefung,'tr')}<h1>${esc(f.name)}</h1><p class="lead">${d.intro?esc(d.intro):`${esc(f.sub)}. Sechs Lernbereiche, ${d.T.length} Aufgaben aus den Abiturprüfungen ${Object.keys(d.pdfs)[0]} bis 2024-25.`}</p>
   <h2>${esc(d.lbword||'Lernbereiche')}</h2>
   <div class="grid">${d.lbs.map(l=>{const s=stats(d,l.n);return `<a class="card" style="--c:${l.col}" href="${href('f',id,'lb',l.n)}"><div class="ic">LB ${l.n}</div><h3>${esc(l.title)}</h3><p>${l.blocks.length} Themenblöcke, ${l.note?esc(l.note):`kam in ${l.b} von 30 langen Aufgaben vor`}</p><div class="bar"><b style="width:${s.pct}%"></b></div><div class="foot"><span>${s.n} Aufgaben</span><span>${s.done} gelöst</span></div></a>`}).join('')}</div>
   <h2>Extras</h2>

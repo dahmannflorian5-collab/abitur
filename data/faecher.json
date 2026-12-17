@@ -5,7 +5,11 @@
     "sub": "Volks- und Betriebswirtschaftslehre, Leistungskurs",
     "art": "Schriftlich",
     "farbe": "#4f8cff",
-    "aktiv": true
+    "aktiv": true,
+    "pruefung": {
+      "von": "2027-04-23",
+      "txt": "Schriftlich am Fr 23.04.2027"
+    }
   },
   {
     "id": "deutsch",
@@ -13,7 +17,11 @@
     "sub": "Grundkurs: Interpretation, Erörterung, Materialgestütztes Schreiben",
     "art": "Schriftlich",
     "farbe": "#e0693f",
-    "aktiv": true
+    "aktiv": true,
+    "pruefung": {
+      "von": "2027-04-27",
+      "txt": "Schriftlich am Di 27.04.2027"
+    }
   },
   {
     "id": "mathe",
@@ -21,7 +29,11 @@
     "sub": "Leistungskurs: Analysis, Vektorgeometrie, Stochastik",
     "art": "Schriftlich",
     "farbe": "#18b79a",
-    "aktiv": true
+    "aktiv": true,
+    "pruefung": {
+      "von": "2027-05-05",
+      "txt": "Schriftlich am Mi 05.05.2027"
+    }
   },
   {
     "id": "englisch",
@@ -29,7 +41,12 @@
     "sub": "Mündliche Prüfung",
     "art": "Mündlich",
     "farbe": "#9a6bff",
-    "aktiv": false
+    "aktiv": false,
+    "pruefung": {
+      "von": "2027-05-10",
+      "bis": "2027-05-21",
+      "txt": "Mündlich zwischen 10.05. und 21.05.2027"
+    }
   },
   {
     "id": "chemie",
@@ -37,6 +54,11 @@
     "sub": "Fünftes Prüfungsfach, mündlich",
     "art": "Mündlich",
     "farbe": "#e5a82b",
-    "aktiv": false
+    "aktiv": false,
+    "pruefung": {
+      "von": "2027-05-10",
+      "bis": "2027-05-21",
+      "txt": "Mündlich zwischen 10.05. und 21.05.2027"
+    }
   }
 ]
