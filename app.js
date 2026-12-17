@@ -21,6 +21,7 @@ async function loadFach(id){
   if(D[id])return D[id];
   const d=await getJSON('data/'+id+'.json');
   try{d.att=await getJSON('data/anhang-'+id+'.json')}catch(e){d.att={}}
+  try{d.ref=await getJSON('data/nachschlagen-'+id+'.json')}catch(e){d.ref=null}
   d.T=d.tasks.filter(t=>t.part!=='M');
   d.byId=Object.fromEntries(d.tasks.map(t=>[t.id,t]));
   d.lbOf=t=>[...new Set((t.blocks||[]).map(b=>b[0]))];
@@ -182,6 +183,18 @@ async function viewAlle(id){
   <input id="sq" type="search" placeholder="Suchen, zum Beispiel Gewinnschwelle" value="${esc(F.q)}" style="margin:12px 0">${filterBar(d,true)}<div id="tl">${listHTML(d,d.T,S.eigene)}</div>`;
   $('#sq').oninput=e=>{F.q=e.target.value;$('#tl').innerHTML=listHTML(d,d.T,S.eigene)};
 }
+function nachHTML(d,t){
+  const r=d.ref;if(!r)return'';
+  const m=d.byId[t.main];const txt=t.text+' '+(m&&m.text||'');
+  const hit=r.gesetze.filter(g=>new RegExp(g.kw,'i').test(txt));
+  const chip=g=>`<a class="chip" target="_blank" rel="noopener" href="${esc(g.u)}" title="${esc(g.n)}">${esc(g.k)} <span style="color:var(--mut)">${esc(g.n)}</span></a>`;
+  const rest=r.gesetze.filter(g=>!hit.includes(g));
+  return `<div class="panel anh"><h3>Zum Nachschlagen</h3>
+  <div class="row" style="margin:8px 0"><a class="btn pri" target="_blank" rel="noopener" href="${esc(r.formel.f)}">Formelsammlung öffnen</a><a class="btn ghost" href="${esc(r.formel.f)}" download="Formelsammlung Wirtschaft.pdf">herunterladen</a></div>
+  <p class="anl" style="margin-top:2px">${esc(r.formel.l)}</p>
+  ${hit.length?`<p class="anl"><b>Passende Gesetze zu dieser Aufgabe</b> (nach Stichwörtern im Aufgabentext, also nur ein Vorschlag):</p><div class="chips">${hit.map(chip).join('')}</div>`:''}
+  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut);font-size:13.5px">Alle Gesetze</summary><div class="chips" style="margin-top:8px">${rest.map(chip).join('')}<a class="chip" target="_blank" rel="noopener" href="${esc(r.portal)}">Weitere Gesetze auf gesetze-im-internet.de</a></div></details></div>`;
+}
 function anhangHTML(d,t){
   const a=(d.att||{})[t.id];if(!a)return'';
   const nm=(x,y)=>`${x} ${t.y}`.replace(/[\\/:*?"<>|]/g,'')+'.pdf';
@@ -201,6 +214,7 @@ async function viewTask(id,tid){
   ${m&&m.text&&m.id!==t.id?`<details class="aus"${m.text.length<1100?' open':''}><summary>Ausgangslage der Gesamtaufgabe</summary><div class="ft" style="margin-top:8px">${fmtText(m.text)}</div></details>`:''}
   <div class="panel"><div class="ft">${fmtText(t.text)}</div>${t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   ${anhangHTML(d,t)}
+  ${nachHTML(d,t)}
   <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a><button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${t.be*MIN_PRO_BE*60}">${t.be*MIN_PRO_BE}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
   <h2>Notizen</h2><div class="panel"><textarea id="tn" data-id="${esc(t.id)}" placeholder="Eigener Ansatz, Fehler, Merksätze">${esc(p.note||'')}</textarea></div>

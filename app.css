@@ -133,3 +133,4 @@ label.f{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
 @media(max-width:560px){.top{gap:8px;padding:10px 12px}.top .btn{padding:8px 10px;font-size:13px}.brand{font-size:15px}}
 
 .anh h3{margin:0 0 6px;font-size:15px}.anh .anl{margin:12px 0 6px;font-size:14px;color:var(--mut)}.anh .anl b{color:var(--tx,inherit)}
+.anh .chip{text-decoration:none}.anh .chip:hover{color:var(--tx,#fff);border-color:var(--mut)}
