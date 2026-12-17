@@ -185,10 +185,10 @@ async function viewTask(id,tid){
   const d=await loadFach(id);await loadState(id);const t=d.byId[tid];if(!t)return await viewFach(id);
   const m=d.byId[t.main];const p=pr(t.id);const lbs=d.lbOf(t);const c=(d.lb(lbs[0])||{}).col||'#6a8dff';
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',id)}">${esc(d.name)}</a> › ${lbs.map(n=>`<a href="${href('f',id,'lb',n)}">LB ${n}</a>`).join(', ')} › ${esc(t.y)} ${esc(taskLabel(t))}</div>
-  <h1 style="font-size:clamp(22px,4vw,32px)">${esc(taskTitle(d,t))}</h1>
+  <h1 style="font-size:clamp(22px,4vw,32px)">${esc(t.part==='A'||!(m&&m.title)?taskTitle(d,t):taskLabel(t)+' · '+m.title)}</h1>
   <div class="row" style="margin:10px 0 16px"><span class="pill">${esc(t.y)}</span><span class="pill">${t.part==='A'?'Teil A':'Teil B'} · ${esc(taskLabel(t))}</span><span class="pill">${t.be} BE</span><span class="pill">Richtzeit ${dur(t.be)}</span>${(t.blocks||[]).map(([l,b])=>`<a class="pill c" style="--c:${d.lb(l).col};text-decoration:none" href="${href('f',id,'lb',l)}">LB ${l} · ${esc(d.lb(l).blocks[b].name)}</a>`).join('')}</div>
-  ${m&&m.text?`<details class="aus"><summary>Ausgangslage der Gesamtaufgabe</summary><div class="txt" style="margin-top:8px">${esc(m.text)}</div></details>`:''}
-  <div class="panel"><div class="txt">${esc(t.text)}</div>${t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
+  ${m&&m.text&&m.id!==t.id?`<details class="aus"${m.text.length<1100?' open':''}><summary>Ausgangslage der Gesamtaufgabe</summary><div class="ft" style="margin-top:8px">${fmtText(m.text)}</div></details>`:''}
+  <div class="panel"><div class="ft">${fmtText(t.text)}</div>${t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a><button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${t.be*MIN_PRO_BE*60}">${t.be*MIN_PRO_BE}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
   <h2>Notizen</h2><div class="panel"><textarea id="tn" data-id="${esc(t.id)}" placeholder="Eigener Ansatz, Fehler, Merksätze">${esc(p.note||'')}</textarea></div>
