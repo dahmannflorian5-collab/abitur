@@ -1,0 +1,860 @@
+{
+ "id": "deutsch",
+ "name": "Deutsch",
+ "lbs": [
+  {
+   "n": 1,
+   "title": "Pragmatische Texte: Analyse und Erörterung",
+   "col": "#4f8cff",
+   "b": 5,
+   "note": "5 Aufgaben aus 5 Prüfungen",
+   "sub": "Sachtext zusammenfassen, Argumentation und Sprache analysieren, dann erörtern.",
+   "blocks": [
+    {
+     "name": "Text zusammenfassen",
+     "items": [
+      {
+       "n": "Gedanklicher Aufbau",
+       "t": "Thema, These, Argumentationsschritte in eigenen Worten, Präsens, indirekte Rede",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Position der Autorin oder des Autors",
+       "t": "Intention und Textfunktion benennen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Argumentation und Sprache analysieren",
+     "items": [
+      {
+       "n": "Argumentationsstruktur",
+       "t": "Behauptung, Begründung, Beispiel, Gegenargument",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Sprachliche Mittel und Wirkung",
+       "t": "Satzbau, Wortwahl, rhetorische Figuren, Leseransprache",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Erörterung",
+     "items": [
+      {
+       "n": "Aufbau der Erörterung",
+       "t": "Einleitung, Argumente nach Gewicht, Gegenposition, begründetes Fazit",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Eigenes Wissen einbinden",
+       "t": "Beispiele, Unterrichtswissen zu Sprache, Kommunikation und Medien",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Lyrik: Interpretation und Gedichtvergleich",
+   "col": "#9a6bff",
+   "b": 3,
+   "note": "4 Aufgaben aus 3 Prüfungen",
+   "sub": "Einzelinterpretation und Vergleich zweier Gedichte, auch aus verschiedenen Epochen.",
+   "blocks": [
+    {
+     "name": "Einzelinterpretation",
+     "items": [
+      {
+       "n": "Aufbau einer Gedichtinterpretation",
+       "t": "Einleitung, Inhalt, formale und sprachliche Gestaltung, Deutung, Schluss",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Form und Sprache",
+       "t": "Strophe, Vers, Reim, Metrum, Bilder, Klang",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Gedichtvergleich",
+     "items": [
+      {
+       "n": "Vergleichsaspekte",
+       "t": "Thema oder Motiv, Sprecherhaltung, Form, Epoche",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Aufbau des Vergleichs",
+       "t": "aspektorientiert oder textweise, Überleitungen, Gesamtfazit",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Epochenwissen",
+     "items": [
+      {
+       "n": "Epochen im Überblick",
+       "t": "Barock bis Gegenwart, typische Motive und Formen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Epik: Kurzprosa und Erzählung",
+   "col": "#e0693f",
+   "b": 5,
+   "note": "5 Aufgaben aus 5 Prüfungen",
+   "sub": "Parabeln, Kurzgeschichten und Erzählungen ohne Pflichtlektüre.",
+   "blocks": [
+    {
+     "name": "Kurzepik",
+     "items": [
+      {
+       "n": "Merkmale von Kurzprosa und Parabel",
+       "t": "Offener Schluss, Typisierung, Bildebene und Sachebene",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Interpretationsaufbau",
+       "t": "Inhalt, Erzählweise, Sprache, Deutung",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Erzählung",
+     "items": [
+      {
+       "n": "Figurendarstellung",
+       "t": "Charakterisierung, Verhältnis der Figuren, Entwicklung",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Erzähltechnik",
+       "t": "Erzählperspektive, Zeitgestaltung, Raum, Redewiedergabe",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Pflichtlektüre: Textauszug und Erörterung",
+   "col": "#18b79a",
+   "b": 7,
+   "note": "7 Aufgaben aus 7 Prüfungen",
+   "sub": "Zweiteilig: Auszug interpretieren (ca. 60 %), dann mit Gesamtwerk erörtern (ca. 40 %). Gültig 2027: Der Trafikant, Heimsuchung, Der zerbrochene Krug.",
+   "blocks": [
+    {
+     "name": "Drama",
+     "items": [
+      {
+       "n": "Dramenszene interpretieren",
+       "t": "Stellung im Drama, Dialog, Redeanteile, Sprechweise, Konflikt",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Der zerbrochene Krug",
+       "t": "Handlung, Figuren, analytisches Drama, Gerichtssituation",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Roman und Erzählung",
+     "items": [
+      {
+       "n": "Der Trafikant",
+       "t": "Franz Huchel, Otto Trsnjek, Freud, Anezka, Handlung und Zeitgeschichte",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Heimsuchung",
+       "t": "Aufbau, Figuren, Haus am See, Zeitebenen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Erörterung mit Gesamtwerk",
+     "items": [
+      {
+       "n": "Zitat oder Aussage erörtern",
+       "t": "These aus der Aufgabe prüfen, Beispiele aus dem ganzen Werk, eigene Stellungnahme",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Materialgestütztes Schreiben",
+   "col": "#e5a82b",
+   "b": 4,
+   "note": "4 Aufgaben aus 4 Prüfungen",
+   "sub": "Eigenen Text aus mehreren Materialien verfassen, ohne die Materialien nachzuerzählen.",
+   "blocks": [
+    {
+     "name": "Argumentierender Text",
+     "items": [
+      {
+       "n": "Kommentar und Stellungnahme",
+       "t": "These, Argumente aus Materialien, eigene Erfahrung, Schluss",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Adressat und Textsorte",
+       "t": "Schülerzeitung, Homepage, Leserbrief, Überschrift",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Informierender Text",
+     "items": [
+      {
+       "n": "Vortrag und Bericht",
+       "t": "Sachlich, gegliedert, Adressat und Anlass beachten",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Titel und Aufbau",
+       "t": "Einstieg, Hauptteil, Schluss",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Umgang mit Materialien",
+     "items": [
+      {
+       "n": "Materialien auswerten",
+       "t": "Auswahl, Verknüpfung, Zitieren und Quellenangabe",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Eigene Gedanken ergänzen",
+       "t": "Material nicht abschreiben, Wissen und Beispiele einbringen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rahmen": [
+  [
+   "Termine 2027",
+   "schriftlich Di 27.04.2027 (Nachtermin 24.05.2027), Vorabi Do 04.02.2027; mündlich 10.05. bis 21.05.2027"
+  ],
+  [
+   "Schriftliche Prüfung",
+   "240 Minuten plus 15 Minuten Einlesezeit. Vier Aufgaben zur Auswahl, bearbeitet wird eine."
+  ],
+  [
+   "Hilfsmittel",
+   "Wörterbuch der deutschen Rechtschreibung, unkommentierte Textausgabe der Pflichtlektüre"
+  ],
+  [
+   "Aufgabenformate",
+   "Materialgestütztes Schreiben (informierend und argumentierend), Textanalyse mit Erörterung, Interpretation Lyrik, Lyrikvergleich, Kurzepik, Epik und Drama (Pflichtlektüre), literarische Erörterung; Mischformen sind möglich"
+  ],
+  [
+   "Pflichtlektüre Grundkurs",
+   "Epik: Der Trafikant (Seethaler), Heimsuchung (Erpenbeck). Drama: Der zerbrochene Krug (Kleist). In älteren Prüfungen standen andere Werke, die Aufgabenform bleibt übertragbar."
+  ],
+  [
+   "Themenfelder",
+   "Sprache (Sprachwandel, Gegenwartssprache), Kommunikation, Medien, Epochenwissen; Stoff der letzten vier Halbjahre plus Grundwissen Klasse 11"
+  ],
+  [
+   "Mündliche Prüfung",
+   "20 Minuten Vorbereitung, 15 Minuten Präsentation, 15 Minuten Prüfungsgespräch"
+  ]
+ ],
+ "tasks": [
+  {
+   "id": "2019-20|1",
+   "y": "2019-20",
+   "part": "S",
+   "label": "1",
+   "ttl": "Kommentar: Bedeutung von Lyrik heute",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "Die Schülerzeitung Ihrer Schule plant ein Sonderheft zum Thema „LYRIK aktuell“.\n Verfassen Sie als Schülerredakteur/in einen Kommentar, in dem Sie sich zur Bedeutung von lyrischen Texten in der Gegenwart positionieren.\n Für Ihre Argumentation stehen Ihnen die Materialien 1 bis 7 zur Verfügung. Beziehen\n Sie darüber hinaus eigene Erfahrungen und eigenes Wissen ein. Wählen Sie eine geeignete Überschrift.\n Zitate aus den Materialien werden dem Stil eines Kommentars entsprechend ohne\n Zeilenangabe nur unter Nennung des Autors und ggf. des Titels angeführt.\n Ihr Kommentar sollte etwa 700 Wörter umfassen.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|2",
+   "y": "2019-20",
+   "part": "I",
+   "label": "2",
+   "ttl": "Interpretation: Erich Fried, Großes Schauspiel",
+   "be": 100,
+   "min": 240,
+   "page": 8,
+   "text": "Interpretieren Sie den vorliegenden Text.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|3",
+   "y": "2019-20",
+   "part": "P",
+   "label": "3",
+   "ttl": "Goethe, Iphigenie auf Tauris: Dramenauszug und Erörterung",
+   "be": 100,
+   "min": 240,
+   "page": 9,
+   "text": "Interpretieren Sie den vorliegenden Dramenauszug. Berücksichtigen Sie insbesondere die Argumente von Pylades und Iphigenie und zeigen Sie, wie die sprachlichstilistische Gestaltung die Aussagen der Figuren stützt.\n Setzen Sie sich ausgehend vom Text und über diesen hinaus mit der Frage auseinander, ob ein guter Zweck den Einsatz von moralisch bedenklichen Mitteln rechtfertigt.\n Der Schwerpunkt der Bearbeitung liegt auf dem ersten Aufgabenteil.\n\nTextgrundlage: Johann Wolfgang von Goethe: Iphigenie auf Tauris. Hamburger Lesehefte Verlag, Husum/Nordsee, 2017, S. 43 f.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|1",
+   "y": "2020-21",
+   "part": "S",
+   "label": "1",
+   "ttl": "Kommentar: Freundschaft und soziale Netzwerke",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "Sie haben in den letzten Ausgaben der Schülerzeitung Ihrer Schule verschiedene Beiträge zum Thema „Freundschaft in Zeiten der Digitalisierung“ veröffentlicht. Nun möchten Sie diese Beitragsreihe abschließen.\n Verfassen Sie dazu einen Kommentar, in dem Sie die Frage diskutieren, ob die Qualität und Quantität von Freundschaften heutzutage durch die Nutzung sozialer Netzwerke beeinflusst werden.\n Nutzen Sie die folgenden Materialien (M 1 bis M 6) für Ihre Argumentation und beziehen Sie eigene Erfahrungen sowie eigenes Wissen ein. Wählen Sie eine geeignete\n Überschrift.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|2",
+   "y": "2020-21",
+   "part": "I",
+   "label": "2",
+   "ttl": "Gedichtvergleich: Lenau, Abschied und Herrmann-Neiße",
+   "be": 100,
+   "min": 240,
+   "page": 9,
+   "text": "Interpretieren Sie das Gedicht „Abschied“ von Nikolaus Lenau.\n Vergleichen Sie es mit dem Gedicht von Max Herrmann-Neiße hinsichtlich der Erfahrungen im Heimatland und in der Fremde. Berücksichtigen Sie auch die formale und sprachliche Gestaltung.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|3",
+   "y": "2020-21",
+   "part": "P",
+   "label": "3",
+   "ttl": "Lenz, Schweigeminute: Textauszug und Autorenaussage",
+   "be": 100,
+   "min": 240,
+   "page": 11,
+   "text": "Interpretieren Sie den nachfolgenden Textauszug unter dem besonderen Aspekt des\n Verhaltens der Protagonisten.\n In einem Interview nach dem Erscheinen der Novelle äußert sich der Autor Siegfried\n Lenz folgendermaßen: „Und in der Schweigeminute verliebt sich sogar ein Schüler in eine Lehrerin. Das besondere Problem besteht also darin, dass die Autorität der Lehrerin für den liebenden\n Schüler zum Problem werden muss.“ 1\n Setzen Sie sich ausgehend vom Textauszug und darüber hinaus mit dieser Aussage auseinander.\n\nTextgrundlage: Siegfried Lenz: Schweigeminute. Novelle. Deutscher Taschenbuch Verlag, München 2018, 12. Auflage, S. 30 – 34\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|1",
+   "y": "2021-22",
+   "part": "E",
+   "label": "1",
+   "ttl": "Texterörterung: Leichte Sprache (Sandra Kegel)",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "Analysieren Sie, wie die Autorin ihre Position argumentativ entwickelt. Berücksichtigen\n Sie dabei die sprachlich-stilistische Gestaltung des Textes.\n Beurteilen Sie ausgehend von der Textvorlage mögliche Auswirkungen der „Leichten\n Sprache“ auf schriftliche und mündliche Kommunikationsprozesse.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|2",
+   "y": "2021-22",
+   "part": "I",
+   "label": "2",
+   "ttl": "Interpretation: Zoë Jenny, Der Flug des Kondors",
+   "be": 100,
+   "min": 240,
+   "page": 5,
+   "text": "Interpretieren Sie den Text „Der Flug des Kondors“ von Zoë Jenny. Berücksichtigen\n Sie dabei besonders, wie das Verhältnis der Figuren zueinander erzählerisch dargestellt wird.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|3",
+   "y": "2021-22",
+   "part": "P",
+   "label": "3",
+   "ttl": "Hoffmann, Das Fräulein von Scuderi: Auszug und Zitat",
+   "be": 100,
+   "min": 240,
+   "page": 7,
+   "text": "Interpretieren Sie den vorliegenden Auszug aus Hoffmanns Kriminalerzählung. Achten\n Sie dabei besonders auf das taktische Verhalten der Gesprächspartner.\n Setzen Sie sich ausgehend von folgendem Zitat kritisch mit der Gestaltung der Titelfigur in Hoffmanns Werk auseinander: „Hoffmann hat mit der Scuderi das Bild einer idealen Anwältin des Rechts entworfen.“\n Klaus Kanzog: E.T.A. Hoffmanns Erzählung „Das Fräulein von Scuderi“ als Kriminalgeschichte. In: Mitteilungen der\n E.T.A. Hoffmann-Gesellschaft, Bamberg 1964, Heft 11, S. 5\n Der Schwerpunkt der Bearbeitung liegt auf der ersten Teilaufgabe.\n\nTextgrundlage: E. T. A. Hoffmann: Das Fräulein von Scuderi. Hamburger Lesehefte Verlag, Husum 2019, 57. Heft, S. 56 – 58\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|1",
+   "y": "2022-23",
+   "part": "E",
+   "label": "1",
+   "ttl": "Texterörterung: Dialekt (Maria Rossbauer, Host mi?)",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "1. Analysieren Sie, wie die Autorin ihre Position argumentativ entwickelt. Berücksichtigen Sie dabei die sprachlich-stilistische Gestaltung des Textes. (ca. 40 %)\n 2. Erörtern Sie ausgehend vom Text und auf Basis eigener Erkenntnisse die Vor- und\n Nachteile einer dialektal gefärbten Sprache. (ca. 60 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|2",
+   "y": "2022-23",
+   "part": "I",
+   "label": "2",
+   "ttl": "Gedichtvergleich: Storm, Gedenkst du noch? und Johansen, Heimat",
+   "be": 100,
+   "min": 240,
+   "page": 5,
+   "text": "1. Interpretieren Sie das Gedicht „Gedenkst du noch?“ von Theodor Storm. (ca. 60 %)\n 2. Vergleichen Sie das Gedicht „Gedenkst du noch?“ von Theodor Storm mit dem\n Gedicht „Heimat“ von Hanna Johansen. Berücksichtigen Sie dabei sowohl inhaltliche als auch sprachliche und formale Aspekte. (ca. 40 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|3",
+   "y": "2022-23",
+   "part": "I",
+   "label": "3",
+   "ttl": "Interpretation: Brockes, Ein alter umgeweheter Kirsch-Baum",
+   "be": 100,
+   "min": 240,
+   "page": 7,
+   "text": "Interpretieren Sie das Gedicht „Ein alter umgeweheter Kirsch-Baum.“ von Barthold\n Heinrich Brockes unter besonderer Berücksichtigung der Symbolik der Naturerscheinung.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|4",
+   "y": "2022-23",
+   "part": "P",
+   "label": "4",
+   "ttl": "Schiller, Die Jungfrau von Orleans: Dramenauszug (Thibaut)",
+   "be": 100,
+   "min": 240,
+   "page": 9,
+   "text": "1. Interpretieren Sie den vorliegenden Dramenauszug. Achten Sie besonders auf die\n Argumentation von Thibaut und die Reaktionen der anderen Figuren. (ca. 60%)\n 2. „Im Namen Gottes frag ich dich. Schweigst du aus dem Gefühl der Unschuld oder\n Schuld?“, fragt der Erzbischof Johanna (V. 80 f.).\n Setzen Sie sich mit den Gründen für Johannas Schweigen auseinander. (ca. 40%)\n\nTextgrundlage: Friedrich von Schiller: Die Jungfrau von Orleans. Hamburger Lesehefte Verlag, Husum/Nordsee, 24. Heft, S. 95 – 97.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|1",
+   "y": "2023-24",
+   "part": "S",
+   "label": "1",
+   "ttl": "Kommentar: Leichte Sprache und Teilhabe",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "An Ihrer Schule findet ein fächerübergreifendes Projekt zum Thema „Teilhabe an der demokratischen Gesellschaft“ statt. Ihr Deutschkurs wird um Beiträge zum Thema der\n Teilhabe an der Kommunikation in politisch-gesellschaftlichen Zusammenhängen gebeten. Die Beiträge sollen auf der Schulhomepage veröffentlicht werden.\n Verfassen Sie deshalb einen Kommentar zu der Frage, ob und inwiefern die Verwendung Leichter Sprache eine umfassende Teilhabe an der Kommunikation im öffentlichen Raum ermöglicht.\n Nutzen Sie dazu die folgenden Materialien 1 bis 6 und beziehen Sie unterrichtliches\n Wissen und eigene Erfahrungen ein.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|2",
+   "y": "2023-24",
+   "part": "E",
+   "label": "2",
+   "ttl": "Erörterung: Macht der nonverbalen Kommunikation",
+   "be": 100,
+   "min": 240,
+   "page": 9,
+   "text": "1. Fassen Sie den gedanklichen Aufbau des Textes zusammen und stellen Sie die\n Position der Autorinnen dar. (ca. 40 %)\n 2. Erörtern Sie die von den Autorinnen beschriebene „Macht der nonverbalen Kommunikation“ im Umgang miteinander. Beziehen Sie dabei Ihr Unterrichtswissen zu\n Grundlagen der Kommunikation ein. (ca. 60 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|3",
+   "y": "2023-24",
+   "part": "I",
+   "label": "3",
+   "ttl": "Interpretation: Kunert, Vorstellung (Parabel)",
+   "be": 100,
+   "min": 240,
+   "page": 12,
+   "text": "Interpretieren Sie die Parabel „Vorstellung“ von Günter Kunert.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|4",
+   "y": "2023-24",
+   "part": "P",
+   "label": "4",
+   "ttl": "Lenz, Schweigeminute: Textauszug und Erinnerungsarbeit (Assmann)",
+   "be": 100,
+   "min": 240,
+   "page": 13,
+   "text": "1. Interpretieren Sie den vorliegenden Textauszug. Gehen Sie dabei besonders auf die erzählerische und sprachliche Gestaltung des Textes ein. (ca. 60 %)\n 2. Setzen Sie sich vor dem Hintergrund der Erinnerungsarbeit Christians mit der folgenden Aussage von Aleida Assmann auseinander. Beziehen Sie das Gesamtwerk in Ihre Überlegungen ein. (ca. 40 %)\n\nTextgrundlage: Siegfried Lenz: Schweigeminute, dtv Hoffmann und Campe, 13. Auflage 2019, S. 66 – 70\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|1",
+   "y": "2024-25",
+   "part": "S",
+   "label": "1",
+   "ttl": "Informierender Vortrag über Memes",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "In einem Projekt zum Wandel der Kommunikation durch die sozialen Medien wurden von Schülerinnen und Schülern Memes erstellt. Diese sollen nun in einer multimedialen Ausstellung in der Schule präsentiert werden.\n Sie werden gebeten, für die Ausstellungseröffnung einen informierenden Vortrag zu halten, in dem Sie über Memes als Phänomene politisch-gesellschaftlicher Kommunikation informieren.\n Verfassen Sie diesen Vortragstext. Wählen Sie einen geeigneten Titel.\n Nutzen Sie dazu die folgenden Materialien 1 bis 6 und beziehen Sie eigene Erfahrungen und im Unterricht erworbenes Wissen ein.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     5,
+     1
+    ],
+    [
+     5,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|2",
+   "y": "2024-25",
+   "part": "E",
+   "label": "2",
+   "ttl": "Erörterung: Ulrich Schnabel, Nachrichtenkonsum",
+   "be": 100,
+   "min": 240,
+   "page": 9,
+   "text": "1. Analysieren Sie den Text von Ulrich Schnabel, indem Sie den gedanklichen Aufbau und die Intention des Autors herausarbeiten. (ca. 40 %)\n 2. Setzen Sie sich kritisch mit wesentlichen Argumenten des Autors auseinander.\n Beziehen Sie dabei eigene Erfahrungen in Bezug auf Ihren Nachrichtenkonsum ein. (ca. 60 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|3",
+   "y": "2024-25",
+   "part": "I",
+   "label": "3",
+   "ttl": "Interpretation: Ilma Rakusa, Durch Schnee",
+   "be": 100,
+   "min": 240,
+   "page": 12,
+   "text": "Interpretieren Sie den Kurzprosatext „Durch Schnee“ von Ilma Rakusa.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|4",
+   "y": "2024-25",
+   "part": "P",
+   "label": "4",
+   "ttl": "Juli Zeh, Corpus Delicti: Romanauszug und Kant-Zitat",
+   "be": 100,
+   "min": 240,
+   "page": 15,
+   "text": "1. Interpretieren Sie den vorliegenden Romanauszug unter besonderer Berücksichtigung des Verhaltens der Gesprächspartner. (ca. 60 %)\n 2. Setzen Sie sich ausgehend von der folgenden Aussage Kants mit den unterschiedlichen Motiven einzelner Romanfiguren auseinander, sich aus ihrer Unmündigkeit herauszuarbeiten: (ca. 40 %)\n\nTextgrundlage: Juli Zeh: Corpus Delicti. Ein Prozess. btb Verlag in der Verlagsgruppe Random House GmbH, München 2010, 16. Auflage, S. 173 – 176\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2025-26|1",
+   "y": "2025-26",
+   "part": "E",
+   "label": "1",
+   "ttl": "Erörterung: idealisierte Darstellungen in sozialen Netzwerken (Sophie Kobel)",
+   "be": 100,
+   "min": 240,
+   "page": 2,
+   "text": "1. Fassen Sie den gedanklichen Aufbau des Textes zusammen und erläutern Sie seine Intention. (ca. 40 %)\n 2. Erörtern Sie die Auswirkungen idealisierter Darstellungen in sozialen Netzwerken auf das einzelne Individuum sowie auf die Gesellschaft. (ca. 60 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2025-26|2",
+   "y": "2025-26",
+   "part": "I",
+   "label": "2",
+   "ttl": "Gedichtvergleich: Morgenstern, Auf dem Strome und Eichendorff, Auf offener See",
+   "be": 100,
+   "min": 240,
+   "page": 5,
+   "text": "1. Interpretieren Sie das Gedicht „Auf dem Strome“ von Christian Morgenstern. (ca. 60 %)\n 2. Vergleichen Sie das Gedicht „Auf dem Strome“ von Christian Morgenstern mit dem\n Gedicht „Auf offener See“ von Joseph von Eichendorff im Hinblick auf das Motiv des Unterwegsseins. Berücksichtigen Sie dabei sowohl inhaltliche als auch sprachliche und formale Aspekte. (ca. 40 %)\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2025-26|3",
+   "y": "2025-26",
+   "part": "I",
+   "label": "3",
+   "ttl": "Interpretation: Gabriele Wohmann, Der Mann hinter der Hecke",
+   "be": 100,
+   "min": 240,
+   "page": 7,
+   "text": "Interpretieren Sie die Erzählung „Der Mann hinter der Hecke“ von Gabriele Wohmann.\n Berücksichtigen Sie dabei insbesondere die Figurendarstellung sowie die erzählerische Gestaltung.\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2025-26|4",
+   "y": "2025-26",
+   "part": "P",
+   "label": "4",
+   "ttl": "Seethaler, Der Trafikant: Textauszug und Platthaus-Zitat",
+   "be": 100,
+   "min": 240,
+   "page": 10,
+   "text": "1. Interpretieren Sie den vorliegenden Textauszug aus Robert Seethalers Roman „Der Trafikant“. (ca. 60 %)\n 2. Setzen Sie sich ausgehend von Ihrer Interpretation und unter Einbeziehung des\n Gesamtwerkes mit folgender Äußerung des Feuilletonisten Andreas Platthaus auseinander: (ca. 40 %)\n\nTextgrundlage: Robert Seethaler: Der Trafikant. Roman. KEIN & ABER Pocket, Zürich-Berlin 2012, 44. Auflage, S. 198 – 202\n\nArbeitszeit: 240 Minuten, dazu 15 Minuten Einlesezeit. Es wird nur eine der Aufgaben bearbeitet.",
+   "blocks": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ]
+   ]
+  }
+ ],
+ "pdfs": {
+  "2019-20": "pdf/deutsch/2019-20.pdf",
+  "2020-21": "pdf/deutsch/2020-21.pdf",
+  "2021-22": "pdf/deutsch/2021-22.pdf",
+  "2022-23": "pdf/deutsch/2022-23.pdf",
+  "2023-24": "pdf/deutsch/2023-24.pdf",
+  "2024-25": "pdf/deutsch/2024-25.pdf",
+  "2025-26": "pdf/deutsch/2025-26.pdf"
+ },
+ "lsg": {
+  "2019-20": "pdf/deutsch/2019-20-erwartungshorizont.pdf",
+  "2020-21": "pdf/deutsch/2020-21-erwartungshorizont.pdf",
+  "2021-22": "pdf/deutsch/2021-22-erwartungshorizont.pdf",
+  "2022-23": "pdf/deutsch/2022-23-erwartungshorizont.pdf",
+  "2023-24": "pdf/deutsch/2023-24-erwartungshorizont.pdf",
+  "2024-25": "pdf/deutsch/2024-25-erwartungshorizont.pdf",
+  "2025-26": "pdf/deutsch/2025-26-erwartungshorizont.pdf"
+ },
+ "lsgname": "Erwartungshorizont",
+ "teile": [
+  [
+   "S",
+   "Schreiben"
+  ],
+  [
+   "E",
+   "Erörterung"
+  ],
+  [
+   "I",
+   "Interpretation"
+  ],
+  [
+   "P",
+   "Pflichtlektüre"
+  ]
+ ],
+ "intro": "Grundkurs Deutsch, schriftlich. 25 Aufgaben aus den Abiturprüfungen 2019-20 bis 2025-26, jeweils mit Erwartungshorizont. Der Aufgabentext zeigt die Aufgabenstellung, die Textvorlagen stehen im PDF.",
+ "pdfonly": false,
+ "lbword": "Aufgabentypen",
+ "unit": "min"
+}

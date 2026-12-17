@@ -1,0 +1,32 @@
+{
+ "formel": {
+  "f": "pdf/deutsch/ueberblick-2027.pdf",
+  "l": "Überblick zur Abiturprüfung Deutsch 2026/27 (Aufgabenformate, Pflichtlektüre, Termine). Dazu die Merkblätter unten.",
+  "dl": "Ueberblick Abitur Deutsch 2027.pdf",
+  "btn": "Überblick Abitur 2027 öffnen"
+ },
+ "gesetze": [],
+ "extra": [
+  {
+   "n": "Dramenszeneninterpretation",
+   "f": "pdf/deutsch/merk/dramenszeneninterpretation.pdf"
+  },
+  {
+   "n": "Interpretation Textauszug",
+   "f": "pdf/deutsch/merk/interpretation-textauszug.pdf"
+  },
+  {
+   "n": "Interpretation epischer Kurzformen",
+   "f": "pdf/deutsch/merk/interpretation-epischer-kurzformen.pdf"
+  },
+  {
+   "n": "Materialgestütztes Schreiben",
+   "f": "pdf/deutsch/merk/materialgestütztes-schreiben.pdf"
+  },
+  {
+   "n": "Textanalyse und Texterörterung",
+   "f": "pdf/deutsch/merk/textanalyse-und-texterörterung.pdf"
+  }
+ ],
+ "portal": ""
+}

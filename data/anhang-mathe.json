@@ -1,0 +1,653 @@
+{
+ "2015-16|A1": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 3
+  }
+ },
+ "2015-16|A2": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-a2.pdf",
+   "a": 3,
+   "b": 4
+  }
+ },
+ "2015-16|A3": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2015-16|A4": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2015-16|A5": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2015-16|B1": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 9
+  }
+ },
+ "2015-16|B2": {
+  "own": {
+   "f": "att/mathe/2015-16/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 12
+  }
+ },
+ "2016-17|A1": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2016-17|A2": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2016-17|A3": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2016-17|A4": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-a4.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2016-17|A5": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2016-17|B1": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 10
+  }
+ },
+ "2016-17|B2a": {
+  "own": {
+   "f": "att/mathe/2016-17/aufgabe-b2a.pdf",
+   "a": 11,
+   "b": 13
+  }
+ },
+ "2017-18|A1": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 3
+  }
+ },
+ "2017-18|A2": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a2.pdf",
+   "a": 3,
+   "b": 4
+  }
+ },
+ "2017-18|A3": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2017-18|A4": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a4.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2017-18|A5": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2017-18|A6": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2017-18|B1": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 9
+  }
+ },
+ "2017-18|B2": {
+  "own": {
+   "f": "att/mathe/2017-18/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 12
+  }
+ },
+ "2019-20|A1": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2019-20|A2": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2019-20|A3": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2019-20|A4": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a4.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2019-20|A5": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2019-20|A6": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-a6.pdf",
+   "a": 6,
+   "b": 7
+  }
+ },
+ "2019-20|B1": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-b1.pdf",
+   "a": 8,
+   "b": 10
+  }
+ },
+ "2019-20|B2": {
+  "own": {
+   "f": "att/mathe/2019-20/aufgabe-b2.pdf",
+   "a": 12,
+   "b": 14
+  }
+ },
+ "2019-20 Nachprüfung|A1": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2019-20 Nachprüfung|A2": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2019-20 Nachprüfung|A3": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2019-20 Nachprüfung|A4": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2019-20 Nachprüfung|A5": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2019-20 Nachprüfung|A6": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2019-20 Nachprüfung|B1": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 9
+  }
+ },
+ "2019-20 Nachprüfung|B2": {
+  "own": {
+   "f": "att/mathe/2019-20-nachpruefung/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 12
+  }
+ },
+ "2020-21|A1": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2020-21|A2": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2020-21|A3": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2020-21|A4": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2020-21|A5": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2020-21|A6": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2020-21|B1": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 9
+  }
+ },
+ "2020-21|B2": {
+  "own": {
+   "f": "att/mathe/2020-21/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 12
+  }
+ },
+ "2021-22|A1": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2021-22|A2": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2021-22|A3": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2021-22|A4": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2021-22|A5": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2021-22|A6": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2021-22|B1": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-b1.pdf",
+   "a": 8,
+   "b": 10
+  }
+ },
+ "2021-22|B2": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-b2.pdf",
+   "a": 11,
+   "b": 12
+  }
+ },
+ "2021-22|B3a": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-b3a.pdf",
+   "a": 13,
+   "b": 13
+  }
+ },
+ "2021-22|B3b": {
+  "own": {
+   "f": "att/mathe/2021-22/aufgabe-b3b.pdf",
+   "a": 14,
+   "b": 14
+  }
+ },
+ "2022-23|A1": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2022-23|A2": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2022-23|A3": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2022-23|A4": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2022-23|A5": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2022-23|A6": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2022-23|B1": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-b1.pdf",
+   "a": 7,
+   "b": 9
+  }
+ },
+ "2022-23|B2": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 10
+  }
+ },
+ "2022-23|B3a": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-b3a.pdf",
+   "a": 11,
+   "b": 11
+  }
+ },
+ "2022-23|B3b": {
+  "own": {
+   "f": "att/mathe/2022-23/aufgabe-b3b.pdf",
+   "a": 12,
+   "b": 12
+  }
+ },
+ "2023-24|A1": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 3
+  }
+ },
+ "2023-24|A2": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a2.pdf",
+   "a": 3,
+   "b": 4
+  }
+ },
+ "2023-24|A3": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2023-24|A4": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2023-24|A5": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2023-24|A6": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2023-24|A7": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a7.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2023-24|A8": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a8.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2023-24|A9": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a9.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2023-24|A10": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-a10.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2023-24|B1": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-b1.pdf",
+   "a": 8,
+   "b": 9
+  }
+ },
+ "2023-24|B2": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-b2.pdf",
+   "a": 10,
+   "b": 11
+  }
+ },
+ "2023-24|B3": {
+  "own": {
+   "f": "att/mathe/2023-24/aufgabe-b3.pdf",
+   "a": 12,
+   "b": 13
+  }
+ },
+ "2024-25|A1": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a1.pdf",
+   "a": 2,
+   "b": 4
+  }
+ },
+ "2024-25|A2": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a2.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2024-25|A3": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a3.pdf",
+   "a": 4,
+   "b": 4
+  }
+ },
+ "2024-25|A4": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a4.pdf",
+   "a": 4,
+   "b": 5
+  }
+ },
+ "2024-25|A5": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a5.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2024-25|A6": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a6.pdf",
+   "a": 5,
+   "b": 5
+  }
+ },
+ "2024-25|A7": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a7.pdf",
+   "a": 5,
+   "b": 6
+  }
+ },
+ "2024-25|A8": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a8.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2024-25|A9": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a9.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2024-25|A10": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-a10.pdf",
+   "a": 6,
+   "b": 6
+  }
+ },
+ "2024-25|B1": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-b1.pdf",
+   "a": 8,
+   "b": 10
+  },
+  "ws": [
+   {
+    "l": "Arbeitsblatt zu Aufgabe 1",
+    "f": "att/mathe/2024-25/arbeitsblatt-1.pdf",
+    "k": "Arbeitsblatt"
+   }
+  ]
+ },
+ "2024-25|B2": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-b2.pdf",
+   "a": 11,
+   "b": 11
+  }
+ },
+ "2024-25|B3": {
+  "own": {
+   "f": "att/mathe/2024-25/aufgabe-b3.pdf",
+   "a": 12,
+   "b": 13
+  }
+ }
+}

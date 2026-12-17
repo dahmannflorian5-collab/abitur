@@ -1,0 +1,2225 @@
+{
+ "id": "mathe",
+ "name": "Mathematik",
+ "lbs": [
+  {
+   "n": 1,
+   "title": "Analysis",
+   "col": "#4f8cff",
+   "b": 10,
+   "note": "kam in 10 von 10 Prüfungen vor",
+   "blocks": [
+    {
+     "name": "Funktionen untersuchen",
+     "items": [
+      {
+       "n": "Nullstellen, Symmetrie, Verhalten im Unendlichen",
+       "t": "Definitionsbereich, Grenzwerte, Asymptoten, e- und ln-Funktionen",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Graphen deuten",
+       "t": "Zusammenhang von f, f′ und f″ aus einer Zeichnung ablesen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Differenzialrechnung",
+     "items": [
+      {
+       "n": "Ableitungen und Ableitungsregeln",
+       "t": "Produkt-, Ketten-, Quotientenregel",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Extrem- und Wendepunkte",
+       "t": "notwendige und hinreichende Bedingung, Tangenten und Normalen",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Funktionsgleichungen bestimmen",
+       "t": "ganzrationale Funktionen aus Bedingungen aufstellen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Integralrechnung",
+     "items": [
+      {
+       "n": "Stammfunktion und bestimmtes Integral",
+       "t": "Hauptsatz, Flächeninhalt zwischen Graphen",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Mittelwert und Rotationsvolumen",
+       "t": "Anwendungen des Integrals",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Funktionenscharen und Parameter",
+     "items": [
+      {
+       "n": "Ortskurven und Scharen",
+       "t": "Parameter bestimmen, Kurvenscharen untersuchen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Änderungsraten im Sachzusammenhang",
+     "items": [
+      {
+       "n": "Modellieren",
+       "t": "Bestand, momentane Änderungsrate, Aussagen im Kontext begründen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Vektorgeometrie",
+   "col": "#18b79a",
+   "b": 10,
+   "note": "kam in 10 von 10 Prüfungen vor",
+   "blocks": [
+    {
+     "name": "Punkte, Vektoren, Geraden",
+     "items": [
+      {
+       "n": "Geradengleichung und Lage",
+       "t": "Parameterform, Punktprobe, Lage zweier Geraden",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Ebenen",
+     "items": [
+      {
+       "n": "Ebenengleichungen",
+       "t": "Parameter- und Koordinatenform, Spurpunkte",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Lagebeziehungen",
+       "t": "Gerade und Ebene, zwei Ebenen, Schnittgerade",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Winkel, Skalarprodukt und Abstände",
+     "items": [
+      {
+       "n": "Skalarprodukt und Winkel",
+       "t": "Orthogonalität, Schnittwinkel",
+       "tags": [],
+       "abi": []
+      },
+      {
+       "n": "Abstände",
+       "t": "Punkt zu Ebene, Punkt zu Gerade, Hesse-Form",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Körper und Flächen",
+     "items": [
+      {
+       "n": "Vierecke, Pyramiden, Quader",
+       "t": "Flächeninhalt, Volumen, Nachweis von Parallelogramm und Rechteck",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Stochastik",
+   "col": "#e5a82b",
+   "b": 10,
+   "note": "kam in 10 von 10 Prüfungen vor",
+   "blocks": [
+    {
+     "name": "Wahrscheinlichkeiten und Vierfeldertafel",
+     "items": [
+      {
+       "n": "Baumdiagramm und Vierfeldertafel",
+       "t": "Pfadregeln, Ereignisse, Gegenereignis",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Bedingte Wahrscheinlichkeit",
+     "items": [
+      {
+       "n": "Bedingte Wahrscheinlichkeit und Unabhängigkeit",
+       "t": "Satz von Bayes, Umkehrung des Baums",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Binomialverteilung",
+     "items": [
+      {
+       "n": "Binomialverteilung",
+       "t": "Bernoulli-Kette, kumulierte Wahrscheinlichkeit, Erwartungswert und Varianz",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Zufallsgrößen",
+     "items": [
+      {
+       "n": "Erwartungswert und Varianz",
+       "t": "Wahrscheinlichkeitsverteilung, Gewinnspiele, faires Spiel",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    },
+    {
+     "name": "Hypothesentest",
+     "items": [
+      {
+       "n": "Alternativ- und Signifikanztest",
+       "t": "Fehler 1. und 2. Art, Entscheidungsregel",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Matrizen",
+   "col": "#9a6bff",
+   "b": 3,
+   "note": "kam in 3 von 10 Prüfungen vor",
+   "blocks": [
+    {
+     "name": "Matrizenrechnung",
+     "items": [
+      {
+       "n": "Matrizen und Übergänge",
+       "t": "Summe, Produkt, schiefsymmetrisch, Übergangsmatrizen",
+       "tags": [],
+       "abi": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "rahmen": [
+  [
+   "Aufbau 2027",
+   "285 Minuten gesamt. Teil A 30 BE, 110 Minuten inklusive 15 Minuten Einlesezeit, Abgabe nach 110 Minuten, ohne Rechner. Teil B 70 BE mit Analysis, Vektorgeometrie und Stochastik"
+  ],
+  [
+   "Hilfsmittel Teil A",
+   "nur Zeichengeräte (Lineal, Geodreieck)"
+  ],
+  [
+   "Hilfsmittel Teil B",
+   "Formelsammlung, MMS (Casio ClassPad fx-CP400)"
+  ],
+  [
+   "Teil A",
+   "vier Pflichtaufgaben und eine Auswahl aus sechs Wahlaufgaben (seit 2023-24); in älteren Jahren fünf oder sechs feste Aufgaben, teils mit Matrizen"
+  ],
+  [
+   "Alte Prüfungen",
+   "Die Teil-B-Aufteilung wechselt: bis 2020-21 zwei Aufgaben (50 und 40 BE), ab 2021-22 drei Aufgaben (Analysis, Geometrie, Stochastik). Die BE-Angaben stehen bei jeder Aufgabe."
+  ]
+ ],
+ "tasks": [
+  {
+   "id": "2015-16|A1",
+   "y": "2015-16",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Ebenen, Winkel, Skalarprodukt und Abstände",
+   "be": 10,
+   "min": 35,
+   "page": 2,
+   "text": "genau eine Antwort richtig. Kreuzen Sie das jeweilige Feld an. waagerechte Tangente an der Stelle:\nWelches der folgenden bestimmten Integrale hat eine Maßzahl, die als Inhalt der Fläche zwischen dem Graphen der Funktion f und der x–Achse im angegebenen Intervall\nDie Ebene E mit der Gleichung\nBeim Eishockey-Toto wird auf die Spielausgänge der sieben Spiele eines Bundesligaspieltages getippt. Für jedes der sieben Spiele gibt es die Möglichkeiten:\n1 - Sieg der Heimmannschaft oder\nKreuzen Sie an, wie viel Möglichkeiten es gibt, einen Tippschein auszufüllen. und gelb entnommen. Diese Karten werden gemischt. Danach wird blind eine Karte\nKreuzen Sie die Wahrscheinlichkeit ( ) an.",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|A2",
+   "y": "2015-16",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 3,
+   "text": "Der Aufgabentext steht im PDF.",
+   "blocks": [
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|A3",
+   "y": "2015-16",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Betrachtet wird der abgebildete Würfel ABCDEFGH. Die Eckpunkte D, E, F und H dieses Würfels besitzen in einem kartesischen Koordinatensystem die folgenden\nZeichnen Sie in die Abbildung die Koordinatenachsen ein und bezeichnen Sie diese.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|A4",
+   "y": "2015-16",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Thomas möchte seine Treffergenauigkeit beim Boule-Spiel verbessern und übt dazu den Wurf auf eine 8 Meter entfernte gegnerische Kugel. Es wird angenommen, dass er bei jedem Wurf mit der gleichen Wahrscheinlichkeit trifft. Thomas stellt fest, dass seine\nWahrscheinlichkeit, bei zwei Würfen beide Male die gegnerische Kugel zu treffen, 36 %\nGeben Sie die Wahrscheinlichkeit an, mit der Thomas bei einem Wurf die gegnerische\nThomas wirft zweimal auf die gegnerische Kugel.\nBestimmen Sie die Wahrscheinlichkeit, mit der er genau einen Treffer erzielt.  (2 BE)\nThomas wirft dreimal auf die gegnerische Kugel.\nErmitteln Sie die Wahrscheinlichkeit, mit der er mindestens einmal trifft.  (2 BE)",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|A5",
+   "y": "2015-16",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Weisen Sie nach, dass für jeden Wert von die Tangente  durch die Gleichung\nFür jeden Wert von schließen die Tangente  und die beiden Koordinatenachsen\nErmitteln Sie den Flächeninhalt dieses Dreiecks in Abhängigkeit von .  (2 BE)\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  Agrarwissenschaft\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- nichtelektronisches zweisprachiges Wörterbuch für Schüler mit\n- Taschenrechner mit Computer-Algebra-System (CAS)\n- Eingeführte Tabellen- und Formelsammlung\nBemerkungen:  Dem Prüfungsteilnehmer werden im Teil B zwei Aufgaben vorgelegt.\nEr hat beide Aufgaben zu bearbeiten.\nZur Lösung jeder Aufgabe ist ein neuer Reinschriftbogen zu verDer Prüfungsteilnehmer ist verpflichtet, seinen Aufgabensatz umgehend auf Vollständigkeit zu prüfen und Abweichungen der Aufsicht führenden Lehrkraft anzuzeigen.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|B1",
+   "y": "2015-16",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Geben Sie den Definitionsbereich der Funktion an.",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Aufgabe 1 50 BE\nGeben Sie den Definitionsbereich der Funktion an.\nAlle Graphen von besitzen einen gemeinsamen Punkt P. Geben Sie dessen des Graphen der Funktion handelt. Begründen Sie Ihre Entscheidung.  (6 BE)\nGeben Sie die Wendepunkte des Graphen von  an und zeigen Sie, dass alle diese\nIm Intervall  begrenzt der Graph  Joch von  mit der Abszissenachse näherungsweise den halben äußeren Querschnitt einer Glocke\nAufhängung an einem Holz- oder Eisenjoch\nDer Graph der Funktion  mit begrenzt im angegebenen Intervall mit der Abszissenachse den zugehörigen halben\nDie Schulter der Glocke kann als 6,7 cm dicke Kreisscheibe des Durchmessers\nBestimmen Sie die Größe der Auflagefläche, wenn die Glocke für den späteren\nZeigen Sie, dass die Dicke des Glockenmantels an der Stelle  kleiner als 6 cm\nDie Dichte von Glockenbronze beträgt  .\nBestimmen Sie die Masse einer solchen Bronzeglocke mit Schulter. Geben Sie die\nZur Herstellung der Glocke fertigen die Glockenbauer einen Ziegelkern, auf dem eine\nLehmschicht aufgebracht wird. Mit Hilfe einer Schablone wird dann die innere Form der Glocke im Lehm mo",
+   "blocks": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2015-16|B2",
+   "y": "2015-16",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · Es wurde nach dem Entwurf des Architekten Daniel",
+   "be": 40,
+   "min": 76,
+   "page": 10,
+   "text": "Aufgabe 2 40 BE historische Museum in Dresden fertiggestellt.\nEs wurde nach dem Entwurf des Architekten Daniel\nIn den Abbildungen sind eine Ansicht aus Richtung des\nVorplatzes und eine Draufsicht des Gebäudes in Modellen dargestellt. (Quelle: model © Studio Daniel Libeskind)\nDer in der oberen Abbildung ersichtliche Keil, der zum\nVorplatz zeigt, wird durch drei ebene Flächen begrenzt.  y\nDabei liegt die linke Seitenfläche in der Ebene E, die  x rechte Seitenfläche in der Ebene F und die Dachfläche\nDer Vorplatz wird als x-y-Ebene und die Gebäudefront als y-z-Ebene betrachtet. Die Mitte der unteren Kante des Gebäudeteils, aus dem der Keil austritt, ist der Koordinatenursprung. (siehe obere\nDie Ebenen können in diesem Koordinatensystem wie folgt beschrieben werden:\nGeben Sie eine Gleichung der Ebene F in Parameterform an.\nErmitteln Sie unter Verwendung dieser Parametergleichung eine parameterfreie\nWeisen Sie nach, dass die Ebene D näherungsweise durch die Gleichung\nBegründen Sie, dass die Gerade k mit der Gleichung besonderen Anlässen die vordere Kante des Keils mittels eines Laserstrahl",
+   "blocks": [
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|A1",
+   "y": "2016-17",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Körper und Flächen, Wahrscheinlichkeiten und Vierfeldertafel",
+   "be": 10,
+   "min": 35,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nIn Steuerungen werden Magnetventile der Typen R und S verwendet. Magnetventile vom Typ R sind mit einer Wahrscheinlichkeit von 4 % defekt. Magnetventile vom\nTyp S funktionieren mit einer Wahrscheinlichkeit von 90 %.\nIn eine konkrete Steuerung wird genau ein Magnetventil von jedem Typ eingebaut.\nMit welcher Wahrscheinlichkeit funktionieren beide Magnetventil-Typen nicht?\n□  besitzt auf der Hauptdiagonalen nur Nullen.\n□  ist ein rechteckiges Zahlenschema.\n□  kann zu jeder beliebigen Matrix addiert werden.\n□  Die Funktion f besitzt nur positive Funktionswerte.\n□  Die Funktion f besitzt eine Nullstelle.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|A2",
+   "y": "2016-17",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Ermitteln Sie die Nullstelle der Funktion f.\nWeisen Sie nach, dass dieses Dreieck gleichschenklig ist.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|A3",
+   "y": "2016-17",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Die Gerade g verläuft durch den Punkt H und besitzt eine negative Steigung.\nBestimmen Sie die Koordinaten des Schnittpunktes der Geraden g mit der y-Achse.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|A4",
+   "y": "2016-17",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Weisen Sie nach, dass das Dreieck ABC den Flächeninhalt  besitzt.\nBestimmen Sie die Koordinaten eines Punktes D so, dass das Volumen der",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|A5",
+   "y": "2016-17",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Ein Glücksrad hat drei Sektoren, einen blauen, einen gelben und einen roten. Diese sind unterschiedlich groß. Die Wahrscheinlichkeit dafür, dass beim einmaligen\nDrehen der blaue Sektor getroffen wird, beträgt p.\nDas Glücksrad wird zehnmal gedreht.\nGeben Sie einen Term an, mit dem die Wahrscheinlichkeit dafür berechnet werden kann, dass der blaue Sektor genau zweimal getroffen wird.\nDie Wahrscheinlichkeit dafür, dass beim einmaligen Drehen der gelbe Sektor\nFelix hat 100 Drehungen des Glücksrades beobachtet und festgestellt, dass bei diesen der Anteil der Drehungen, bei denen der gelbe Sektor getroffen worden ist,\nEr folgert: „Der Anteil der Drehungen, bei denen der gelbe Sektor getroffen wird,\nBeurteilen Sie die Aussage von Felix.\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  alle Fachrichtungen\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- nichtelektronisches zweisprachiges Wörterbuch für Schüler mit\n- Taschenrechner mit Computer-Algebra-System (CAS)\n- Eingeführte Tabellen- und Formelsammlung\nDem Prüf",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|B1",
+   "y": "2016-17",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Gegeben sind die Funktionen ha und fa durch die Gleichungen",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Aufgabe 1 (50 BE)\nGegeben sind die Funktionen ha und fa durch die Gleichungen:\n\nAufgabe 1.1.1 4 BE\nGeben Sie den  maximalen  Definitionsbereich  und  den  Wertebereich  der\n\nAufgabe 1.1.2 7 BE\nGerade g durch Q bilden ein gleichschenkliges Dreieck.\nErmitteln Sie eine mögliche Gleichung dieser Geraden g. einem Koordinatensystem mit nach Norden weisender positiver y-Achse den Verlauf einer, durch Bojen markierten, Wettkampfstrecke für Stand-Up-Paddeling.\nIhr Startpunkt ist der Koordinatenursprung.\nDie Wettkampfstrecke befindet sich auf einem See, dessen Ufer durch die Graphen der quadratischen Funktionen n (nördliches Ufer) und s (südliches Ufer) mit\n\nAufgabe 1.2.1 6 BE\nBestimmen Sie eine Gleichung der Funktion n unter der Voraussetzung, dass der\nErmitteln Sie den maximalen Nord-Süd-Abstand des Nordufers von der Wettkampfstrecke. Runden Sie auf ganze Meter.\n\nAufgabe 1.2.2 5 BE\nZwischen der Stand-Up-Paddeling-Strecke und dem südlichen Ufer befindet sich die\nWasserfläche, die zum Baden und Schwimmen genutzt werden darf.\nBerechnen Sie den Inhalt dieser Fläche. Runden Sie auf ganze m2.\n\nAuf",
+   "blocks": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2016-17|B2a",
+   "y": "2016-17",
+   "part": "B",
+   "label": "2a",
+   "ttl": "Wahlpflichtbereich 1 · Herr Meier besitzt ein Sportsegelboot mit",
+   "be": 40,
+   "min": 76,
+   "page": 11,
+   "text": "Aufgabe 2a – Wahlpflichtbereich 1 (40 BE)\nHerr Meier besitzt ein Sportsegelboot mit\nPunkte zum jeweiligen Zeitpunkt ti bezüglich eines Koordinatensystems an, dessen horizontale x-y-Ebene die WasseroberDie gestrichelte Linie stellt die WasserDer Punkt Si teilt die Strecke BiHi im\nSein Befestigungspunkt liegt zum Zeitpunkt t0 im Koordinatenursprung.\n\nAufgabe 2.1.1 4 BE\nHerr Meier stellt fest, dass das Segel ersetzt werden muss und versucht den\nMaterialbedarf an Segeltuch zu bestimmen. Er schätzt, dass für die bauchige Form des Segels sowie die Umnähungen an den Rändern ein Materialzuschlag von 8 %\nBestimmen Sie den Materialbedarf an Segeltuch unter dieser Voraussetzung.\n\nAufgabe 2.1.2 5 BE\nTrifft der Wind senkrecht auf das Segel, so beträgt\nBerechnen Sie die tatsächliche Windangriffsfläche für den Fall, dass der Wind in\nZwischen den Zeitpunkten t0 und t1 ist Herr Meier mit seinem Segelboot gesegelt.\nDie vordere Spitze des Rumpfes (Bug) befindet sich zum Zeitpunkt t1 im Punkt\n\nAufgabe 2.2.1 6 BE und berechnen Sie, welche Strecke das Boot auf diesem geradlinigen Kurs von seiner Position ",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A1",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Differenzialrechnung, Wahrscheinlichkeiten und Vierfeldertafel",
+   "be": 10,
+   "min": 35,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nDie Abbildung zeigt den Graphen der ersten\nAbleitungsfunktion f  einer ganzrationalen\nWelche Aussage trifft im dargestellten Intervall\nDie Funktion f besitzt zwei\nDer Graph der Funktion f hat an der\nDie Funktion f ist eine quadratische des Dreiecks ABC an?\nBeim einmaligen Drehen des Glücksrades werden die Zahlen 1 und 3 jeweils mit einer Wahrscheinlichkeit von 25 % angezeigt.\nDas Glücksrad wird zweimal gedreht.\nDie Wahrscheinlichkeit dafür, dass die Summe der beiden gedrehten Zahlen höchs-",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A2",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 3,
+   "text": "Begründen Sie, dass der Graph von f und der Graph der Funktion g  mit\nFür eine positive reelle Zahl c wird die Funktion gc mit\nDie beiden Graphen schließen mit der y-Achse und der Gerade",
+   "blocks": [
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A3",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Die Abbildung zeigt die Graphen Gf und Gg der in  definierten, differenzierbaren\nFür die Ableitungsfunktion p von p gilt laut Produktregel:",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A4",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Vektorgeometrie",
+   "be": 3,
+   "min": 10,
+   "page": 5,
+   "text": "Ermitteln Sie die Koordinaten des Punktes D so, dass das Viereck ABCD ein",
+   "blocks": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A5",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Matrizen",
+   "be": 2,
+   "min": 7,
+   "page": 5,
+   "text": "gebildet. Bestimmen Sie diese Matrix A .",
+   "blocks": [
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|A6",
+   "y": "2017-18",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Betrachtet wird ein Bernoulli-Experiment mit unbekannter Trefferwahrscheinlichkeit p.\nDie Wahrscheinlichkeit dafür, dass bei zweimaliger Durchführung dieses BernoulliExperimentes genau ein Treffer erzielt wird, beträgt .\nZeigen Sie, dass  ein möglicher Wert der Trefferwahrscheinlichkeit p ist.\nWeisen Sie nach, dass für alle möglichen Werte der Trefferwahrscheinlichkeit p die\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  Wahlpflichtbereich 1\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- nichtelektronisches zweisprachiges Wörterbuch für Schüler mit\n- graphikfähiger, programmierbarer Taschenrechner mit bzw. ohne\nComputer-Algebra-System (CAS) entsprechend den Festlegungen\n- Eingeführte Tabellen- und Formelsammlung\nDem Prüfungsteilnehmer werden im Teil B zwei Aufgaben vorgelegt. Er hat beide\nZur Lösung jeder Aufgabe ist ein neuer Reinschriftbogen zu verwenden.\nDer Prüfungsteilnehmer ist verpflichtet, seinen Aufgabensatz umgehend auf Vollständigkeit zu prüfen und Abweichungen der Aufsicht führenden Lehrkraf",
+   "blocks": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|B1",
+   "y": "2017-18",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Gegeben sind für jedes positive, reelle t die Funktionen ft durch",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Aufgabe 1 (50 BE)\nGegeben sind für jedes positive, reelle t die Funktionen ft durch\n\nAufgabe 1.1 4 BE\nGeben Sie den Definitionsbereich der Funktionen ft an und begründen Sie ihre\nBerechnen Sie denjenigen Wert t , für den der Graph der zugehörigen Funktion ft\nIn den 90er Jahren wurden in der Lausitz immer wieder vereinzelt Wölfe gesichtet.\nSeither steigt die Population der Wölfe in Sachsen an. In den Folgejahren wurden die\nWölfe regelmäßig gezählt. Dabei ergaben sich folgende Daten.\n\nAufgabe 1.2.1 9 BE xw ist die Wendestelle des Graphen der Funktion f130 . Ermitteln Sie diese\nWendestelle und erläutern Sie deren Bedeutung in Bezug auf die Entwicklung der\nBeurteilen Sie beide Modelle hinsichtlich ihrer Eignung zur Beschreibung der\n\nAufgabe 1.2.2 7 BE\nBerechnen Sie unter Verwendung der Funktion f130 die durchschnittliche ÄnderungsErmitteln Sie das Jahr, in dem diese Änderungsrate nach dem verwendeten Modell\n\nAufgabe 1.3 5 BE\n(Naturschutzbund Deutschland e. V.) führt seit 2010 eine eigene Wolfsbeobachtung in Sachsen durch. Nach ihren Daten lässt sich die Zunahme der Wölfe pro Jahr\nEin Sch",
+   "blocks": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2017-18|B2",
+   "y": "2017-18",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · Bestimmen Sie eine parameterfreie Gleichung der Ebene E , die die Punk…",
+   "be": 40,
+   "min": 76,
+   "page": 10,
+   "text": "Aufgabe 2 (40 BE)\nGegeben sind die Punkte\n\nAufgabe 2.1 6 BE\nBestimmen Sie eine parameterfreie Gleichung der Ebene E , die die Punkte\nWeisen Sie nach, dass für dieses k das Viereck ABkCD ein Trapez ist.\n\nAufgabe 2.2 3 BE\n\nAufgabe 2.3 5 BE\nBestimmen Sie die Koordinaten des Punktes F .\nZeigen Sie, dass die Gerade g, die die Punkte C und F enthält, die Trapezfläche im\nEin Weinhang des Weingutes\n„Rebenberg“ kann in einem näherungsweise als ebenes VierDer Weinhang wird durch die\nDamit die Wärme vom Fuß des\nHanges besser zum oberen Teil steigen kann, sind die Rebstöcke in Reihen gepflanzt (siehe Skizze, nicht\n\nAufgabe 2.4.1 2 BE\nErmitteln Sie, welchen Höhenunterschied man überwinden muss, um vom tiefsten\nPunkt des Vierecks AB2,5CD (Weinhanges) zu dessen höchstem Punkt zu gelangen.\n\nAufgabe 2.4.2 7 BE\nBei der Bewirtschaftung von Weinhängen kommen auch Maschinen zum Einsatz. Ihr\nEinsatz hängt von der Steilheit des Hanges ab. Man unterscheidet in Steillage ab\nBestimmen Sie den Steigungswinkel des Weinhanges gegenüber der x-y-Ebene und untersuchen Sie, um welche Art Hang es sich im gegebenen Fa",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A1",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Körper und Flächen, Ebenen",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nEine binomialverteilte Zufallsgröße X hat den Erwartungswert   20 und die StanFür X sind folgende Parameter n und p möglich:\nFür die folgenden Werte von x ist A eine Diagonalmatrix: fläche ABCD einer geraden Pyramide, welche die Höhe 5 besitzt. Diese Grundfläche liegt in einer zur x-y-Ebene parallelen Ebene.\nDer folgende Punkt S beschreibt die Spitze der Pyramide:",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A2",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Geben Sie eine Gleichung einer Tangente an den Graphen von f an, die die beiden\n-  Die Tangente verläuft parallel zum Graphen von g.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A3",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Zeigen Sie, dass die in\nStammfunktion von fa ist.\nUnter den Stammfunktionen der Funktionen fa gibt es solche, die nur negative FunkGeben Sie alle derartigen Stammfunktionen an und begründen Sie Ihre Angabe",
+   "blocks": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A4",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Eine Urne enthält einhundert Kugeln, davon sind zwanzig weiß. Zwei Kugeln werden nacheinander zufällig gezogen; dabei wird die erste gezogene Kugel nicht zurückgelegt, bevor man die zweite zieht.\nGeben Sie in diesem Zusammenhang ein Ereignis an, dessen Wahrscheinlichkeit\nEine andere Urne enthält ebenfalls einhundert Kugeln; für die Anzahl w der nacheinander zufällig gezogen. Die erste gezogene Kugel ist weiß.\nBetrachtet werden zwei Fälle:\nDie Wahrscheinlichkeit dafür, dass auch die zweite gezogene Kugel weiß ist, beträgt\nBerechnen Sie den Wert von w.",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A5",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Matrizen",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Berechnen Sie die Summe der Matrizen A und B. darstellt. Begründen Sie Ihre Aussage rechnerisch.",
+   "blocks": [
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|A6",
+   "y": "2019-20",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "In einem Koordinatensystem ist ein gerader Kreiszylinder mit dem Radius 5 und der\nUnter allen Punkten auf dem Rand der Deckfläche hat der Punkt S den kleinsten\nGeben Sie die Koordinaten von S an und bestimmen Sie die Koordinaten von T.\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  Wahlpflichtbereich 1\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- eingeführte Tabellen- und Formelsammlung\n- ein grafikfähiger Taschenrechner mit Computer-Algebra-System\nIhnen werden im Teil B zwei Aufgaben vorgelegt. Bearbeiten Sie beide Aufgaben.\nVerwenden Sie zur Lösung jeder Aufgabe einen neuen Reinschriftbogen.\nPrüfen Sie Ihren Aufgabensatz auf Vollständigkeit und zeigen Sie Abweichungen umgehend der Aufsicht führenden Lehrkraft an.\nIhr Taschenrechner ist vor der Prüfung in einen Zustand zu versetzen, der die Verwendung eigener Programme oder Dateien, die von Ihnen zuvor auf den Rechner geladen worden sind, während der Prüfung ausschließt.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|B1",
+   "y": "2019-20",
+   "part": "B",
+   "label": "1",
+   "ttl": "Stochastik · Maximum besitzt und geben Sie dieses Maximum an.",
+   "be": 50,
+   "min": 95,
+   "page": 8,
+   "text": "Aufgabe 1 (50 BE)\n\nAufgabe 1.1.1 6 BE\nMaximum besitzt und geben Sie dieses Maximum an.\nErmitteln Sie dasjenige Intervall um x 0 , in dem sich die Funktionswerte um weniger\n\nAufgabe 1.1.2 3 BE\nWeisen Sie die folgende Aussage rechnerisch nach: horizontalen Abstand von der Extremstelle haben, die Funktionswerte gleich groß.\nIm Oktober des Jahres 2000 wurden auf einer Waldfläche Fichten gepflanzt. Alle Fich-\n\nAufgabe 1.2.1 7 BE\nBetrachtet wird die Rate des Höhenwachstums der Fichten in Abhängigkeit der Zeit.\nDiese Wachstumsrate wird modellhaft durch die Funktion w beschrieben. Dabei ist vergangene Zeit in Jahren. Die Funktionswerte w  t  geben die Wachstumsrate in an und begründen Sie Ihre Angabe.\nSkizzieren Sie die Höhe der Fichten in Abhängigkeit der Zeit, beginnend mit dem ZeitHinweis: Berechnen Sie ggf. einzelne Punkte.\n\nAufgabe 1.2.2 6 BE\nIn einem anderen Modell wird die Höhe der Fichten in Abhängigkeit der Zeit mithilfe beschrieben. Dabei ist t die\nEine Zeitschrift aus dem Jahr 1911 enthält folgenden Textabschnitt:\nVon unseren einheimischen Bäumen steht die Fichte hinsichtlich ih",
+   "blocks": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20|B2",
+   "y": "2019-20",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · In einem kartesischen Koordinatensystem sind für jede reelle Zahl a di…",
+   "be": 40,
+   "min": 76,
+   "page": 12,
+   "text": "Aufgabe 2 (40 BE)\nIn einem kartesischen Koordinatensystem sind für jede reelle Zahl a die Punkte\n\nAufgabe 2.1 3 BE\nDie Ortsvektoren der Punkte La , Ma und Na bilden in dieser Reihenfolge die Spalten\nBerechnen Sie a so, dass das Produkt der Hauptdiagonalelemente gleich Null ist.\n\nAufgabe 2.2 5 BE\nBestimmen Sie, für welche Werte a die Punkte La , Ma und Na die Eckpunkte eines\nEckpunkt Ma zu einem rechten Winkel wird.\nEin Besucherbergwerk im Erzgebirge besitzt den Eingang (Mundloch) im Punkt legt hierbei die Höhe über dem Meeresspiegel fest.\nNach der Fahrt mit der Grubenbahn erreichen die Besucher einen Zuschauerraum, an den sich eine Zinnkammer in Form eines geraden Prismas anschließt (siehe Skizze, nicht\nIn der Zinnkammer ist ein waagerechtes Podest geplant, auf dem gelegentlich Musiker auftreten sollen (siehe\nDer Boden des Zuschauerraumes ist parallel zur waagerechten x-y-Ebene.\nDie in der Skizze dargestellten Punkte\nDie Zinnkammer steht bis zu einer Höhe von 30 cm unterhalb der Grundfläche des\n\nAufgabe 2.3.1 6 BE\nDie Besucher fahren vom Mundloch aus geradlinig mit einer Grubenbahn i",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A1",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Matrizenrechnung, Wahrscheinlichkeiten und Vierfeldertafel",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nWelche der angegebenen Funktionen ist eine Stammfunktion der Funktion g mit verlaufe durch die Schnittpunkte des Graphen von f mit den Koordinatenachsen. Der\nFunktionsterm von g heißt:\nEin Verlagsunternehmen will neue Mitarbeiter einstellen. Es bewerben sich Personen, die nach den Kriterien „Bewerber ist im Besitz eines Hochschulabschlusses“ scheinlichkeit dafür, dass man sich für einen nichtmännlichen Hochschulabsolventen\nWelche der folgenden Aussagen ist falsch?\nWird eine transponierte Matrix transponiert, so erhält man die AusMatrizen können nur addiert bzw. subtrahiert werden, wenn sie das\nStimmt bei einer Matrix die Anzahl der Zeilen mit der Anzahl der Spalten überein und sind alle Elemente der Hauptdiagonalen gleich Null, so handelt es sich um eine Diagonalmatrix.\nMatrizen können mit jeder reellen Zahl multipliziert werden. Hierbei wird jedes Element mit dieser Zahl multipliziert.\nIst die Addition zweier Matrizen möglich, so darf man die Summanden verläuft der Vektor AB parallel zur Vektor c ?",
+   "blocks": [
+    [
+     4,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A2",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Bestimmen Sie die Fläche, die die Tangente an f im Punkt Q mit den Koordi-",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A3",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Für jede positive reelle Zahl a sind die Punkte\nBerechnen Sie den Wert a so, dass der Umfang des Rechtecks minimal wird.",
+   "blocks": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A4",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "In einem Tischtenniscamp wird über das Regel- und Technikwissen ein MultipleChoice-Test durchgeführt. Dabei werden zu 48 Fragen je 4 Antwortmöglichkeiten vorgegeben, von denen genau eine richtig ist. Der Test gilt als bestanden, wenn ein Teilnehmer mehr als 46 Fragen richtig beantwortet.\nFlorian ist schlecht vorbereitet und kreuzt rein zufällig und ohne Wissen pro Frage eine\nAntwort an. Die Zufallsgröße X bestimmt die Anzahl der richtigen Antworten.\nGeben Sie den Erwartungswert und die Standardabweichung der Zufallsgröße X an.\nGeben Sie die Gleichung für die Berechnung der Wahrscheinlichkeit des Ereignisses\nFormulieren Sie eine Fragestellung, die folgender Formel zugeordnet werden kann:",
+   "blocks": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A5",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Matrizen",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Zeigen Sie, dass Ak eine schiefsymmetrische Matrix ist.\nBestimmen Sie für k  1 die Lösungsmenge des homogenen linearen Gleichungssys-",
+   "blocks": [
+    [
+     4,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|A6",
+   "y": "2019-20 Nachprüfung",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Bestimmen Sie den Wert des Parameters c so, dass der Vektor PQc senkrecht zu r\nDie Länge des Ortsvektors OQc des Punktes Q soll 7 Längeneinheiten betragen.\nBestimmen Sie für diesen Fall die Werte von c.\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  Wahlpflichtbereich 1\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- eingeführte Tabellen- und Formelsammlung\n- ein grafikfähiger Taschenrechner mit Computer-Algebra-System\nIhnen werden im Teil B zwei Aufgaben vorgelegt. Bearbeiten Sie beide Aufgaben.\nVerwenden Sie zur Lösung jeder Aufgabe einen neuen Reinschriftbogen.\nPrüfen Sie Ihren Aufgabensatz auf Vollständigkeit und zeigen Sie Abweichungen umgehend der Aufsicht führenden Lehrkraft an.\nIhr Taschenrechner ist vor der Prüfung in einen Zustand zu versetzen, der die Verwendung eigener Programme oder Dateien, die von Ihnen zuvor auf den Rechner geladen worden sind, während der Prüfung ausschließt.",
+   "blocks": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|B1",
+   "y": "2019-20 Nachprüfung",
+   "part": "B",
+   "label": "1",
+   "ttl": "Stochastik · Der Graph einer ganzrationalen Funktion g dritten Grades besitzt den l…",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Aufgabe 1 (50 BE)\nDer Graph einer ganzrationalen Funktion g dritten Grades besitzt den lokalen Extremvall gibt es keine weitere Nullstelle.\n\nAufgabe 1.1.1 8 BE\nFertigen Sie eine Skizze des Sachverhaltes an und bestimmen Sie die Gleichung einer\nHinweis: Die Skizze muss nicht maßstäblich sein.\n\nAufgabe 1.1.2 3 BE\nBegründen Sie, dass es eine weitere Funktion gibt, deren Graph die beschriebenen\nEigenschaften besitzt und erläutern Sie den Unterschied zwischen den zur Bestimmung der jeweiligen Gleichung notwendigen Gleichungssystemen.\nEin Stausee, der unter anderem als Naherholungsgebiet und Badegewässer genutzt wird, wird durch einen Fluss gespeist. einen Tag mit starken Regenfällen im Einzugsgebiet des Flusses die Zuflussrate des lere Zuflussrate für diesen Tag an.\n\nAufgabe 1.2.1 6 BE\nBestimmen Sie die Uhrzeit, zu der die mittlere Zuflussrate überschritten wurde.\nErmitteln Sie, um wieviel Prozent die mittlere Zuflussrate an diesem Tag maximal über-\n\nAufgabe 1.2.2 2 BE\n\nAufgabe 1.2.3 7 BE\nBerechnen Sie die Wassermenge, die der Fluss im Verlauf des Tages in den Stausee\nBestimmen Sie die Uh",
+   "blocks": [
+    [
+     3,
+     4
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2019-20 Nachprüfung|B2",
+   "y": "2019-20 Nachprüfung",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · Seit 1991 finden in Dresden die Filmnächte am Elbufer statt. Vor der t…",
+   "be": 40,
+   "min": 76,
+   "page": 10,
+   "text": "Aufgabe 2 (40 BE)\nSeit 1991 finden in Dresden die Filmnächte am Elbufer statt. Vor der traumhaften\nKulisse der Dresdner Altstadt können jedes Jahr neben einer Vielzahl an Kinofilmen auch Konzerte besucht werden.\nZwischen Leinwand/Bühne und dem Zuschauerbereich verläuft von Ost nach West ein annähernd geradliniger Radweg (siehe Abbildung). Diese Richtung wird als Richtung der positiven x-Achse eines zuerst zweidimensionalen kartesischen Koordinatensystems angenommen, in dem die y-Achse vom Zuschauerbereich weg hinter die LeinIm Parkett des Zuschauerbereiches gibt es 16 Sitzreihen, die jeweils einen Abstand von 0,8 m voneinander besitzen. Diese Sitzreihen befinden sich auf parallelen Parades linearen Gleichungssystems At  x  b mit der erweiterten Koeffizientenmatrix\n\nAufgabe 2.1.1 2 BE\nBegründen Sie, dass das gegebene Gleichungssystem nicht für jedes t   eine\nLösung besitzt und geben Sie für den Fall der Nichtlösbarkeit den zugehörigen Wert\n\nAufgabe 2.1.2 4 BE\nErmitteln Sie die Gleichung derjenigen Parabel, auf der die erste Stuhlreihe steht.\nEs wird nun ein dreidimensionales kartes",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A1",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Punkte, Vektoren, Geraden, Ebenen",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nWelcher der folgenden Funktionsterme beschreibt die erste Ableitungsfunktion der\nWelche der folgenden Aussagen ist richtig?\nDer Graph von f ist symmetrisch zur Ordinatenachse.\nDer Flächeninhalt des Dreiecks ABC beträgt\nWelche der folgenden Aussagen ist richtig?\nDie Gerade g verläuft orthogonal zur Ebene E.\nDie Gerade g verläuft parallel zur Ebene E.\nDer Schnittpunkt der Ebene E mit der z-Achse liegt auf der Gerade g.\nFür genau eine diskrete Zufallsgröße X gilt:\nWelche der folgenden Aussagen ist richtig?",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A2",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Gegeben ist die in  definierte Funktion f durch\nDie Abbildung zeigt den Graphen Gf von f sowie die\nTangenten an Gf in den dargestellten Schnittpunkten\nZeigen Sie, dass diejenige der beiden Tangenten, die durch den Koordinatenursprung\nBerechnen Sie den Inhalt des Flächenstücks, das von Gf und den beiden Tangenten",
+   "blocks": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A3",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Gegeben sind die in  definierten Funktionen f und g. Der Graph von f ist symmetrisch bezüglich der y-Achse, der Graph von g ist symmetrisch bezüglich des KoordinatenGeben Sie für die Graphen von f und g jeweils die Koordinaten und die Art eines\nUntersuchen Sie die in eine mögliche Symmetrie ihres Graphen.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A4",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Begründen Sie, dass die Gerade durch A und B parallel zur y-Achse verläuft.\nDer Punkt C liegt auf der y-Achse. Die Gerade durch A und C steht senkrecht zur\nBestimmen Sie die Koordinaten der Punkte C mit den beschriebenen Eigenschaften.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A5",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Berechnen Sie die Standardabweichung von X.",
+   "blocks": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|A6",
+   "y": "2020-21",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Für ein Spiel wird ein Glücksrad verwendet.\nDie Abbildung zeigt dieses Glücksrad schematisch. Die\nWahrscheinlichkeit dafür, bei einmaligem Drehen die Zahl 2 zu erzielen, wird mit p bezeichnet.\nBei dem Spiel bezahlt jeder Spieler zunächst einen Einsatz von 1 Euro. Anschließend dreht er das Glücksrad zweimal.\nErzielt er dabei zwei Zahlen, deren Summe mindestens 5 zahlt; ansonsten erfolgt keine Auszahlung. Wird das Spiel wiederholt durchgeführt, so ist zu erwarten, dass sich auf lange Sicht die Einsätze der Spieler und die Auszahlungen\nLeiten Sie unter Verwendung der beschriebenen Spielregeln eine Gleichung her, mit der der Wert von p berechnet werden könnte. Erläutern Sie dabei Ihr Vorgehen.\nSächsisches Staatsministerium  Geltungsbereich: Berufliches Gymnasium für Kultus  Fachrichtung:  Wahlpflichtbereich 1\nHilfsmittel:  - nichtelektronisches Wörterbuch der deutschen Rechtschreibung\n- eingeführte Tabellen- und Formelsammlung\n- ein grafikfähiger Taschenrechner mit beziehungsweise ohne\nIhnen werden im Teil B zwei Aufgaben vorgelegt. Bearbeiten Sie beide Aufgaben.\nVerwenden Sie zur Lösung",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|B1",
+   "y": "2020-21",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Für jedes positive reelle a sind die Funktionen fa und g a gegeben dur…",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Aufgabe 1 (50 BE)\nFür jedes positive reelle a sind die Funktionen fa und g a gegeben durch\n\nAufgabe 1.1 4 BE\nGeben Sie die Koordinaten derjenigen Punkte an, die der Graph von f1 mit den KoorGeben Sie weiterhin die Art und die Koordinaten der lokalen Extrempunkte des\n\nAufgabe 1.2 8 BE\nWeisen Sie nach, dass jeder Graph von fa genau zwei Wendestellen besitzt und geben\nSie diese Wendestellen an.\nTreffen Sie eine Aussage hinsichtlich der Anzahl und der Lage der Wendestellen des\nGraphen von g a im Vergleich zu den Wendestellen des Graphen von fa .\nBegründen Sie Ihre Aussage anhand des Funktionsterms von g a , ohne zu rechnen.\n\nAufgabe 1.3.1 6 BE\nBestimmen Sie die Gleichung von t g und begründen Sie, dass der Schnittpunkt S der beiden Tangenten für jeden Wert von a auf der y-Achse liegt.\n\nAufgabe 1.3.2 3 BE\nBestimmen Sie die Gleichung derjenigen Funktion, die den verschobenen Graphen\nDie Abbildung 1 zeigt schematisch die Profillinie einer Skipiste in einer Skihalle. Die\nPiste ist nur in der abgebildeten Längsrichtung geneigt und durchgehend 30 m breit.\nEine Längeneinheit entspricht 10 m. Di",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2020-21|B2",
+   "y": "2020-21",
+   "part": "B",
+   "label": "2",
+   "ttl": "Stochastik · Berechnen Sie den Neigungswinkel der Ebene V gegenüber der x-y-Ebene u…",
+   "be": 40,
+   "min": 76,
+   "page": 10,
+   "text": "Aufgabe 2 (40 BE)\n\nAufgabe 2.1 1 BE\n\nAufgabe 2.2 6 BE\nBerechnen Sie den Neigungswinkel der Ebene V gegenüber der x-y-Ebene und Ermitteln Sie eine Gleichung der Schnittgeraden der Ebenen V und T.\nEin charakteristisches Merkmal des Kongresszentrums in Dresden ist die Überdachung des Vorplatzes. In der Abbildung sind ein Teil dieses Vordaches sowie drei der markant angeordneten Streben dargestellt.\nDas Vordach, der Vorplatz des Gebäudes sowie die Treppe werden jeweils als Ebene der Vorplatz gegenüber der horizontalen x-y-Ebene geneigt ist, wird die x-Achse des dargestellten Koordinatensystems von der Ebene des Vorplatzes verdeckt. auf der Geraden s1 mit der Gleichung\nDie Treppe liegt in der Ebene mit der\nDie Ebene des Vorplatzes kann durch\n\nAufgabe 2.3.1 5 BE\nErmitteln Sie, in welchem Punkt die Strebe s1 auf den Vorplatz trifft.\nGeben Sie an, für welche Werte von u die Geradengleichung von s1 die zugehörige\n\nAufgabe 2.3.2 5 BE\nDer überdachte Vorplatz soll für eine Werbeaktion genutzt werden. Dabei gibt es verschiedene Ideen, wie man den Platz nutzen könnte.\nIm ersten Vorschlag soll ein ",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A1",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Funktionen untersuchen, Punkte, Vektoren, Geraden",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an.\nWelche Aussage ist falsch?\nDer Graph von f hat keine Nullstelle.\nDer Graph von f schneidet die y-Achse oberhalb der x-Achse.\nWelche der folgenden Antworten ist richtig?\nDer Vektor a verläuft parallel zur z-Achse.\nDie Vektoren a und OP verlaufen orthogonal zueinander.\nDer Vektor a und der Ortsvektor des Punktes P sind gleich lang.\nIn einem Kurs der Jahrgangsstufe 13 ist genau die Hälfte männlich. Insgesamt spielen\nDie Wahrscheinlichkeit dafür, in diesem Kurs auf einen Teilnehmer zu treffen, der männlich ist und ein Instrument spielt, ist:",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A2",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Betrachtet werden die in IR definierten Funktionen f und F, wobei F eine StammfunkBestimmen Sie den Funktionswert von f an der Stelle 1.\nVeranschaulichen Sie Ihr Vorgehen in der Abbildung.",
+   "blocks": [
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A3",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Ermitteln Sie den Funktionsterm der quadratischen Funktion g, die die beiden folgen-\n-  Die x- und die y-Koordinate des Extrempunkts des Graphen von g stimmen",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A4",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Geben Sie die Koordinaten des Mittelpunkts der Strecke AB an.\nBestimmen Sie eine Gleichung derjenigen Mittelsenkrechte von AB , die parallel zur",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A5",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Eine Kleinstadt wird für die Bürgermeisterwahl in drei Wahlbezirke A, B und C eingeDie Wahrscheinlichkeit für die Wahl des Kandidaten Klaus Korn beträgt in A 50 % und\nBestimmen Sie, wie groß die Wahlwahrscheinlichkeit für Herrn Korn im Wahlbezirk C\nHerrn Korns Ziel ist es aber, die Wahl sogar mit genau 60%iger Wahrscheinlichkeit zu\nZeigen Sie, dass dies möglich sein kann, wenn sich die Wahlwahrscheinlichkeiten von\nHerrn Korn in den Bezirken A und B ändern und die Wähler des Stadtteils C ihm alle\nGeben Sie eine konkrete mögliche Stimmverteilung an.",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|A6",
+   "y": "2021-22",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Die Abbildung zeigt ein Spielfeld und eine Spielfigur, die sich zu Beginn jedes Spiels – wie abgebildet – auf dem Startpunkt\nDie Figur wird bei jedem Zug von einem Punkt zu einem anderen verschoben. Jeder Zug wird durch das Werfen eines\nDer Tabelle kann entnommen werden, wie die Seiten des\nWürfels beschriftet sind. Außerdem ist für jede Seite des Würfels angegeben, welcher Spielzug ausgeführt wird, wenn bei einem Wurf diese Seite erzielt wird.\nBeschriftung der Seite Anzahl der Seiten mit  Spielzug\nGeben Sie die Wahrscheinlichkeit dafür an, dass die Spielfigur vom Startpunkt ausgedafür berechnen lässt, dass die Spielfigur vom Startpunkt ausgehend im Laufe eines\nSpiels einen bestimmten Punkt erreicht.\nGeben Sie die Koordinaten dieses Punkts an.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|B1",
+   "y": "2021-22",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Weisen Sie rechnerisch nach, dass der Graph der Funktion f genau einen…",
+   "be": 50,
+   "min": 95,
+   "page": 8,
+   "text": "Pflichtaufgabe 1 (50 BE)\n\nAufgabe 1.1 4 BE\nWeisen Sie rechnerisch nach, dass der Graph der Funktion f genau einen Wendepunkt besitzt und bestimmen Sie dessen Koordinaten.\n\nAufgabe 1.2 5 BE\nVerschiebt man den Tiefpunkt des Graphen von f (und mit ihm den Graphen von f ergibt sich der Graph einer Funktion k.\nBestimmen Sie eine Gleichung der Funktion k.\nDer Graph der Funktion f begrenzt mit den Koordinatenachsen eine Fläche vollständig.\n\nAufgabe 1.3.1 4 BE\nWeisen Sie rechnerisch nach, dass der Inhalt dieser Fläche annähernd 7,5 FE beträgt.\n\nAufgabe 1.3.2 3 BE\nBestimmen Sie die Gleichung einer solchen Gerade. Runden Sie Ihr Ergebnis auf konstanter Geschwindigkeit. Zur modellhaften Beschreibung der Entwicklung der GeAußerdem stellt sie die konstanten Geschwindie Geschwindigkeit in Kilometer pro Stunde.\nDie Fläche unter der dargestellten Kurve innerser Zeit gefahrene Strecke des ICE dar.\n\nAufgabe 1.4.1 5 BE\nErmitteln Sie die Gleichung einer solchen ganzrationalen Funktion.\n\nAufgabe 1.4.2 5 BE einen kleineren Betrag abnimmt als in der darauffolgenden halben Minute.\n\nAufgabe 1.4.3 3 BE\n\nAufga",
+   "blocks": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|B2",
+   "y": "2021-22",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · Berechnen Sie den Flächeninhalt dieses Parallelogramms.",
+   "be": 25,
+   "min": 48,
+   "page": 11,
+   "text": "Pflichtaufgabe 2 (25 BE)\n\nAufgabe 2.1 4 BE der angegebenen Reihenfolge ein Parallelogramm bilden.\nBerechnen Sie den Flächeninhalt dieses Parallelogramms.\n\nAufgabe 2.2 6 BE\nBeim Spiegeln des Punktes A an B entsteht der Punkt Q. Wird dieser Punkt Q wiedeBestimmen Sie die Koordinaten desjenigen Punktes S, an dem A gespiegelt werden muss, damit R der zugehörige Spiegelpunkt ist.\nDie Abbildung 1 zeigt das sogenannte Saarpolygon, ein im Inneren begehbares Denkmal zur Erinnerung an den stillgelegten Kohlebergbau im Saarland.\nDas Saarpolygon kann in einem Koordinatensystem modellhaft durch einen StreckenKoordinatensystem entspricht einem Meter in der Wirklichkeit.\n\nAufgabe 2.3.1 2 BE\nBegründen Sie, dass die Punkte B und C symmetrisch zur z-Achse liegen.\n\nAufgabe 2.3.2 5 BE\nBerechnen Sie die Länge des Streckenzugs in der Wirklichkeit.\nBestimmen Sie weiterhin den Winkel im Eckpunkt B des Streckenzugs.\n\nAufgabe 2.3.3 3 BE\nDas Saarpolygon wird aus verschiedenen Blickrichtungen betrachtet. Die Abbildungen\n3 und 4 stellen das Saarpolygon für zwei Blickrichtungen schematisch dar.\nGeben Sie zu jeder",
+   "blocks": [
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|B3a",
+   "y": "2021-22",
+   "part": "B",
+   "label": "3a",
+   "ttl": "Vektorgeometrie · Es wird wieder der Streckenzug mit dem dazugehörigen umschriebenen Qua…",
+   "be": 15,
+   "min": 28,
+   "page": 13,
+   "text": "Wahlaufgabe 3a (15 BE)\nEs wird wieder der Streckenzug mit dem dazugehörigen umschriebenen Quader betrachtet, der das SaarDie in der Skizze dargestellten Quaderecken A, B, C\n\nAufgabe 3.1 7 BE einen trapezförmigen Schatten AB’DC‘ auf den Boden, der als waagerechte x-y-Ebene\nWeisen Sie nach, dass es sich dabei um ein gleichschenkliges Trapez handelt.\n\nAufgabe 3.2 8 BE\nStrecken AB und CD den gleichen senkrechten Abstand d.\nBestimmen Sie die Koordinaten desjenigen Punktes F auf der Strecke CD für den gilt:\nGeben Sie die Koordinaten des Punktes G auf AB an, der von P ebenfalls den AbUntersuchen Sie rechnerisch, ob der Punkt P auch von BC den senkrechten Abstand",
+   "blocks": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2021-22|B3b",
+   "y": "2021-22",
+   "part": "B",
+   "label": "3b",
+   "ttl": "Analysis · Das Hochplateau der Duhameler Halde, auf der das Saarpolygon aus Pflic…",
+   "be": 15,
+   "min": 28,
+   "page": 14,
+   "text": "Wahlaufgabe 3b (15 BE)\nDas Hochplateau der Duhameler Halde, auf der das Saarpolygon aus Pflichtaufgabe 2 steht, erreicht man vom Parkplatz aus über den „flachen Weg“ oder den zum Teil vom\nRegenwasser zerfurchten „steilen Weg“.\n90 % der Besucher des Saarpolygons benutzen erfahrungsgemäß den „flachen Weg“.\nAn einem sonnigen Sommertag mit guter Aussicht besuchen durchschnittlich 800 Be-\n\nAufgabe 3.1 6 BE\nBestimmen Sie die Wahrscheinlichkeiten der folgenden Ereignisse: einem symmetrischen Intervall mit dem Intervallradius  (Standardabweichung)\n\nAufgabe 3.2 4 BE\nErmitteln Sie das symmetrische Intervall um den Erwartungswert, in dem die Anzahl\n\nAufgabe 3.3 5 BE\nAussicht in die Umgebung genießen zu können.\nEntscheiden Sie auf einem Signifikanzniveau von 3 %, ab welcher Anzahl von Besuchern, die die Plattform besteigen, die Nullhypothese",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A1",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Wahrscheinlichkeiten und Vierfeldertafel, Zufallsgrößen",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "eine Antwort richtig. Kreuzen Sie das jeweilige Feld an. gen Ableitungsfunktion f ' lautet:\nDie Zufallsgröße X beschreibe die Anzahl der „Treffer“ bei einem Bernoulli-Versuch der Länge n mit einer „Trefferwahrscheinlichkeit“ von p.\nFolgende Aussagen sind gegeben:\nWelche der Aussagen sind falsch? den Winkel zwischen den beiden Vektoren. das Produkt der Längenmaßzahlen von a und b . den Flächeninhalt des von a und b aufgespannten Parallelogramms. einen zu a und b orthogonal verlaufenden Vektor c .\nSein Ortsvektor hat die Länge 1.",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A2",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Eine in  definierte ganzrationale, nichtlineare Funktion f mit erster Ableitungsfunktion f  und zweiter Ableitungsfunktion f  hat folgende Eigenschaften:\nSkizzieren Sie in der Abbildung einen möglichen Graphen von f.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A3",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Die Abbildung zeigt den Graphen der in  definierten\nGeben Sie die Koordinaten des Tiefpunktes des Graphen der in  definierten Funktion g mit\nDer Graph einer Stammfunktion von f verläuft durch P.\nSkizzieren Sie diesen Graphen in der Abbildung.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A4",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "sich in B schneiden.\nBestimmen Sie die Koordinaten zweier Punkte C und D so, dass C auf h liegt und dass",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A5",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Ein Glücksrad besteht aus zwei Sektoren, die mit den Ziffern 2 bzw. 3 beschriftet sind.\nDie Wahrscheinlichkeit dafür, dass bei einmaligem Drehen die Ziffer 2 erzielt wird, beträgt p. Bei einem Spiel dreht eine Person das Glücksrad genau so oft, bis die Summe\nSpiel. Sonst verliert sie.\nStellen Sie den Sachverhalt in einem beschrifteten vollständigen Baumdiagramm dar.\nDie beiden folgenden Ereignisse sind stochastisch unabhängig:\nErmitteln Sie eine Gleichung, die die Variable p enthält und die die Berechnung des\nWerts von p ermöglicht.",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|A6",
+   "y": "2022-23",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Die vier Seiten eines regelmäßigen Tetraeders (einer dreiseitigen Pyramide, bei der die dreieckige Grundfläche und alle drei Seitenflächen gleich groß sind) sind mit den\nGeben Sie im Sachzusammenhang ein Ereignis an, dessen Wahrscheinlichkeit mit\nDurch Manipulation des Tetraeders verändert sich die Wahrscheinlichkeit für das WerBestimmen Sie die Wahrscheinlichkeit für das Werfen der Ziffer 1, wenn der Erwartungswert und die Standardabweichung für dieses Ereignis bei fünfmaligem Werfen",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|B1",
+   "y": "2022-23",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · In demjenigen Wendepunkt, in dem der Graph von f den betragsmäßig größ…",
+   "be": 50,
+   "min": 95,
+   "page": 7,
+   "text": "Pflichtaufgabe 1 (50 BE)\n\nAufgabe 1.1.1 3 BE\nIn demjenigen Wendepunkt, in dem der Graph von f den betragsmäßig größten\nAnstieg besitzt, wird die Tangente an den Graphen von f gelegt.\nBerechnen Sie den Anstiegswinkel dieser Tangente.\n\nAufgabe 1.1.2 2 BE\nBezug auf den Graphen der Funktion f.\n\nAufgabe 1.1.3 4 BE\nErmitteln Sie den Inhalt dieser Fläche.\nAuf einer Autobahn entsteht morgens an einer Baustelle häufig ein Stau. An einem dig auf. Für diesen Tag kann die momentane Änderungsrate der Staulänge mithilfe\n\nAufgabe 1.2.1 5 BE\nBestimmen Sie die Zeitpunkte, zu denen die momentane Änderungsrate der Staulänge den Wert Null hat.\nBegründen Sie anhand der Struktur des Funktionsterms von f, dass es keine weiteren solcher Zeitpunkte gibt.\n\nAufgabe 1.2.2 2 BE\nGeben Sie die Bedeutung dieser Tatsache im Sachzusammenhang an.\n\nAufgabe 1.2.3 4 BE\nBestimmen Sie die Uhrzeit, zu der die Staulänge am stärksten zunimmt.\nZeigen Sie, dass der zugehörige Wert der momentanen Änderungsrate zwischen\n\nAufgabe 1.2.4 3 BE\nErmitteln Sie den Zeitpunkt, zu dem der Stau am längsten ist.\nBegründen Sie Ihre Angabe.\nIm",
+   "blocks": [
+    [
+     1,
+     4
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|B2",
+   "y": "2022-23",
+   "part": "B",
+   "label": "2",
+   "ttl": "Vektorgeometrie · Auf einem ebenen, horizontalen Gelände steht",
+   "be": 25,
+   "min": 48,
+   "page": 10,
+   "text": "Pflichtaufgabe 2 (25 BE)\nAuf einem ebenen, horizontalen Gelände steht\nWerbeflächen befestigt sind. In der Abbildung 1 ist eine der Werbeflächen grau dargestellt. Der\nMast verläuft ebenso wie die seitlichen Kanten der Werbeflächen vertikal. Sein Durchmesser wird in der Aufgabe vernachlässigt.\nIn einem Koordinatensystem wird das Gelände durch die x-y-Ebene beschrieben. Eine Längeneinheit im Koordinatensystem entspricht 1 m in der Wirklichkeit. Der Mittelpunkt der Grundfläche des Masts wird durch den Koordinatenursprung\n\nAufgabe 2.1 5 BE\nBestimmen Sie den Flächeninhalt der grau dargestellten Werbefläche ABED. Runden Sie Ihr Ergebnis auf eine Nachkommastelle.\nPrüfen Sie, ob die beiden anderen Werbeflächen einen rechten Winkel einschließen.\n\nAufgabe 2.2 3 BE\nWeisen Sie nach, dass der Mast das Dreieck DEF nicht in seinem Schwerpunkt\n\nAufgabe 2.3 5 BE\nBegründen Sie, dass der Abstand der grau dargestellten Werbefläche ABED zum\nMast mit dem Abstand des Mittelpunkts der Kante DE zum Mast übereinstimmt.\n\nAufgabe 2.4 6 BE\nM ist derjenige Punkt auf der Mittelachse des Mastes, der sich in Höhe der",
+   "blocks": [
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|B3a",
+   "y": "2022-23",
+   "part": "B",
+   "label": "3a",
+   "ttl": "Analysis · Betrachtet wird weiterhin der Mast, dessen Mittelachse die z-Achse dar…",
+   "be": 15,
+   "min": 28,
+   "page": 11,
+   "text": "Wahlaufgabe 3a (15 BE)\nBetrachtet wird weiterhin der Mast, dessen Mittelachse die z-Achse darstellt, mit den dargestellten Werbefläche ABED. Die Sicht des Kindes wird durch eine Mauer eingeschränkt. Die obere Kante der Mauer wird im Modell durch die Strecke zwischen\nDer Punkt, von dem der Blick des Kindes ausgeht, wird gen Teil der Werbefläche, der durch das Dreieck GBH\n\nAufgabe 3.1 1 BE\nGeben Sie an, wie viele Meter das aufrechtstehende Kind von der Mauer entfernt ist.\nEine Sichtlinie verläuft im Modell von K zu G.\n\nAufgabe 3.2.1 3 BE\nBerechnen Sie die Größe des Winkels zwischen Sichtlinie und Gelände.\n\nAufgabe 3.2.2 3 BE\nVon K aus kann das Kind entlang dieser Sichtlinie auch auf die Innenseite der WerGeben Sie an, welche Gemeinsamkeit die Koordinaten aller Punkte dieser WerbefläBestimmen Sie die Koordinaten des Punktes auf der Innenseite dieser Werbefläche, den das Kind entlang dieser Blickrichtung gerade noch sehen kann.\n\nAufgabe 3.3 8 BE\nMauerkante PQ zu H.\nBestimmen Sie den prozentualen Anteil dieser Fläche, der von dem Kind noch gese-",
+   "blocks": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2022-23|B3b",
+   "y": "2022-23",
+   "part": "B",
+   "label": "3b",
+   "ttl": "Stochastik · Eine Marktforschung hat ergeben, dass durchschnittlich 60 % der Besuch…",
+   "be": 15,
+   "min": 28,
+   "page": 12,
+   "text": "Wahlaufgabe 3b (15 BE) findet sich ein Einkaufszentrum mit einem großen Elektronikfachmarkt.\nEine Marktforschung hat ergeben, dass durchschnittlich 60 % der Besucher des Einkaufszentrums auch dem Elektronikfachmarkt einen Besuch abstatten. Durchschnittlich jeder dritte Besucher des Elektronikfachmarktes erwirbt bei seinem Besuch min-\n\nAufgabe 3.1 1 BE\nGeben Sie die Wahrscheinlichkeit dafür an, dass ein Besucher des Einkaufszentrums den Elektronikfachmarkt besucht und diesen ohne einen erworbenen Artikel wieder\n\nAufgabe 3.2 8 BE\nAm ersten verkaufsoffenen Sonntag vor Weihnachten werden in dem Einkaufszentrum 10 000 Besucher erwartet. Der Elektronikfachmarkt kalkuliert aufgrund des anstehenden Weihnachtsfestes mit einem durchschnittlichen Einkaufswert von\nErmitteln Sie auf der Grundlage dieser Annahmen, mit welchem Umsatz der Elektronikmarkt an diesem Sonntag im Mittel rechnen kann.\nBestimmen Sie die Wahrscheinlichkeit dafür, dass der Umsatz um mehr als 2 % von dem einkalkulierten Umsatz abweicht.\n\nAufgabe 3.3 6 BE\nUm mehr Besucher des Einkaufzentrums in den Elektronikfachmarkt zu locke",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A1",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Funktionen untersuchen, Differenzialrechnung",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "Aufgabe 1 5 BE\nAntwort richtig. Kreuzen Sie das jeweilige Feld an.\nEin möglicher Funktionsterm der ersten Ableitungsfunktion von f mit\nIn der nebenstehenden Abbildung ist der Graph der  f' ersten Ableitungsfunktion f ′ einer in  definierten ganzrationalen Funktion f dritten Grades dargestellt.\nWelche der folgenden Aussagen ist falsch? f hat keine Wendestelle. f hat genau zwei lokale Extremstellen. f hat mindestens eine Nullstelle.",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A2",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 3,
+   "text": "Aufgabe 2.1 2 BE\nZeigen Sie rechnerisch, dass der Graph von f symmetrisch bezüglich des Koordina-\n\nAufgabe 2.2 3 BE\nNebenstehend ist der Graph von f dargestellt.  3\nVeranschaulichen Sie die geometrische Bedeutung\nGeben Sie den Wert des Integrals",
+   "blocks": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A3",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "kartesischen Koordinatensystem ein Viereck ABCD.\n\nAufgabe 3.1 3 BE\nZeigen Sie, dass das Viereck ein Rechteck, aber kein Quadrat ist.\n\nAufgabe 3.2 2 BE\nBegründen Sie, dass zwei Seiten des Vierecks parallel zu einer der Koordinaten-",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A4",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Es werden die Behälter A, B und C betrachtet. In diesen Behältern befinden sich schwarze und weiße Kugeln mit folgender Aufteilung:\nEs wird ein Behälter zufällig ausgewählt und anschließend daraus eine Kugel zufällig\n\nAufgabe 4.1 2 BE\nZeigen Sie, dass die Wahrscheinlichkeit, eine schwarze Kugel zu ziehen,  beträgt.\n\nAufgabe 4.2 3 BE\nEs wird eine schwarze Kugel gezogen.\nErmitteln Sie die Wahrscheinlichkeit dafür, dass diese Kugel aus Behälter A stammt.\nWählen Sie zwei beliebige Aufgaben aus.",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A5",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 5.1 1 BE\nBegründen Sie, dass alle Geraden der Schar parallel zueinander verlaufen.\n\nAufgabe 5.2 4 BE\nUntersuchen Sie, für welche Werte von a die Geraden der Schar genau einen gemein-",
+   "blocks": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A6",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 6.1 1 BE\nGeben Sie eine Gleichung einer solchen Funktion g an.\n\nAufgabe 6.2 4 BE\nExtremum besitzt und bestimmen Sie dessen Art.",
+   "blocks": [
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A7",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 7",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 7.1 2 BE\nZeigen Sie, dass einer dieser Punkte auf der z-Achse liegt.\n\nAufgabe 7.2 3 BE\nSkizzieren Sie die Menge der Punkte Pk in einem zweidimensionalen kartesischen",
+   "blocks": [
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A8",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 8",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Aufgabe 8.1 2 BE\nGeben Sie die Gleichung der Geraden an, die durch die Punkte A und C verläuft.\nGeben Sie den Mittelpunkt der Diagonalen des Quadrates an.\n\nAufgabe 8.2 3 BE\nGeben Sie die Koordinaten eines weiteren Eckpunkts des Quadrates an und begründen Sie Ihre Angabe.",
+   "blocks": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A9",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 9",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Ein Glücksrad hat zwei Sektoren, von denen einer schwarz und einer gelb ist.\nWird das Glücksrad einmal gedreht, wird der gelbe Sektor mit der Wahrscheinlichkeit p erzielt. Das Glücksrad wird mehrmals gedreht und die Farbe des erzielten Sektors\n\nAufgabe 9.1 2 BE\nGeben Sie im Sachzusammenhang ein Ereignis an, dessen Wahrscheinlichkeit mit\n\nAufgabe 9.2 3 BE\nDas Glücksrad wird zweimal gedreht.\nErmitteln Sie diejenigen Werte von p, für die die Wahrscheinlichkeit für ein gemischt-",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|A10",
+   "y": "2023-24",
+   "part": "A",
+   "label": "A 10",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Betrachtet werden die Zufallsgrößen X und Y.\n\nAufgabe 10.1 2 BE sowie der Standardabweichung 4.\n\nAufgabe 10.2 3 BE\nKreuzen Sie die beiden Wahlaufgaben an, die bewertet werden sollen:",
+   "blocks": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|B1",
+   "y": "2023-24",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Der Graph von f wird mit Gf bezeichnet.",
+   "be": 40,
+   "min": 76,
+   "page": 8,
+   "text": "Pflichtaufgabe 1 – Analysis (40 BE)\nDer Graph von f wird mit Gf bezeichnet.\n\nAufgabe 1.1.1 4 BE\nGeben Sie die Nullstelle und die Extremstelle der Funktion f an.\nGeben Sie das Monotonieverhalten des Graphen Gf der Funktion f an.\n\nAufgabe 1.1.2 5 BE\nErmitteln Sie die Anzahl der gemeinsamen Punkte dieser Gerade mit dem Graphen\nGf der Funktion f in Abhängigkeit von m .\n\nAufgabe 1.1.3 6 BE\nSkizzieren Sie den Graphen Gf der Funktion f und ein Rechteck mit folgenden\nEigenschaften in ein Koordinatensystem:\nEs gibt genau ein solches Rechteck, bei dem eine der Seitenlängen 3 ist.\nBerechnen Sie die andere Seitenlänge dieses Rechtecks.\n\nAufgabe 1.1.4 4 BE\nDie Abbildung zeigt den Graphen Gf der  y\nStammfunktion F von f . eine waagerechte Asymptote des Gra-\n\nAufgabe 1.2 5 BE\nFür jeden positiven reellen Wert a sind die in  definierten Funktionen fa mit\nBetrachtet wird die Fläche, die von der y-Achse, dem Graphen von fa und der\nTangente des Graphen von fa in Pa vollständig begrenzt wird.\nBerechnen Sie denjenigen Wert von a , für den diese Fläche den Inhalt 1 besitzt.\nWasserpflanzen können in den So",
+   "blocks": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|B2",
+   "y": "2023-24",
+   "part": "B",
+   "label": "2",
+   "ttl": "Analytische Geometrie · Ein Wohngebäude kann modellhaft durch den Körper ABCDEFGHIJKL dargeste…",
+   "be": 25,
+   "min": 48,
+   "page": 10,
+   "text": "Pflichtaufgabe 2 – Analytische Geometrie (25 BE)\nEin Wohngebäude kann modellhaft durch den Körper ABCDEFGHIJKL dargestellt werden (vgl. Abbildung). Der untere Teil des Gebäudes entspricht dem Quader\nABCDEFGH, das Dach dem ebenflächig begrenzten Körper EFGHIJKL.\nGegeben sind die Punkte:\nIm verwendeten Koordinatensystem stellt die x-y-Ebene den ebenen Untergrund dar.\nIn der Abbildung grau dargestellt ist die Symmetrieebene des Gebäudes. Sie verläuft\nEine Längeneinheit im Koordinatensystem entspricht 1 Meter in der Wirklichkeit.\n\nAufgabe 2.1 3 BE\nDie Kante GK liegt auf einer Geraden.\nGeben Sie eine Gleichung dieser Geraden an.\n\nAufgabe 2.2 4 BE\nBerechnen Sie den Inhalt der Dachfläche, die im Modell durch das Viereck GHLK\n\nAufgabe 2.3 4 BE\nDie Gleichung (I) und der Term (II) liefern gemeinsam einen Ansatz zur Berechnung der Koordinaten eines Punktes im Sachzusammenhang.\nFormulieren Sie eine passende Aufgabe im Sachzusammenhang.\nBeschreiben Sie die Bedeutung von (I) und (II) im Zusammenhang mit dieser Aufga-\n\nAufgabe 2.4 3 BE\nEs soll nachgewiesen werden, dass sich die Geraden, auf denen d",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2023-24|B3",
+   "y": "2023-24",
+   "part": "B",
+   "label": "3",
+   "ttl": "Stochastik · Der Mineralwasserhersteller „Lichtentanne“ verkauft Mineralwasser in F…",
+   "be": 25,
+   "min": 48,
+   "page": 12,
+   "text": "Pflichtaufgabe 3 – Stochastik (25 BE)\nDer Mineralwasserhersteller „Lichtentanne“ verkauft Mineralwasser in Flaschen. Die\nTagesproduktion beträgt 30 000 Flaschen. Am Ende der Produktionsstrecke wird bei den befüllten Flaschen in der nachstehenden Reihenfolge überprüft, ob\n- die Abfüllmenge im Toleranzbereich liegt (T).\nFalls der Verschluss nicht dicht ist, wird die Flasche ohne weitere Überprüfung aussortiert. Erfahrungsgemäß ist das im Durchschnitt bei jeder 50. Flasche der Fall. Bei fehlerfreiem Verschluss werden die beiden anderen Prüfungen vorgenommen. Falls wenigstens eine dieser Prüfungen negativ ausfällt, werden die entsprechenden\nFlaschen den Mitarbeitern zum Verbrauch überlassen. Im Mittel sind drei von 80\nEtiketten fehlerhaft angebracht. Die Abfüllmenge liegt bei 99,8 Prozent aller Flaschen\n\nAufgabe 3.1.1 2 BE\nErstellen Sie ein Baumdiagramm zum angegebenen Sachverhalt, welches alle Pfad-\n\nAufgabe 3.1.2 4 BE\nBestimmen Sie die Anzahl der Flaschen, die den Mitarbeitern durchschnittlich pro Tag\nAufgrund der hohen Fehlerquote bei den Verschlüssen wird der Zulieferer zu einer\nStel",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A1",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 1",
+   "ttl": "Multiple Choice: Funktionen untersuchen, Differenzialrechnung",
+   "be": 5,
+   "min": 18,
+   "page": 2,
+   "text": "Aufgabe 1 5 BE\nAntwort richtig. Kreuzen Sie das jeweilige Feld an.\nDie waagerechte Tangente an den Graphen der Funktion h mit\nDie Abbildung zeigt den Graphen\nDie folgenden Funktionen sind jeweils in ihrem größtmöglichen Definitionsbereich deWelche Funktion besitzt für unendlich große Argumente die Asymptote y  3 ?",
+   "blocks": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A2",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 2",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Ableitungsfunktion einer ganzrationalen Funktion f.\n\nAufgabe 2.1 1 BE\nDer Graph von f hat einen Extrempunkt.\nGeben Sie die Art dieses Extrempunkts an.\n\nAufgabe 2.2 4 BE\nErmitteln Sie eine Gleichung von f.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A3",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 3",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Gegeben sind für reelle Werte der Parameter b und c die Punkte\n\nAufgabe 3.1 1 BE\nGeben Sie eine Gleichung der Geraden g b an.\n\nAufgabe 3.2 4 BE",
+   "blocks": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A4",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 4",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 4,
+   "text": "Die Abbildung zeigt die Wahrscheinlich-\n\nAufgabe 4.1 2 BE dung einen Näherungswert für die Wahrscheinlichkeit, dass X um höchstens 1 vom\n\nAufgabe 4.2 3 BE\nBeschreiben Sie ein mögliches Zufallsexperiment, bei dem die Wahrscheinlichkeit eiGeben Sie dieses Ereignis an.\nWählen Sie zwei beliebige Aufgaben aus.",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A5",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 5",
+   "ttl": "Analysis",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 5 5 BE\nDie Tangente schließt mit den beiden Koordinatenachsen im ersten Quadranten ein\nBegründen Sie, dass der Flächeninhalt dieses Dreiecks unabhängig von a ist.",
+   "blocks": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A6",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 6",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 6 5 BE ben. Zwei Seiten des Rechtecks liegen auf den Koordinatenachsen. Für jedes n zerlegt der Graph von fn das zugehörige Rechteck in die Teilflächen T1 und T2.\nDie Abbildung zeigt den Sachverhalt für einen Wert\nWeisen Sie nach, dass der Anteil des Flächeninhalts von T1 am Flächeninhalt des",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A7",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 7",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 5,
+   "text": "Aufgabe 7.1 1 BE\nBegründen Sie, dass die Gerade g parallel zur Grundfläche der Pyramide verläuft.\n\nAufgabe 7.2 4 BE\nEine Gerade h enthält S und verläuft senkrecht zur Grundfläche der Pyramide.\nSie schneidet die Pyramidenkante BC .\nErmitteln Sie für diesen Fall die Koordinaten von S.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A8",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 8",
+   "ttl": "Vektorgeometrie",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Aufgabe 8 5 BE",
+   "blocks": [
+    [
+     2,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A9",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 9",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Aufgabe 9 5 BE\nEin Glücksrad hat drei Sektoren (rot, gelb und blau), wobei der rote und der gelbe\nSektor gleich groß sind. Das Glücksrad wird dreimal gedreht.\nBetrachtet wird das Ereignis: „Es wird genau einmal blau gedreht“.\nBestimmen Sie die Größen der Zentriwinkel der drei Sektoren, so dass die Wahrscheinlichkeit für dieses Ereignis möglichst groß ist.",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|A10",
+   "y": "2024-25",
+   "part": "A",
+   "label": "A 10",
+   "ttl": "Stochastik",
+   "be": 5,
+   "min": 18,
+   "page": 6,
+   "text": "Die Wahrscheinlichkeit für das gleichzeitige Eintreten der beiden Ereignisse sei p.\n\nAufgabe 10.1 2 BE\n\nAufgabe 10.2 3 BE\nBestimmen Sie die Wahrscheinlichkeit PA B in Abhängigkeit von p.\nKreuzen Sie die beiden Wahlaufgaben an, die bewertet werden sollen:",
+   "blocks": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|B1",
+   "y": "2024-25",
+   "part": "B",
+   "label": "1",
+   "ttl": "Analysis · Geben Sie die Koordinaten je eines Hochpunktes und je eines Wendepunkt…",
+   "be": 30,
+   "min": 57,
+   "page": 8,
+   "text": "Pflichtaufgabe 1 – Analysis (30 BE)\n\nAufgabe 1.1.1 3 BE\nGeben Sie die Koordinaten je eines Hochpunktes und je eines Wendepunktes des\n\nAufgabe 1.1.2 7 BE\nSkalieren Sie in der Abbildung 1 auf dem Arbeitsblatt die y-Achse so, dass\nBegründen Sie die vorhandene SkalieDie Fläche, die der Graph der Funktion w a,b mit der Abszissenachse im Intervall\n   x  vollständig begrenzt, lässt sich ohne Integralrechnung bestimmen.\nErläutern Sie das Vorgehen, das dieser Überlegung zugrunde liegt und veranschaulichen Sie es in Abbildung 1 auf dem Arbeitsblatt.\nGeben Sie den Flächeninhalt an.\nBei einem Talentwettbewerb werden die Darbietungen unter anderem mithilfe der\nApplausstärke bewertet. Die zeitliche Entwicklung der Applausstärke der einzelnen\nDarbietungen lässt sich jeweils durch eine in  definierte Funktion beschreiben.\nDabei ist t jeweils die seit dem\nBeginn des Applauses verganben jeweils die Lautstärke in der\nDie Applausstärke der ersten\nAbbildung 2 zeigt den Graphen\n\nAufgabe 1.2.1 2 BE\nErmitteln Sie grafisch in der Abbildung 2 auf dem Arbeitsblatt die Länge des Zeitraums, in dem die Applaus",
+   "blocks": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|B2",
+   "y": "2024-25",
+   "part": "B",
+   "label": "2",
+   "ttl": "Analytische Geometrie · Geben Sie die Koordinaten des Punktes G an.",
+   "be": 20,
+   "min": 38,
+   "page": 11,
+   "text": "Pflichtaufgabe 2 – Analytische Geometrie (20 BE) sind Eckpunkte des schiefen Prismas ABCDEFGH, dessen sechs Seitenflächen jeweils Parallelogramme sind (vgl. Abbildung 1).\n\nAufgabe 2.1 3 BE\nGeben Sie die Koordinaten des Punktes G an.\nDer Quader AKLMNPGQ umschließt das\n\nAufgabe 2.2.1 8 BE\nDas A/V-Verhältnis beschreibt das Verhältnis zwischen Oberflächeninhalt und Volumen\nUntersuchen Sie rechnerisch, ob das Prisma\nABCDEFGH oder der umschließende Quader das größere A/V-Verhältnis besitzt.  Abbildung 2\n\nAufgabe 2.2.2 5 BE\nDie Gerade g verläuft durch die Eckpunkte Q und K des Quaders und schneidet die\nSeitenfläche ADHE des Prismas in einem Punkt S.\nBerechnen Sie die Koordinaten des Punktes S.\n\nAufgabe 2.3 4 BE\nGeben Sie alle Eckpunkte des Prismas ABCDEFGH an, die in der Ebene E0 liegen.",
+   "blocks": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "2024-25|B3",
+   "y": "2024-25",
+   "part": "B",
+   "label": "3",
+   "ttl": "Stochastik · In der Schülerfirma eines Beruflichen Gymnasiums arbeiten 30 Schüler…",
+   "be": 20,
+   "min": 38,
+   "page": 12,
+   "text": "Pflichtaufgabe 3 – Stochastik (20 BE)\nIn der Schülerfirma eines Beruflichen Gymnasiums arbeiten 30 Schüler, darunter\n12 weibliche Schüler (Ereignis W). Die Firma organisiert ein Sommerfest. Hierfür teilen\nGruppe auf.  der Schüler der Firma werden der „Food“-Gruppe zugeteilt. Nach dem\nEinschreiben in die Gruppenlisten sind fünf weibliche Schüler in der „Non-Food“-\n\nAufgabe 3.1 3 BE\nErstellen Sie eine vollständige Vierfeldertafel.\nBeschreiben Sie im Sachzusammenhang ein Ereignis, dessen Wahrscheinlichkeit\n\nAufgabe 3.2 2 BE\nBestimmen Sie die Wahrscheinlichkeit dafür, dass ein zufällig ausgewählter weiblicher\nSchüler der Firma in der „Non-Food“-Gruppe arbeitet.\n\nAufgabe 3.3 2 BE\nBeurteilen Sie die folgende Aussage:\nDie „Non-Food“-Gruppe organisiert ein Kinderquiz. An diesem nehmen 10 Kinder teil.\nJedes teilnehmende Kind erdreht an einem Glücksrad ein Themengebiet, aus dem es nachfolgend eine Frage beantworten muss. Den drei Themengebieten sind folgende\nSektorgrößen des Glücksrads zugeordnet:\n„Filmhelden“  … ein Viertel der Glücksradfläche\n„Spitzensportler“  … ein Fünftel der Glücksradflä",
+   "blocks": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     2
+    ]
+   ]
+  }
+ ],
+ "pdfs": {
+  "2015-16": "pdf/mathe/2015-16.pdf",
+  "2016-17": "pdf/mathe/2016-17.pdf",
+  "2017-18": "pdf/mathe/2017-18.pdf",
+  "2019-20": "pdf/mathe/2019-20.pdf",
+  "2019-20 Nachprüfung": "pdf/mathe/2019-20-nachpruefung.pdf",
+  "2020-21": "pdf/mathe/2020-21.pdf",
+  "2021-22": "pdf/mathe/2021-22.pdf",
+  "2022-23": "pdf/mathe/2022-23.pdf",
+  "2023-24": "pdf/mathe/2023-24.pdf",
+  "2024-25": "pdf/mathe/2024-25.pdf"
+ },
+ "lsg": {
+  "2016-17": "pdf/mathe/2016-17-loesung.pdf",
+  "2017-18": "pdf/mathe/2017-18-loesung.pdf",
+  "2019-20": "pdf/mathe/2019-20-loesung.pdf",
+  "2019-20 Nachprüfung": "pdf/mathe/2019-20-nachpruefung-loesung.pdf",
+  "2020-21": "pdf/mathe/2020-21-loesung.pdf",
+  "2021-22": "pdf/mathe/2021-22-loesung.pdf",
+  "2022-23": "pdf/mathe/2022-23-loesung.pdf",
+  "2023-24": "pdf/mathe/2023-24-loesung.pdf",
+  "2024-25": "pdf/mathe/2024-25-loesung.pdf"
+ },
+ "lsgname": "Lösung",
+ "teile": [
+  [
+   "A",
+   "Teil A"
+  ],
+  [
+   "B",
+   "Teil B"
+  ]
+ ],
+ "intro": "Leistungskurs Mathematik, schriftlich. Aufgaben aus den Abiturprüfungen 2015-16 bis 2024-25, Wahlpflichtbereich 1. Der Aufgabentext enthält nur den lesbaren Teil, Formeln und Grafiken stehen im PDF.",
+ "pdfonly": true,
+ "lbword": "Gebiete",
+ "unit": "BE"
+}

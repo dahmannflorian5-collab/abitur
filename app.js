@@ -13,6 +13,10 @@ let user=null,FACH=[],D={},S=null;           // D[fach]=Daten, S=Zustand des akt
 let F={teil:'all',jahr:'all',block:null,status:'all',lb:0,q:''};
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+const tmin=t=>t.min??t.be*MIN_PRO_BE;
+const durM=m=>m>=120?`${Math.floor(m/60)} h ${m%60?(m%60)+' min':''}`.trim():m+' min';
+const teilName=(d,p)=>((d.teile||[['A','Teil A'],['B','Teil B']]).find(x=>x[0]===p)||[0,p])[1];
+const beTxt=(d,t)=>d.unit==='min'?`${t.min} min`:`${t.be} BE`;
 const dur=be=>{const m=be*MIN_PRO_BE;return m>=120?`${Math.floor(m/60)} h ${m%60?(m%60)+' min':''}`.trim():m+' min'};
 
 /* ---------- Daten ---------- */
@@ -53,6 +57,7 @@ function debounce(key,fn,ms=700){clearTimeout(timers[key]);timers[key]=setTimeou
 /* ---------- Hilfen ---------- */
 const taskLabel=t=>t.part==='A'?(t.label||'Teil A'):'Aufgabe '+t.label;
 const taskTitle=(d,t)=>{
+  if(t.ttl)return t.ttl;
   if(t.part==='A')return t.title||t.text.split('\n')[0].slice(0,90);
   const m=d.byId[t.main];const first=t.text.split('\n').find(x=>x.trim()&&!/^Aufgabe\s+[\d.]+/.test(x.trim()))||t.text;
   return (m&&m.title?m.title+': ':'')+first.trim().slice(0,110);
@@ -109,7 +114,7 @@ function login(msg){
 }
 async function viewHome(){
   FACH=FACH.length?FACH:await getJSON('data/faecher.json');
-  app.innerHTML=`<section class="hero"><h1>Road to Abitur</h1><p class="lead">Wähle ein Prüfungsfach. Wirtschaft ist fertig aufgebaut, die anderen Fächer folgen, sobald die Prüfungsaufgaben da sind.</p></section>
+  app.innerHTML=`<section class="hero"><h1>Road to Abitur</h1><p class="lead">Wähle ein Prüfungsfach. Wirtschaft, Deutsch und Mathe sind aufgebaut, Englisch und Chemie folgen.</p></section>
   <div class="grid fgrid">${FACH.map(f=>`<${f.aktiv?'a':'div'} class="card ${f.aktiv?'':'off'}" style="--c:${f.farbe}" ${f.aktiv?`href="${href('f',f.id)}"`:''}>
     ${f.aktiv?'':'<span class="pill soon">in Vorbereitung</span>'}
     <div class="ic">${esc(f.name.slice(0,2))}</div><h3>${esc(f.name)}</h3><p>${esc(f.sub)}</p>
@@ -121,9 +126,9 @@ async function viewFach(id){
   const amp={neu:0,rot:0,gelb:0,gruen:0};
   d.lbs.forEach(l=>l.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>amp[S.ampel[`${l.n}.${bi}.${ii}`]||'neu']++)));
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › ${esc(f.name)}</div>
-  <h1>${esc(f.name)}</h1><p class="lead">${esc(f.sub)}. Sechs Lernbereiche, ${d.T.length} Aufgaben aus den Abiturprüfungen ${Object.keys(d.pdfs)[0]} bis 2024-25.</p>
-  <h2>Lernbereiche</h2>
-  <div class="grid">${d.lbs.map(l=>{const s=stats(d,l.n);return `<a class="card" style="--c:${l.col}" href="${href('f',id,'lb',l.n)}"><div class="ic">LB ${l.n}</div><h3>${esc(l.title)}</h3><p>${l.blocks.length} Themenblöcke, kam in ${l.b} von 30 langen Aufgaben vor</p><div class="bar"><b style="width:${s.pct}%"></b></div><div class="foot"><span>${s.n} Aufgaben</span><span>${s.done} gelöst</span></div></a>`}).join('')}</div>
+  <h1>${esc(f.name)}</h1><p class="lead">${d.intro?esc(d.intro):`${esc(f.sub)}. Sechs Lernbereiche, ${d.T.length} Aufgaben aus den Abiturprüfungen ${Object.keys(d.pdfs)[0]} bis 2024-25.`}</p>
+  <h2>${esc(d.lbword||'Lernbereiche')}</h2>
+  <div class="grid">${d.lbs.map(l=>{const s=stats(d,l.n);return `<a class="card" style="--c:${l.col}" href="${href('f',id,'lb',l.n)}"><div class="ic">LB ${l.n}</div><h3>${esc(l.title)}</h3><p>${l.blocks.length} Themenblöcke, ${l.note?esc(l.note):`kam in ${l.b} von 30 langen Aufgaben vor`}</p><div class="bar"><b style="width:${s.pct}%"></b></div><div class="foot"><span>${s.n} Aufgaben</span><span>${s.done} gelöst</span></div></a>`}).join('')}</div>
   <h2>Extras</h2>
   <div class="extras"><button type="button" data-act="random">Zufallsaufgabe<small>zieht eine offene Aufgabe</small></button>
   <a href="${href('f',id,'alle')}">Alle Aufgaben<small>${d.T.length} Stück, mit Filter und Suche</small></a>
@@ -141,7 +146,7 @@ function viewRahmen(id){
 }
 function taskRow(d,t){
   const l=d.lb(d.lbOf(t)[0]);const done=pr(t.id).done;
-  return `<a class="task ${done?'done':''}" style="--c:${l?l.col:'#6a8dff'}" href="${href('f',S.fach,'a',enc(t.id))}"><span class="ck"></span><div><div class="tt">${esc(taskTitle(d,t))}</div><div class="tm"><span class="pill">${esc(t.y)}</span><span class="pill">${t.part==='A'?'Teil A':'Teil B'}</span><span class="pill">${esc(taskLabel(t))}</span>${d.lbOf(t).map(n=>`<span class="pill c" style="--c:${d.lb(n).col}">LB ${n}</span>`).join('')}</div></div><div class="tz">${t.be} BE<br>${dur(t.be)}</div></a>`;
+  return `<a class="task ${done?'done':''}" style="--c:${l?l.col:'#6a8dff'}" href="${href('f',S.fach,'a',enc(t.id))}"><span class="ck"></span><div><div class="tt">${esc(taskTitle(d,t))}</div><div class="tm"><span class="pill">${esc(t.y)}</span><span class="pill">${esc(teilName(d,t.part))}</span><span class="pill">${esc(taskLabel(t))}</span>${d.lbOf(t).map(n=>`<span class="pill c" style="--c:${d.lb(n).col}">LB ${n}</span>`).join('')}</div></div><div class="tz">${beTxt(d,t)}${d.unit==='min'?'':'<br>'+durM(tmin(t))}</div></a>`;
 }
 function filterTasks(d,L){
   const q=F.q.trim().toLowerCase();
@@ -151,7 +156,7 @@ function filterTasks(d,L){
 function filterBar(d,withLb){
   const years=[...new Set(d.T.map(t=>t.y))].sort();
   const ch=(k,v,t)=>`<button class="chip ${F[k]===v?'on':''}" data-act="flt" data-k="${k}" data-v="${esc(v)}" type="button">${esc(t)}</button>`;
-  return `<div class="chips">${ch('teil','all','Alle')}${ch('teil','A','Teil A')}${ch('teil','B','Teil B')}<span style="width:10px"></span>${ch('status','all','Alle Stände')}${ch('status','open','Offen')}${ch('status','done','Gelöst')}</div>
+  return `<div class="chips">${ch('teil','all','Alle')}${(d.teile||[['A','Teil A'],['B','Teil B']]).map(x=>ch('teil',x[0],x[1])).join('')}<span style="width:10px"></span>${ch('status','all','Alle Stände')}${ch('status','open','Offen')}${ch('status','done','Gelöst')}</div>
   <div class="chips">${ch('jahr','all','Alle Jahre')}${years.map(y=>ch('jahr',y,y)).join('')}</div>
   ${withLb?`<div class="chips">${ch('lb',0,'Alle LB')}${d.lbs.map(l=>ch('lb',l.n,'LB '+l.n)).join('')}</div>`:''}`;
 }
@@ -186,14 +191,15 @@ async function viewAlle(id){
 function nachHTML(d,t){
   const r=d.ref;if(!r)return'';
   const m=d.byId[t.main];const txt=t.text+' '+(m&&m.text||'');
-  const hit=r.gesetze.filter(g=>new RegExp(g.kw,'i').test(txt));
+  const hit=(r.gesetze||[]).filter(g=>new RegExp(g.kw,'i').test(txt));
   const chip=g=>`<a class="chip" target="_blank" rel="noopener" href="${esc(g.u)}" title="${esc(g.n)}">${esc(g.k)} <span style="color:var(--mut)">${esc(g.n)}</span></a>`;
-  const rest=r.gesetze.filter(g=>!hit.includes(g));
+  const rest=(r.gesetze||[]).filter(g=>!hit.includes(g));
   return `<div class="panel anh"><h3>Zum Nachschlagen</h3>
-  <div class="row" style="margin:8px 0"><a class="btn pri" target="_blank" rel="noopener" href="${esc(r.formel.f)}">Formelsammlung öffnen</a><a class="btn ghost" href="${esc(r.formel.f)}" download="Formelsammlung Wirtschaft.pdf">herunterladen</a></div>
+  <div class="row" style="margin:8px 0"><a class="btn pri" target="_blank" rel="noopener" href="${esc(r.formel.f)}">${esc(r.formel.btn||'Formelsammlung öffnen')}</a><a class="btn ghost" href="${esc(r.formel.f)}" download="${esc(r.formel.dl||'Formelsammlung Wirtschaft.pdf')}">herunterladen</a></div>
   <p class="anl" style="margin-top:2px">${esc(r.formel.l)}</p>
+  ${(r.extra||[]).length?`<div class="chips">${r.extra.map(e=>`<a class="chip" target="_blank" rel="noopener" href="${esc(e.f)}">${esc(e.n)}</a>`).join('')}</div>`:''}
   ${hit.length?`<p class="anl"><b>Passende Gesetze zu dieser Aufgabe</b> (nach Stichwörtern im Aufgabentext, also nur ein Vorschlag):</p><div class="chips">${hit.map(chip).join('')}</div>`:''}
-  <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut);font-size:13.5px">Alle Gesetze</summary><div class="chips" style="margin-top:8px">${rest.map(chip).join('')}<a class="chip" target="_blank" rel="noopener" href="${esc(r.portal)}">Weitere Gesetze auf gesetze-im-internet.de</a></div></details></div>`;
+  ${rest.length?`<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut);font-size:13.5px">Alle Gesetze</summary><div class="chips" style="margin-top:8px">${rest.map(chip).join('')}<a class="chip" target="_blank" rel="noopener" href="${esc(r.portal)}">Weitere Gesetze auf gesetze-im-internet.de</a></div></details>`:''}</div>`;
 }
 function anhangHTML(d,t){
   const a=(d.att||{})[t.id];if(!a)return'';
@@ -202,7 +208,7 @@ function anhangHTML(d,t){
   let h='<div class="panel anh"><h3>Anhang zur Aufgabe</h3>';
   if(a.ws)h+=a.ws.map(w=>`<p class="anl"><b>${esc(w.l)}</b>: ${w.k==='Arbeitsblatt'?'zum Ausfüllen, nur diese eine Seite.':'nur diese eine Seite.'}</p><div class="row"><a class="btn pri" href="${esc(w.f)}" download="${esc(nm(w.l.replace(/ \(.*\)$/,'')+' (einzeln)'))}">${w.k==='Arbeitsblatt'?'Arbeitsblatt':'Anlage'} einzeln als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(w.f)}">ansehen</a></div>`).join('');
   if(a.full)h+=`<p class="anl"><b>Aufgabe mit Anhang</b>: Aufgabenseite (${pg(a.full)}) und dahinter ${a.ws.length>1?'die Anhänge':a.ws[0].k==='Arbeitsblatt'?'das Arbeitsblatt':'die Anlage'}, in einer Datei.</p><div class="row"><a class="btn" href="${esc(a.full.f)}" download="${esc(nm(taskLabel(t)+' mit Anhang'))}">Aufgabe mit Anhang als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.full.f)}">ansehen</a></div>`;
-  if(a.own)h+=`<p class="anl"><b>Diese Aufgabe mit Grafik oder Tabelle</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.own.f)}">ansehen</a></div>`;
+  if(a.own)h+=`<p class="anl"><b>${a.ws?'Diese Aufgabe':'Aufgabe einzeln'}</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.own.f)}">ansehen</a></div>`;
   return h+'</div>';
 }
 async function viewTask(id,tid){
@@ -210,13 +216,13 @@ async function viewTask(id,tid){
   const m=d.byId[t.main];const p=pr(t.id);const lbs=d.lbOf(t);const c=(d.lb(lbs[0])||{}).col||'#6a8dff';
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',id)}">${esc(d.name)}</a> › ${lbs.map(n=>`<a href="${href('f',id,'lb',n)}">LB ${n}</a>`).join(', ')} › ${esc(t.y)} ${esc(taskLabel(t))}</div>
   <h1 style="font-size:clamp(22px,4vw,32px)">${esc(t.part==='A'||!(m&&m.title)?taskTitle(d,t):taskLabel(t)+' · '+m.title)}</h1>
-  <div class="row" style="margin:10px 0 16px"><span class="pill">${esc(t.y)}</span><span class="pill">${t.part==='A'?'Teil A':'Teil B'} · ${esc(taskLabel(t))}</span><span class="pill">${t.be} BE</span><span class="pill">Richtzeit ${dur(t.be)}</span>${(t.blocks||[]).map(([l,b])=>`<a class="pill c" style="--c:${d.lb(l).col};text-decoration:none" href="${href('f',id,'lb',l)}">LB ${l} · ${esc(d.lb(l).blocks[b].name)}</a>`).join('')}</div>
+  <div class="row" style="margin:10px 0 16px"><span class="pill">${esc(t.y)}</span><span class="pill">${esc(teilName(d,t.part))} · ${esc(taskLabel(t))}</span>${d.unit==='min'?'':`<span class="pill">${t.be} BE</span>`}<span class="pill">${d.unit==='min'?'Arbeitszeit':'Richtzeit'} ${durM(tmin(t))}</span>${(t.blocks||[]).map(([l,b])=>`<a class="pill c" style="--c:${d.lb(l).col};text-decoration:none" href="${href('f',id,'lb',l)}">LB ${l} · ${esc(d.lb(l).blocks[b].name)}</a>`).join('')}</div>
   ${m&&m.text&&m.id!==t.id?`<details class="aus"${m.text.length<1100?' open':''}><summary>Ausgangslage der Gesamtaufgabe</summary><div class="ft" style="margin-top:8px">${fmtText(m.text)}</div></details>`:''}
-  <div class="panel"><div class="ft">${fmtText(t.text)}</div>${t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
+  <div class="panel"><div class="ft">${fmtText(t.text)}</div>${d.pdfonly?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Formeln, Grafiken und Tabellen fehlen in diesem Text. Die vollständige Aufgabe steht im PDF.</p>':t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   ${anhangHTML(d,t)}
   ${nachHTML(d,t)}
-  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a><button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
-  <span class="grow"></span><span class="timer" id="tm" data-sec="${t.be*MIN_PRO_BE*60}">${t.be*MIN_PRO_BE}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
+  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a>${(d.lsg||{})[t.y]?`<a class="btn" target="_blank" rel="noopener" href="${esc(d.lsg[t.y])}">${esc(d.lsgname||'Lösung')} als PDF</a>`:''}<button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
+  <span class="grow"></span><span class="timer" id="tm" data-sec="${tmin(t)*60}">${tmin(t)}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
   <h2>Notizen</h2><div class="panel"><textarea id="tn" data-id="${esc(t.id)}" placeholder="Eigener Ansatz, Fehler, Merksätze">${esc(p.note||'')}</textarea></div>
   <h2>Deine Lösung</h2><div class="panel">${filesHTML('aufgabe',t.id)}<p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">PDF, Foto oder Textdatei. Die Dateien sind privat und nur mit deinem Login sichtbar.</p></div>`;
   let iv=null;$('#tmb').onclick=()=>{const el=$('#tm');if(iv){clearInterval(iv);iv=null;$('#tmb').textContent='Zeit starten';return}
