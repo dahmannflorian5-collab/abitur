@@ -20,6 +20,7 @@ async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)thr
 async function loadFach(id){
   if(D[id])return D[id];
   const d=await getJSON('data/'+id+'.json');
+  try{d.att=await getJSON('data/anhang-'+id+'.json')}catch(e){d.att={}}
   d.T=d.tasks.filter(t=>t.part!=='M');
   d.byId=Object.fromEntries(d.tasks.map(t=>[t.id,t]));
   d.lbOf=t=>[...new Set((t.blocks||[]).map(b=>b[0]))];
@@ -181,6 +182,16 @@ async function viewAlle(id){
   <input id="sq" type="search" placeholder="Suchen, zum Beispiel Gewinnschwelle" value="${esc(F.q)}" style="margin:12px 0">${filterBar(d,true)}<div id="tl">${listHTML(d,d.T,S.eigene)}</div>`;
   $('#sq').oninput=e=>{F.q=e.target.value;$('#tl').innerHTML=listHTML(d,d.T,S.eigene)};
 }
+function anhangHTML(d,t){
+  const a=(d.att||{})[t.id];if(!a)return'';
+  const nm=(x,y)=>`${x} ${t.y}`.replace(/[\\/:*?"<>|]/g,'')+'.pdf';
+  const pg=x=>x.a===x.b?`Seite ${x.a}`:`Seite ${x.a} bis ${x.b}`;
+  let h='<div class="panel anh"><h3>Anhang zur Aufgabe</h3>';
+  if(a.ws)h+=a.ws.map(w=>`<p class="anl"><b>${esc(w.l)}</b>: ${w.k==='Arbeitsblatt'?'zum Ausfüllen, nur diese eine Seite.':'nur diese eine Seite.'}</p><div class="row"><a class="btn pri" href="${esc(w.f)}" download="${esc(nm(w.l.replace(/ \(.*\)$/,'')+' (einzeln)'))}">${w.k==='Arbeitsblatt'?'Arbeitsblatt':'Anlage'} einzeln als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(w.f)}">ansehen</a></div>`).join('');
+  if(a.full)h+=`<p class="anl"><b>Aufgabe mit Anhang</b>: Aufgabenseite (${pg(a.full)}) und dahinter ${a.ws.length>1?'die Anhänge':a.ws[0].k==='Arbeitsblatt'?'das Arbeitsblatt':'die Anlage'}, in einer Datei.</p><div class="row"><a class="btn" href="${esc(a.full.f)}" download="${esc(nm(taskLabel(t)+' mit Anhang'))}">Aufgabe mit Anhang als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.full.f)}">ansehen</a></div>`;
+  if(a.own)h+=`<p class="anl"><b>Diese Aufgabe mit Grafik oder Tabelle</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.own.f)}">ansehen</a></div>`;
+  return h+'</div>';
+}
 async function viewTask(id,tid){
   const d=await loadFach(id);await loadState(id);const t=d.byId[tid];if(!t)return await viewFach(id);
   const m=d.byId[t.main];const p=pr(t.id);const lbs=d.lbOf(t);const c=(d.lb(lbs[0])||{}).col||'#6a8dff';
@@ -189,6 +200,7 @@ async function viewTask(id,tid){
   <div class="row" style="margin:10px 0 16px"><span class="pill">${esc(t.y)}</span><span class="pill">${t.part==='A'?'Teil A':'Teil B'} · ${esc(taskLabel(t))}</span><span class="pill">${t.be} BE</span><span class="pill">Richtzeit ${dur(t.be)}</span>${(t.blocks||[]).map(([l,b])=>`<a class="pill c" style="--c:${d.lb(l).col};text-decoration:none" href="${href('f',id,'lb',l)}">LB ${l} · ${esc(d.lb(l).blocks[b].name)}</a>`).join('')}</div>
   ${m&&m.text&&m.id!==t.id?`<details class="aus"${m.text.length<1100?' open':''}><summary>Ausgangslage der Gesamtaufgabe</summary><div class="ft" style="margin-top:8px">${fmtText(m.text)}</div></details>`:''}
   <div class="panel"><div class="ft">${fmtText(t.text)}</div>${t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
+  ${anhangHTML(d,t)}
   <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a><button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${t.be*MIN_PRO_BE*60}">${t.be*MIN_PRO_BE}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
   <h2>Notizen</h2><div class="panel"><textarea id="tn" data-id="${esc(t.id)}" placeholder="Eigener Ansatz, Fehler, Merksätze">${esc(p.note||'')}</textarea></div>
