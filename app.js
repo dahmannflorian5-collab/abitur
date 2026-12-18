@@ -201,9 +201,9 @@ function nachHTML(d,t){
   const chip=g=>`<a class="chip" target="_blank" rel="noopener" href="${esc(g.u)}" title="${esc(g.n)}">${esc(g.k)} <span style="color:var(--mut)">${esc(g.n)}</span></a>`;
   const rest=(r.gesetze||[]).filter(g=>!hit.includes(g));
   return `<div class="panel anh"><h3>Zum Nachschlagen</h3>
-  <div class="row" style="margin:8px 0"><a class="btn pri" target="_blank" rel="noopener" href="${esc(r.formel.f)}">${esc(r.formel.btn||'Formelsammlung öffnen')}</a><a class="btn ghost" href="${esc(r.formel.f)}" download="${esc(r.formel.dl||'Formelsammlung Wirtschaft.pdf')}">herunterladen</a></div>
+  <div class="row" style="margin:8px 0"><a class="btn pri" target="_blank" rel="noopener" data-pv="${esc(r.formel.f)}" href="${esc(r.formel.f)}">${esc(r.formel.btn||'Formelsammlung öffnen')}</a><a class="btn ghost" href="${esc(r.formel.f)}" download="${esc(r.formel.dl||'Formelsammlung Wirtschaft.pdf')}">herunterladen</a></div>
   <p class="anl" style="margin-top:2px">${esc(r.formel.l)}</p>
-  ${(r.extra||[]).length?`<div class="chips">${r.extra.map(e=>`<a class="chip" target="_blank" rel="noopener" href="${esc(e.f)}">${esc(e.n)}</a>`).join('')}</div>`:''}
+  ${(r.extra||[]).length?`<div class="chips">${r.extra.map(e=>`<a class="chip" target="_blank" rel="noopener" data-pv="${esc(e.f)}" href="${esc(e.f)}">${esc(e.n)}</a>`).join('')}</div>`:''}
   ${hit.length?`<p class="anl"><b>Passende Gesetze zu dieser Aufgabe</b> (nach Stichwörtern im Aufgabentext, also nur ein Vorschlag):</p><div class="chips">${hit.map(chip).join('')}</div>`:''}
   ${rest.length?`<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--mut);font-size:13.5px">Alle Gesetze</summary><div class="chips" style="margin-top:8px">${rest.map(chip).join('')}<a class="chip" target="_blank" rel="noopener" href="${esc(r.portal)}">Weitere Gesetze auf gesetze-im-internet.de</a></div></details>`:''}</div>`;
 }
@@ -212,9 +212,9 @@ function anhangHTML(d,t){
   const nm=(x,y)=>`${x} ${t.y}`.replace(/[\\/:*?"<>|]/g,'')+'.pdf';
   const pg=x=>x.a===x.b?`Seite ${x.a}`:`Seite ${x.a} bis ${x.b}`;
   let h='<div class="panel anh"><h3>Anhang zur Aufgabe</h3>';
-  if(a.ws)h+=a.ws.map(w=>`<p class="anl"><b>${esc(w.l)}</b>: ${w.k==='Arbeitsblatt'?'zum Ausfüllen, nur diese eine Seite.':'nur diese eine Seite.'}</p><div class="row"><a class="btn pri" href="${esc(w.f)}" download="${esc(nm(w.l.replace(/ \(.*\)$/,'')+' (einzeln)'))}">${w.k==='Arbeitsblatt'?'Arbeitsblatt':'Anlage'} einzeln als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(w.f)}">ansehen</a></div>`).join('');
-  if(a.full)h+=`<p class="anl"><b>Aufgabe mit Anhang</b>: Aufgabenseite (${pg(a.full)}) und dahinter ${a.ws.length>1?'die Anhänge':a.ws[0].k==='Arbeitsblatt'?'das Arbeitsblatt':'die Anlage'}, in einer Datei.</p><div class="row"><a class="btn" href="${esc(a.full.f)}" download="${esc(nm(taskLabel(t)+' mit Anhang'))}">Aufgabe mit Anhang als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.full.f)}">ansehen</a></div>`;
-  if(a.own)h+=`<p class="anl"><b>${a.ws?'Diese Aufgabe':'Aufgabe einzeln'}</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" href="${esc(a.own.f)}">ansehen</a></div>`;
+  if(a.ws)h+=a.ws.map(w=>`<p class="anl"><b>${esc(w.l)}</b>: ${w.k==='Arbeitsblatt'?'zum Ausfüllen, nur diese eine Seite.':'nur diese eine Seite.'}</p><div class="row"><a class="btn pri" href="${esc(w.f)}" download="${esc(nm(w.l.replace(/ \(.*\)$/,'')+' (einzeln)'))}">${w.k==='Arbeitsblatt'?'Arbeitsblatt':'Anlage'} einzeln als PDF</a><a class="btn ghost" target="_blank" rel="noopener" data-pv="${esc(w.f)}" href="${esc(w.f)}">ansehen</a></div>`).join('');
+  if(a.full)h+=`<p class="anl"><b>Aufgabe mit Anhang</b>: Aufgabenseite (${pg(a.full)}) und dahinter ${a.ws.length>1?'die Anhänge':a.ws[0].k==='Arbeitsblatt'?'das Arbeitsblatt':'die Anlage'}, in einer Datei.</p><div class="row"><a class="btn" href="${esc(a.full.f)}" download="${esc(nm(taskLabel(t)+' mit Anhang'))}">Aufgabe mit Anhang als PDF</a><a class="btn ghost" target="_blank" rel="noopener" data-pv="${esc(a.full.f)}" href="${esc(a.full.f)}">ansehen</a></div>`;
+  if(a.own)h+=`<p class="anl"><b>${a.ws?'Diese Aufgabe':'Aufgabe einzeln'}</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" data-pv="${esc(a.own.f)}" href="${esc(a.own.f)}">ansehen</a></div>`;
   return h+'</div>';
 }
 async function viewTask(id,tid){
@@ -227,7 +227,7 @@ async function viewTask(id,tid){
   <div class="panel"><div class="ft">${fmtText(t.text)}</div>${d.pdfonly?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Formeln, Grafiken und Tabellen fehlen in diesem Text. Die vollständige Aufgabe steht im PDF.</p>':t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   ${anhangHTML(d,t)}
   ${nachHTML(d,t)}
-  <div class="row"><a class="btn pri" target="_blank" rel="noopener" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a>${(d.lsg||{})[t.y]?`<a class="btn" target="_blank" rel="noopener" href="${esc(d.lsg[t.y])}">${esc(d.lsgname||'Lösung')} als PDF</a>`:''}<button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
+  <div class="row"><a class="btn pri" target="_blank" rel="noopener" data-pv="${esc(d.pdfs[t.y])}" data-pg="${t.page}" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a>${(d.lsg||{})[t.y]?`<a class="btn" target="_blank" rel="noopener" data-pv="${esc(d.lsg[t.y])}" href="${esc(d.lsg[t.y])}">${esc(d.lsgname||'Lösung')} als PDF</a>`:''}<button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${tmin(t)*60}">${tmin(t)}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
   <h2>Notizen</h2><div class="panel"><textarea id="tn" data-id="${esc(t.id)}" placeholder="Eigener Ansatz, Fehler, Merksätze">${esc(p.note||'')}</textarea></div>
   <h2>Deine Lösung</h2><div class="panel">${filesHTML('aufgabe',t.id)}<p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">PDF, Foto oder Textdatei. Die Dateien sind privat und nur mit deinem Login sichtbar.</p></div>`;
@@ -242,6 +242,58 @@ async function viewEigene(id,eid){
   <h2>Notizen</h2><div class="panel"><textarea data-e="${e.id}" data-fld="note">${esc(e.note)}</textarea></div>
   <h2>Deine Lösung</h2><div class="panel">${filesHTML('eigene',e.id)}</div>`;
 }
+
+
+/* ---------- PDF-Betrachter (pdf.js, läuft in der Seite, ohne Browser-PDF-Anzeige) ---------- */
+let pdfjsP=null;
+function loadPdfjs(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  if(!pdfjsP)pdfjsP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/pdf.min.js';
+    sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{pdfjsP=null;no(new Error('pdf.js'))};document.head.appendChild(sc)});
+  return pdfjsP;
+}
+async function openPdf(url,page){
+  document.getElementById('pvw')?.remove();
+  const name=decodeURIComponent(url.split('/').pop().split('#')[0]);
+  const w=document.createElement('div');w.id='pvw';
+  w.innerHTML=`<div class="pvb"><button type="button" class="btn" data-pv-x="prev" aria-label="Vorherige Seite">‹</button><span class="pvn" id="pvn">…</span><button type="button" class="btn" data-pv-x="next" aria-label="Nächste Seite">›</button><span class="sp"></span><button type="button" class="btn" data-pv-x="zo" aria-label="Verkleinern">−</button><button type="button" class="btn" data-pv-x="zi" aria-label="Vergrößern">+</button><a class="btn" href="${esc(url)}" download="${esc(name)}">Laden</a><button type="button" class="btn pri" data-pv-x="close">Schließen</button></div><div class="pvs" id="pvs"><div class="pvl" id="pvl">PDF wird geladen …</div><canvas id="pvc"></canvas></div>`;
+  document.body.appendChild(w);document.body.style.overflow='hidden';
+  let doc=null,pg=Math.max(1,+page||1),zoom=1,busy=false,again=false;
+  const close=()=>{w.remove();document.body.style.overflow='';document.removeEventListener('keydown',kd);try{doc&&doc.destroy()}catch(e){}};
+  const kd=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)};
+  document.addEventListener('keydown',kd);
+  const fail=()=>{const l=document.getElementById('pvl');if(l){l.style.display='';l.innerHTML=`Das PDF lässt sich hier nicht anzeigen.<br><a class="btn pri" style="margin-top:12px" href="${esc(url)}" target="_blank" rel="noopener">Im Browser öffnen</a> <a class="btn" style="margin-top:12px" href="${esc(url)}" download="${esc(name)}">Herunterladen</a>`}};
+  async function draw(){
+    if(busy){again=true;return}busy=true;
+    try{
+      const p=await doc.getPage(pg),sc=document.getElementById('pvs'),cv=document.getElementById('pvc');if(!cv)return;
+      const v0=p.getViewport({scale:1}),fit=(sc.clientWidth-16)/v0.width,dpr=Math.min(window.devicePixelRatio||1,3);
+      const vp=p.getViewport({scale:fit*zoom*dpr});
+      cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);cv.style.width=Math.floor(vp.width/dpr)+'px';cv.style.height=Math.floor(vp.height/dpr)+'px';
+      await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      document.getElementById('pvl').style.display='none';
+      document.getElementById('pvn').textContent=`Seite ${pg} von ${doc.numPages}`;
+    }catch(e){fail()}
+    busy=false;if(again){again=false;draw()}
+  }
+  function go(dp){if(!doc)return;const n=Math.min(doc.numPages,Math.max(1,pg+dp));if(n!==pg){pg=n;document.getElementById('pvs').scrollTop=0;draw()}}
+  w.addEventListener('click',e=>{const x=e.target.closest('[data-pv-x]');if(!x)return;const k=x.dataset.pvX;
+    if(k==='close')close();else if(k==='prev')go(-1);else if(k==='next')go(1);
+    else if(k==='zi'){zoom=Math.min(4,zoom*1.25);draw()}else if(k==='zo'){zoom=Math.max(.6,zoom/1.25);draw()}});
+  let tx=null;w.addEventListener('touchstart',e=>{tx=e.touches.length===1&&zoom<=1.05?e.touches[0].clientX:null},{passive:true});
+  w.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>80)go(dx<0?1:-1)},{passive:true});
+  try{
+    const lib=await loadPdfjs();
+    doc=await lib.getDocument({url:url,withCredentials:false}).promise;
+    if(pg>doc.numPages)pg=doc.numPages;
+    draw();
+  }catch(e){fail()}
+}
+document.addEventListener('click',ev=>{
+  const a=ev.target.closest&&ev.target.closest('a[data-pv]');
+  if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;
+  ev.preventDefault();openPdf(a.dataset.pv,a.dataset.pg);
+});
 
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click',async ev=>{
