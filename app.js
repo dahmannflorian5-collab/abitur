@@ -136,7 +136,7 @@ async function viewFach(id){
   <h2>${esc(d.lbword||'Lernbereiche')}</h2>
   <div class="grid">${d.lbs.map(l=>{const s=stats(d,l.n);return `<a class="card" style="--c:${l.col}" href="${href('f',id,'lb',l.n)}"><div class="ic">LB ${l.n}</div><h3>${esc(l.title)}</h3><p>${l.blocks.length} Themenblöcke, ${l.note?esc(l.note):`kam in ${l.b} von 30 langen Aufgaben vor`}</p><div class="bar"><b style="width:${s.pct}%"></b></div><div class="foot"><span>${s.n} Aufgaben</span><span>${s.done} gelöst</span></div></a>`}).join('')}</div>
   <h2>Extras</h2>
-  <div class="extras"><button type="button" data-act="random">Zufallsaufgabe<small>zieht eine offene Aufgabe</small></button>
+  <div class="extras"><a href="${href('f',id,'check')}">Wissens-Check<small>Fragen je Thema, danach Selbsteinschätzung</small></a><button type="button" data-act="random">Zufallsaufgabe<small>zieht eine offene Aufgabe</small></button>
   <a href="${href('f',id,'alle')}">Alle Aufgaben<small>${d.T.length} Stück, mit Filter und Suche</small></a>
   <a href="${href('f',id,'rahmen')}">Prüfungsrahmen 2027<small>Aufbau, Hilfsmittel, Zeit</small></a></div>
   <h2>Dein Stand</h2>
@@ -184,7 +184,7 @@ async function viewLB(id,n){
   ${F.block&&F.block.startsWith(n+'.')?`<div class="chips"><button class="chip on" data-act="flt" data-k="block" data-v="" type="button">Themenblock: ${esc(l.blocks[+F.block.split('.')[1]].name)} ✕</button></div>`:''}
   ${filterBar(d,false)}
   <div id="tl">${listHTML(d,d.lbT[n]||[],S.eigene.filter(e=>e.lb===n))}</div>
-  <div class="row" style="margin-top:14px"><button class="btn" data-act="random" data-lb="${n}" type="button">Zufallsaufgabe aus diesem LB</button><button class="btn" data-act="neweigene" data-lb="${n}" type="button">+ Eigene Aufgabe</button></div>
+  <div class="row" style="margin-top:14px"><a class="btn pri" href="${href('f',id,'check',n)}">Wissens-Check zu diesem LB</a><button class="btn" data-act="random" data-lb="${n}" type="button">Zufallsaufgabe aus diesem LB</button><button class="btn" data-act="neweigene" data-lb="${n}" type="button">+ Eigene Aufgabe</button></div>
   <h2>Notizen und Lösungen zum Lernbereich</h2>
   <div class="panel"><textarea id="lbn" data-lb="${n}" placeholder="Notizen zum Lernbereich">${esc((S.lbn[n]||{}).note||'')}</textarea>${filesHTML('lb',String(n))}</div>`;
 }
@@ -298,6 +298,11 @@ document.addEventListener('click',ev=>{
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.act;
+  if(a==='ck-rate'&&CK){const x=CK.queue[CK.i],v=b.dataset.v;S.ampel[x.k]=v;CK.done++;CK.i++;drawCheck();window.scrollTo(0,0);
+    const {error}=await sb.from('abi_ampel').upsert({user_id:user.id,fach:S.fach,thema:x.k,status:v,updated_at:new Date().toISOString()},{onConflict:'user_id,fach,thema'});if(error)toast('Speichern fehlgeschlagen');return}
+  if(a==='ck-skip'&&CK){CK.i++;drawCheck();window.scrollTo(0,0);return}
+  if(a==='ck-again'&&CK){document.body.dataset.ckall=CK.queue.length?document.body.dataset.ckall:'1';return viewCheck(CK.id,CK.lb)}
+  if(a==='ck-all'&&CK){document.body.dataset.ckall=CK.alle?'0':'1';return viewCheck(CK.id,CK.lb)}
   if(a==='flt'){const k=b.dataset.k;let v=b.dataset.v;if(k==='lb')v=+v;if(k==='block'&&!v)v=null;F[k]=v;render();return}
   if(a==='blockfilter'){ev.preventDefault();F.block=b.dataset.k;render();setTimeout(()=>$('#aufg')?.scrollIntoView(),30);return}
   if(a==='ampel'){const k=b.dataset.k;const nx=AMP[(AMP.indexOf(S.ampel[k]||'neu')+1)%4];S.ampel[k]=nx;b.className='dot '+nx;b.title=AMPT[nx];
@@ -328,6 +333,40 @@ $('#logout').onclick=async()=>{await sb.auth.signOut();user=null;S=null;login()}
 
 /* ---------- Routing ---------- */
 let lastKey='';
+
+/* ---------- Wissens-Check (Fragenliste je Thema, Selbsteinschätzung setzt die Lernampel) ---------- */
+let CK=null;
+async function viewCheck(id,lb){
+  const d=await loadFach(id);await loadState(id);
+  let Q;try{Q=await getJSON('data/fragen-'+id+'.json')}catch(e){Q=null}
+  const f=FACH.find(x=>x.id===id);
+  if(!Q){app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',id)}">${esc(f.name)}</a> › Wissens-Check</div><h1>Wissens-Check</h1><p class="lead">Für dieses Fach gibt es noch keine Fragen.</p>`;return}
+  const all=[];
+  d.lbs.forEach(l=>{if(lb&&l.n!==lb)return;l.blocks.forEach((b,bi)=>b.items.forEach((it,ii)=>{const k=`${l.n}.${bi}.${ii}`;if(Q[k])all.push({k,lb:l,blk:b.name,it,q:Q[k]})}))});
+  const alle=document.body.dataset.ckall==='1';
+  let queue=all.filter(x=>alle||(S.ampel[x.k]||'neu')!=='gruen');
+  CK={id,lb:lb||0,all,queue,i:0,done:0,alle,Q,f};
+  drawCheck();
+}
+function drawCheck(){
+  const c=CK,f=c.f,back=c.lb?href('f',c.id,'lb',c.lb):href('f',c.id);
+  const crumbs=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',c.id)}">${esc(f.name)}</a> › Wissens-Check</div>`;
+  const cnt={neu:0,rot:0,gelb:0,gruen:0};c.all.forEach(x=>cnt[S.ampel[x.k]||'neu']++);
+  const stand=`<p class="anl">Lernampel in dieser Auswahl: ${cnt.gruen} sitzt, ${cnt.gelb} unsicher, ${cnt.rot} muss ich lernen, ${cnt.neu} noch nicht bewertet.</p>`;
+  if(!c.queue.length||c.i>=c.queue.length){
+    app.innerHTML=`${crumbs}<h1>Wissens-Check</h1><div class="panel"><h3>${c.queue.length?'Durchgang fertig':'Nichts mehr offen'}</h3><p>${c.queue.length?`Du hast ${c.done} Themen bewertet.`:'Alle Themen in dieser Auswahl stehen auf grün.'}</p>${stand}
+    <div class="row"><button class="btn pri" type="button" data-act="ck-again">${c.queue.length?'Noch einmal von vorn':'Alle Themen trotzdem abfragen'}</button><a class="btn" href="${back}">Zurück</a></div></div>`;return}
+  const x=c.queue[c.i],st=S.ampel[x.k]||'neu';
+  app.innerHTML=`${crumbs}<h1>Wissens-Check</h1>
+  <p class="lead">Beantworte die Fragen erst im Kopf, dann deckst du die Antwort auf. Danach schätzt du dich ein, die Lernampel passt sich an.</p>
+  <div class="panel" style="--c:${x.lb.col}"><p class="anl" style="margin-top:0">Thema ${c.i+1} von ${c.queue.length} · LB ${x.lb.n} ${esc(x.lb.title)} · ${esc(x.blk)}</p>
+  <h3>${esc(x.it.n)} <span class="dot ${st}" style="display:inline-block;vertical-align:middle;margin-left:6px" title="${AMPT[st]}"></span></h3>
+  ${x.q.map((qa,qi)=>`<details class="ckq"><summary>${qi+1}. ${esc(qa[0])}</summary><p>${esc(qa[1])}</p></details>`).join('')}
+  <p class="anl">Wie sicher warst du bei diesem Thema?</p>
+  <div class="row"><button class="btn" type="button" data-act="ck-rate" data-v="gruen">Sitzt</button><button class="btn" type="button" data-act="ck-rate" data-v="gelb">Unsicher</button><button class="btn" type="button" data-act="ck-rate" data-v="rot">Muss ich lernen</button><button class="btn ghost" type="button" data-act="ck-skip">Überspringen</button></div></div>
+  ${stand}<div class="row"><a class="btn ghost" href="${back}">Beenden</a><button class="btn ghost" type="button" data-act="ck-all">${c.alle?'Nur offene Themen':'Auch grüne Themen abfragen'}</button></div>`;
+}
+
 async function render(){
   if(!user)return;
   const p=location.hash.replace(/^#\/?/,'').split('/').map(decodeURIComponent);
@@ -341,6 +380,7 @@ async function render(){
       if(!r)return await viewFach(id);
       if(r==='lb')return await viewLB(id,+p[3]);
       if(r==='alle')return await viewAlle(id);
+      if(r==='check')return await viewCheck(id,+p[3]||0);
       if(r==='rahmen'){await loadFach(id);return await viewRahmen(id)}
       if(r==='a')return await viewTask(id,p[3]);
       if(r==='e')return await viewEigene(id,p[3]);
