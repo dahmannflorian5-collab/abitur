@@ -1,0 +1,81 @@
+<!--lead:Jedes Produkt durchläuft ein Leben: Es wird eingeführt, wächst, erreicht seinen Höhepunkt und verschwindet irgendwann wieder vom Markt. Das Modell des Produktlebenszyklus beschreibt diese Phasen mit Umsatz- und Gewinnkurve und sagt, welche Marketingmaßnahmen in welcher Phase passen. Hier klickst du dich durch die Phasen, probierst einen Relaunch aus und bestimmst die Phase eines Produkts aus echten Zahlen.-->
+<!--tags:Grafik|Einordnen|Argumentieren-->
+
+<section class="band"><div class="in">
+<h2>Die Kurven</h2>
+<p>Tippe auf eine Phase. Die Grenzen sind an Merkmalen der Kurven festgemacht, die du im Abi benennen solltest.</p>
+<div class="seg" data-g="r" data-d="n"><button data-v="n">ohne Relaunch</button><button data-v="j">mit Relaunch</button></div>
+<svg id="ch" viewBox="0 0 640 330" role="img" aria-label="Produktlebenszyklus mit Umsatz und Gewinn"></svg>
+<div id="pd"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Woran erkennst du die Grenzen?</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Übergang</th><th>Merkmal</th></tr></thead><tbody>
+<tr><td>Einführung → Wachstum</td><td>Gewinnschwelle: Der Gewinn wird positiv.</td></tr>
+<tr><td>Wachstum → Reife</td><td>Wendepunkt der Umsatzkurve: Der Umsatz wächst noch, aber die Zuwächse werden kleiner. Etwa hier liegt das Gewinnmaximum.</td></tr>
+<tr><td>Reife → Sättigung</td><td>Umsatzmaximum: Ab jetzt sinkt der Umsatz.</td></tr>
+<tr><td>Sättigung → Degeneration</td><td>Der Gewinn wird wieder negativ, der Umsatz fällt deutlich.</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Lehrbücher setzen die Grenzen nicht alle gleich. Manche lassen die Reife am Gewinnmaximum enden, andere am Umsatzmaximum. Im Abi zählt, dass du deine Zuordnung mit einem Merkmal aus dem Material begründest: „Der Umsatz steigt noch, die Zuwachsraten sinken aber seit 2024, deshalb Reifephase.“</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Phase aus Zahlen bestimmen</h2>
+<p>Ein Hersteller von Fitness-Trackern legt seine Zahlen vor (in Mio. €). Bestimme für jedes Jahr die Phase.</p>
+<div class="scroll"><table class="stack" id="ex"><thead><tr><th>Jahr</th><th>Umsatz</th><th>Zuwachs</th><th>Gewinn</th><th>Phase</th></tr></thead><tbody></tbody></table></div>
+<svg id="ec" viewBox="0 0 640 200" role="img" aria-label="Umsatz und Gewinn des Fitness-Trackers"></svg>
+<div class="out" id="sc"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kritik am Modell</h2>
+<div class="two">
+<div><h3>Was es leistet</h3><ul><li>gibt eine Ordnung für die Planung des Marketing-Mix</li><li>erinnert daran, rechtzeitig Nachfolger zu entwickeln</li><li>verbindet sich gut mit der Portfolioanalyse: Stars in der Wachstums-, Cash Cows in der Reifephase</li></ul></div>
+<div><h3>Wo es hakt</h3><ul><li>Dauer der Phasen ist nicht vorhersehbar (Nivea seit 1911, ein Handymodell zwei Jahre)</li><li>Die Phase erkennt man oft erst hinterher.</li><li>Der Verlauf ist keine Naturgesetzlichkeit: Marketing kann ihn verändern, Stichwort Relaunch.</li><li>Flops erreichen nie die Wachstumsphase.</li></ul></div>
+</div>
+<div class="merk"><p>Einführung: Verlust, Bekanntheit aufbauen. Wachstum: Gewinn steigt, Konkurrenz kommt. Reife: Gewinnmaximum, Differenzierung. Sättigung: Umsatz sinkt, Preiskampf, Relaunch prüfen. Degeneration: Verlust, eliminieren oder melken.</p></div>
+<div class="abi"><b>Im Abi:</b> Sehr häufig in Teil A: 2018-19 A3, 2019-20 A3, 2019-20 Nachtermin A3, dazu 2022-23 B 3.1. Typisch: Phase bestimmen und begründen, dann passende Maßnahmen aus dem Marketing-Mix ableiten. Nenne Maßnahmen für alle vier Instrumente und binde sie an das Produkt aus dem Material.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const g=(t,m,s)=>Math.exp(-(((t-m)/s)**2));
+const Bd=[0,1.69,4.16,6,7.9,12];
+const P=[['Einführung','klein, steigt langsam','negativ: hohe Kosten für Entwicklung, Werbung, Vertrieb','kaum, oft keine','Bekanntheit schaffen: Einführungswerbung, Proben, Influencer. Preis: Skimming oder Penetration. Ausgewählte Händler gewinnen.'],
+['Wachstum','steigt stark, Zuwächse werden größer','wird positiv, steigt schnell','Nachahmer treten auf','Marke stärken, Vertrieb ausbauen (mehr Händler, Onlineshop), erste Varianten. Preis halten oder leicht senken.'],
+['Reife','steigt noch, aber immer langsamer','erreicht etwa hier sein Maximum, beginnt zu sinken','viele Konkurrenten, Markt verteilt','Produktdifferenzierung (neue Farben, Größen), Erinnerungswerbung, Kundenbindung, Preis an Konkurrenz anpassen.'],
+['Sättigung','sinkt leicht','sinkt, noch positiv','Verdrängungswettbewerb, Preiskampf','Relaunch prüfen (neues Design, neue Zielgruppe), Rabatte, Verkaufsförderung, Kosten senken.'],
+['Degeneration','sinkt stark','negativ','Konkurrenten steigen aus','Eliminieren oder ohne Werbung „melken“, Restbestände abverkaufen, Nachfolger muss bereitstehen.']];let sp=1;
+$('ch').addEventListener('click',e=>{const q=e.target.closest('[data-p]');if(q){sp=+q.dataset.p;render()}});
+const D=[[2019,0.8,-1.2,'e'],[2020,2.6,-0.4,'e'],[2021,7.0,0.9,'w'],[2022,12.5,2.6,'w'],[2023,15.5,2.9,'r'],[2024,16.4,2.0,'r'],[2025,15.9,0.4,'s'],[2026,11.0,-0.9,'d']];
+const O=[['e','Einf.'],['w','Wachst.'],['r','Reife'],['s','Sätt.'],['d','Degen.']];const A={};
+$('ex').tBodies[0].innerHTML=D.map((d,i)=>`<tr><td>${d[0]}</td><td>${num(d[1],1)}</td><td>${i?(d[1]-D[i-1][1]>=0?'+':'')+num(d[1]-D[i-1][1],1):'–'}</td><td>${num(d[2],1)}</td><td><span class="seg" style="margin:0">${O.map(o=>`<button type="button" data-q="${i}" data-v="${o[0]}">${o[1]}</button>`).join('')}</span><br><small id="qf${i}"></small></td></tr>`).join('');
+$('ex').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){A[b.dataset.q]=b.dataset.v;render()}});
+const why={e:'Gewinn noch negativ.',w:'Gewinn positiv, Zuwächse werden größer.',r:'Umsatz steigt noch, Zuwächse schrumpfen.',s:'Umsatz sinkt leicht, Gewinn noch positiv.',d:'Umsatz bricht ein, Verlust.'};
+function render(){
+const rl=L.state.r==='j',U=t=>100*g(t,6,2.6)+(rl?55*g(t,9.6,1.5)*(t>7?1:g(t,7,0.6)):0),G=t=>50*g(t,4.8,2.6)-12+(rl?20*g(t,9.6,1.4):0);
+const X=L.scale(0,12,60,620),Y=L.scale(-20,110,280,20);let s='';
+Bd.slice(0,5).forEach((b,i)=>{const on=i===sp;s+=`<g data-p="${i}" style="cursor:pointer"><rect x="${X(b)}" y="20" width="${X(Bd[i+1])-X(b)}" height="260" fill="${on?'var(--em)':i%2?'var(--card)':'var(--bg)'}" opacity="${on?.18:1}"/><text x="${(X(b)+X(Bd[i+1]))/2}" y="300" text-anchor="middle" font-size="${on?12.5:11.5}" font-weight="${on?800:600}" fill="${on?'var(--emd)':'var(--mut)'}">${P[i][0]}</text></g>`});
+Bd.slice(1,5).forEach(b=>s+=`<line x1="${X(b)}" x2="${X(b)}" y1="20" y2="285" stroke="var(--line)" stroke-dasharray="4 3" pointer-events="none"/>`);
+s+=`<line x1="60" x2="620" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" pointer-events="none"/>`;
+let du='',dg='';for(let i=0;i<=120;i++){const t=i/10;du+=(i?'L':'M')+X(t).toFixed(1)+','+Y(U(t)).toFixed(1);dg+=(i?'L':'M')+X(t).toFixed(1)+','+Y(G(t)).toFixed(1)}
+s+=`<path d="${du}" fill="none" stroke="var(--pkt)" stroke-width="3.5" pointer-events="none"/><path d="${dg}" fill="none" stroke="var(--em)" stroke-width="3.5" pointer-events="none"/>`;
+const mk=(t,v,lab,dy,anc)=>`<circle cx="${X(t)}" cy="${Y(v)}" r="5" fill="var(--ink)" pointer-events="none"/><text x="${X(t)+(anc==='end'?-8:8)}" y="${Y(v)+dy}" text-anchor="${anc||'start'}" font-size="10.5" fill="var(--ink)" pointer-events="none" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${lab}</text>`;
+s+=mk(1.69,0,'Gewinnschwelle',16)+mk(4.16,U(4.16),'Wendepunkt Umsatz',4,'end')+mk(6,U(6),'Umsatzmaximum',-8)+mk(4.8,G(4.8),'Gewinnmaximum',-10);
+s+=`<text x="${X(7.2)}" y="${Y(U(7.2))-10}" font-size="12" font-weight="700" fill="var(--pkt)" pointer-events="none" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Umsatz</text><text x="${X(2.6)}" y="${Y(G(2.6))+20}" font-size="12" font-weight="700" fill="var(--emd)" pointer-events="none" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Gewinn</text>`;
+if(rl)s+=`<text x="${X(9.6)}" y="${Y(U(9.6))-12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pkt)" pointer-events="none" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Relaunch</text>`;
+s+=`<text x="620" y="322" text-anchor="end" font-size="11" fill="var(--mut)">Zeit →</text>`;
+$('ch').innerHTML=s;const p=P[sp];
+$('pd').innerHTML=`<h3>${p[0]}</h3><div class="gl"><div><b>Umsatz</b>${p[1]}</div><div><b>Gewinn</b>${p[2]}</div><div><b>Konkurrenz</b>${p[3]}</div><div><b>Marketing</b>${p[4]}</div></div>${rl&&sp>=3?'<p><small>Relaunch: Das Produkt wird überarbeitet und neu beworben, bevor es abstürzt. Beispiel: Ein Getränk bekommt neue Rezeptur, neue Flasche und spricht eine jüngere Zielgruppe an. Der Zyklus beginnt ein Stück weit neu.</small></p>':''}`;
+const Xe=L.scale(2018.5,2026.5,60,620),Ye=L.scale(-2,18,180,14);let e=`<line x1="60" x2="620" y1="${Ye(0)}" y2="${Ye(0)}" stroke="var(--ink)"/>`;
+D.forEach((d,i)=>{e+=`<rect x="${Xe(d[0])-16}" y="${Ye(d[1])}" width="32" height="${Ye(0)-Ye(d[1])}" rx="3" fill="var(--pk)"/><text x="${Xe(d[0])}" y="196" text-anchor="middle" font-size="10" fill="var(--mut)">${d[0]}</text>`;if(A[i]!==undefined)e+=`<text x="${Xe(d[0])}" y="${Ye(d[1])-6}" text-anchor="middle" font-size="10" font-weight="700" fill="${A[i]===d[3]?'var(--emd)':'var(--red)'}">${O.find(o=>o[0]===A[i])[1]}</text>`});
+e+=`<polyline points="${D.map(d=>Xe(d[0])+','+Ye(d[2])).join(' ')}" fill="none" stroke="var(--em)" stroke-width="3"/>`+D.map(d=>`<circle cx="${Xe(d[0])}" cy="${Ye(d[2])}" r="4" fill="var(--em)"/>`).join('');
+e+=`<text x="66" y="22" font-size="11" fill="var(--mut)"><tspan fill="var(--pkt)" font-weight="700">Balken</tspan> Umsatz · <tspan fill="var(--emd)" font-weight="700">Linie</tspan> Gewinn</text>`;$('ec').innerHTML=e;
+let ok=0;D.forEach((d,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}const r=A[i]===d[3];if(r)ok++;f.innerHTML=`<b style="color:${r?'var(--emd)':'var(--red)'}">${r?'richtig':'nein'}</b> ${why[d[3]]}`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${D.length}</b></div>`;
+}
+L.init(render);
+}
+</script>

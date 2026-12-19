@@ -1,0 +1,95 @@
+<!--lead:Marktforschung beschafft die Informationen, auf denen Marketingentscheidungen beruhen: Wer kauft, warum, zu welchem Preis, und was macht die Konkurrenz? Du kannst vorhandene Daten auswerten (Sekundärforschung) oder neue erheben (Primärforschung). Hier gehst du den Methodenbaum durch, ziehst selbst Stichproben und siehst, wie die Genauigkeit mit der Zahl der Befragten wächst.-->
+<!--tags:Grafik|Simulation|Einordnen-->
+
+<section class="band"><div class="in">
+<h2>Der Methodenbaum</h2>
+<p>Tippe auf einen Kasten.</p>
+<svg id="bm" viewBox="0 0 640 260" role="img" aria-label="Methoden der Marktforschung"></svg>
+<div id="bd"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Primär oder sekundär?</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Sekundärforschung (desk research)</th><th>Primärforschung (field research)</th></tr></thead><tbody>
+<tr><td>Was</td><td>vorhandene Daten neu auswerten</td><td>neue Daten speziell für die Frage erheben</td></tr>
+<tr><td>Quellen</td><td>intern: Umsatzstatistik, Kundendatei, Reklamationen. Extern: Statistisches Landesamt Sachsen, Destatis, IHK, Verbände, Studien</td><td>Befragung, Beobachtung, Experiment</td></tr>
+<tr><td>Vorteile</td><td>billig, schnell, oft sofort verfügbar</td><td>genau auf die Frage zugeschnitten, aktuell, Konkurrenz hat sie nicht</td></tr>
+<tr><td>Nachteile</td><td>passt oft nicht genau, kann veraltet sein, auch Konkurrenten kennen sie</td><td>teuer, dauert, Fehler bei Fragebogen oder Stichprobe möglich</td></tr>
+</tbody></table></div>
+<p>Die Regel in der Praxis: erst Sekundärforschung, dann gezielt primär nachlegen, wo Lücken bleiben.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Stichprobe ziehen</h2>
+<p>Ein Getränkehersteller will wissen, wie viele der 20.000 Schüler in einer Region ein neues Getränk kaufen würden. Alle zu fragen (Vollerhebung) wäre zu teuer, also wird eine Stichprobe befragt (Teilerhebung). In Wahrheit würden es 35 % tun, aber das weiß der Hersteller nicht. Ziehe Stichproben und schau, wie nah du drankommst.</p>
+<div class="ctl">
+<div><label for="n">Stichprobengröße n</label><input type="range" id="n" min="20" max="1000" step="20" value="100"></div>
+<div><label>&nbsp;</label><button type="button" id="dr" class="btn">Neue Stichprobe ziehen</button></div>
+<div><label>&nbsp;</label><button type="button" id="d20" class="btn">20 Stichproben auf einmal</button></div>
+</div>
+<svg id="sp" viewBox="0 0 640 240" role="img" aria-label="Ergebnisse der gezogenen Stichproben"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Groß heißt nicht automatisch gut. Fragst du 1.000 Leute nur vor dem Gymnasium, ist die Stichprobe groß, aber nicht repräsentativ: Berufsschüler fehlen. Repräsentativ wird sie durch Zufallsauswahl oder ein Quotenverfahren, bei dem die Stichprobe die Struktur der Grundgesamtheit nachbildet.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Quotenverfahren</h2>
+<p>Die Stichprobe soll dieselbe Zusammensetzung haben wie die Grundgesamtheit. Trage die Anteile ein.</p>
+<div class="ctl">
+<div><label for="nq">Stichprobe gesamt</label><input type="number" id="nq" value="400" step="10"></div>
+<div><label for="q1">Gymnasium (%)</label><input type="number" id="q1" value="40"></div>
+<div><label for="q2">Oberschule (%)</label><input type="number" id="q2" value="35"></div>
+<div><label for="q3">Berufsschule (%)</label><input type="number" id="q3" value="25"></div>
+</div>
+<div class="out" id="oq"></div>
+<div class="law"><b>Datenschutz bei Befragungen (sinngemäß, nach Art. 6 und 7 DSGVO)</b>
+<p>Personenbezogene Daten dürfen nur verarbeitet werden, wenn eine Rechtsgrundlage besteht, etwa eine Einwilligung. Die Einwilligung muss freiwillig und nachweisbar sein und kann jederzeit widerrufen werden.</p>
+<small>Darum sind viele Umfragen anonym: Ohne Personenbezug gilt die DSGVO nicht.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Welche Methode passt?</h2>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+<div class="merk"><p>Sekundär = vorhandene Daten, billig. Primär = neu erheben: Befragung, Beobachtung, Experiment. Teilerhebung mit Zufall oder Quoten. Je größer n, desto kleiner der Zufallsfehler, aber nur bei repräsentativer Auswahl.</p></div>
+<div class="abi"><b>Im Abi:</b> 2024-25 A3 verlangt Marktforschung am Fall: Methode auswählen, begründen, Vor- und Nachteile abwägen. Nenne immer, welche Information das Unternehmen braucht, und leite daraus die Methode ab, nicht umgekehrt.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const B=[[260,10,120,'Marktforschung','Systematische Beschaffung von Informationen über Markt, Kunden und Konkurrenz. Marktanalyse ist eine Momentaufnahme, Marktbeobachtung verfolgt die Entwicklung über längere Zeit.'],
+[90,90,150,'Sekundärforschung','Vorhandene Daten aus internen und externen Quellen. Erster Schritt, weil billig.'],[400,90,150,'Primärforschung','Eigene Erhebung. Durch ein Institut oder selbst.'],
+[20,175,120,'intern','Absatzstatistik nach Region und Produkt, Kundendatei, Außendienstberichte, Reklamationen, Webshop-Daten.'],[160,175,120,'extern','Amtliche Statistik (Destatis, Statistisches Landesamt), IHK, Branchenverbände, Fachzeitschriften, Geschäftsberichte der Konkurrenz.'],
+[310,175,100,'Befragung','Schriftlich, online, telefonisch oder persönlich. Standardisiert (feste Antworten) oder offen. Liefert Meinungen, Motive, Kaufabsichten. Risiko: Leute antworten, wie es sozial erwünscht ist.'],[420,175,100,'Beobachtung','Kundenlauf im Laden, Blickverfolgung (Eye-Tracking), Klickverhalten im Webshop. Zeigt echtes Verhalten, aber nicht den Grund dafür.'],[530,175,100,'Experiment','Unter kontrollierten Bedingungen wird eine Größe verändert: Testmarkt, A/B-Test im Onlineshop, Geschmackstest. Zeigt Ursache und Wirkung, ist aber aufwendig.']];
+const E=[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6],[2,7]];let sb=5;
+$('bm').addEventListener('click',e=>{const g=e.target.closest('[data-b]');if(g){sb=+g.dataset.b;render()}});
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+let R=[];const draw=k=>{const n=L.val('n');for(let j=0;j<k;j++){let c=0;for(let i=0;i<n;i++)if(rnd()<0.35)c++;R.push({n,v:c/n*100})}if(R.length>40)R=R.slice(-40);render()};
+$('dr').addEventListener('click',()=>draw(1));$('d20').addEventListener('click',()=>draw(20));
+const Q=[['Wie viele Einwohner zwischen 15 und 25 leben im Landkreis?','s'],['Wie bewegen sich Kunden durch die neue Filiale?','b'],['Verkauft sich die blaue oder die grüne Verpackung besser? Beides wird in je 20 Märkten angeboten.','e'],['Warum kaufen Stammkunden nicht mehr bei uns?','f'],['Wie haben sich unsere Umsätze in Dresden in den letzten fünf Jahren entwickelt?','s']];
+const O=[['s','Sekundärforschung'],['f','Befragung'],['b','Beobachtung'],['e','Experiment']];const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="margin:10px 0"><b>${q[0]}</b><div class="seg" style="margin-top:4px">${O.map(o=>`<button type="button" data-q="${i}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){A[b.dataset.q]=b.dataset.v;render()}});
+function render(){
+let s='';E.forEach(e=>{const a=B[e[0]],b=B[e[1]];s+=`<line x1="${a[0]+a[2]/2}" y1="${a[1]+40}" x2="${b[0]+b[2]/2}" y2="${b[1]}" stroke="var(--line)" stroke-width="2"/>`});
+B.forEach((b,i)=>{const on=i===sb;s+=`<g data-b="${i}" style="cursor:pointer"><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="40" rx="8" fill="${on?'var(--em)':i===0?'var(--pk)':'var(--bg)'}" stroke="${on?'var(--ink)':i<3?'var(--pkt)':'var(--emd)'}" stroke-width="${on?3:1.5}"/><text x="${b[0]+b[2]/2}" y="${b[1]+25}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${on?'#04140d':'var(--ink)'}" pointer-events="none">${b[3]}</text></g>`});
+s+=`<text x="90" y="245" font-size="11" fill="var(--mut)">desk research</text><text x="400" y="245" font-size="11" fill="var(--mut)">field research</text>`;
+$('bm').innerHTML=s;$('bd').innerHTML=`<p><b>${B[sb][3]}:</b> ${B[sb][4]}</p>`;
+const n=L.val('n'),me=1.96*Math.sqrt(0.35*0.65/n)*100,X=L.scale(10,60,40,620);let g='';
+for(let v=10;v<=60;v+=10)g+=`<line x1="${X(v)}" x2="${X(v)}" y1="20" y2="200" stroke="var(--line)"/><text x="${X(v)}" y="218" text-anchor="middle" font-size="10" fill="var(--mut)">${v} %</text>`;
+g+=`<rect x="${X(35-me)}" y="20" width="${X(35+me)-X(35-me)}" height="180" fill="var(--em)" opacity=".15"/><line x1="${X(35)}" x2="${X(35)}" y1="14" y2="204" stroke="var(--emd)" stroke-width="3"/><text x="${X(35)}" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emd)">wahrer Wert 35 %</text>`;
+g+=`<text x="${X(35+me)+4}" y="196" font-size="10" fill="var(--emd)">± ${num(me,1)} Prozentpunkte</text>`;
+R.forEach((r,i)=>{const y=30+(i%40)*4.2;g+=`<circle cx="${Math.max(40,Math.min(620,X(r.v)))}" cy="${y}" r="${i===R.length-1?7:4.5}" fill="${i===R.length-1?'var(--yel)':Math.abs(r.v-35)<=1.96*Math.sqrt(0.35*0.65/r.n)*100?'var(--pkt)':'var(--red)'}" ${i===R.length-1?'stroke="var(--ink)" stroke-width="2"':'opacity=".75"'}/>`});
+if(!R.length)g+=`<text x="330" y="110" text-anchor="middle" font-size="13" fill="var(--mut)">Noch keine Stichprobe gezogen. Drück den Knopf.</text>`;
+g+=`<text x="620" y="236" text-anchor="end" font-size="11" fill="var(--mut)">Anteil „würde kaufen“ in der Stichprobe</text>`;$('sp').innerHTML=g;
+const last=R[R.length-1];
+$('o').innerHTML=`<div class="hi"><small>letzte Stichprobe</small><b>${last?num(last.v,1)+' %':'–'}</b></div><div><small>Fehlerspanne bei n = ${num(n,0)}</small><b>± ${num(me,1)} Pp.</b></div><div><small>gezogene Stichproben</small><b>${R.length}</b></div>`;
+const nq=L.val('nq'),q=[1,2,3].map(i=>L.val('q'+i)),qs=q.reduce((a,b)=>a+b,0);
+$('oq').innerHTML=['Gymnasium','Oberschule','Berufsschule'].map((t,i)=>`<div class="${i===0?'hi':''}"><small>${t}</small><b>${num(nq*q[i]/100,0)} Befragte</b></div>`).join('')+(Math.abs(qs-100)>0.01?`<div><small>Achtung</small><b style="color:var(--red)">Summe ${num(qs,0)} %</b></div>`:'');
+let ok=0;Q.forEach((qq,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}const r=A[i]===qq[1];if(r)ok++;f.innerHTML=`<b style="color:${r?'var(--emd)':'var(--red)'}">${r?'richtig':'nein, '+O.find(o=>o[0]===qq[1])[1]}</b>`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+}
+L.init(render);
+}
+</script>

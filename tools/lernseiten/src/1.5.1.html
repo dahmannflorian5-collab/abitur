@@ -1,0 +1,61 @@
+<!--lead:Schutzrechte geben dem Inhaber für eine bestimmte Zeit das alleinige Recht, eine Erfindung, ein Zeichen oder ein Design zu nutzen. Für die Beschaffung heißt das: Wer fremde Technik braucht, muss Lizenzen kaufen. Hier vergleichst du die Schutzrechte auf einer Zeitachse, liest die Gesetze dazu und ordnest Fälle zu.-->
+<!--tags:Gesetze|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Die Schutzrechte auf einer Zeitachse</h2>
+<p>Tippe auf einen Balken.</p>
+<svg id="za" viewBox="0 0 680 290" role="img" aria-label="Schutzdauer der Schutzrechte"></svg>
+<div id="zd"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was die Gesetze sagen</h2>
+<div class="law"><b>§ 1 Abs. 1 Patentgesetz</b><p>„Patente werden für Erfindungen auf allen Gebieten der Technik erteilt, sofern sie neu sind, auf einer erfinderischen Tätigkeit beruhen und gewerblich anwendbar sind.“</p><small>§ 16 PatG: Das Patent dauert 20 Jahre ab dem Tag nach der Anmeldung. Jahresgebühren steigen mit dem Alter, viele Patente werden vorher aufgegeben.</small></div>
+<div class="law"><b>§ 64 Urheberrechtsgesetz</b><p>„Das Urheberrecht erlischt siebzig Jahre nach dem Tode des Urhebers.“</p><small>Das Urheberrecht entsteht automatisch mit der Schöpfung, ohne Anmeldung. Software ist ebenfalls urheberrechtlich geschützt.</small></div>
+<div class="law"><b>Markengesetz (sinngemäß)</b><p>Als Marke können alle Zeichen geschützt werden, die geeignet sind, Waren oder Dienstleistungen eines Unternehmens von denen anderer zu unterscheiden: Wörter, Logos, Farben, Klänge. Der Schutz gilt zehn Jahre und kann beliebig oft um zehn Jahre verlängert werden.</p><small>Anmeldung beim Deutschen Patent- und Markenamt (DPMA) in München oder beim EU-Amt für geistiges Eigentum für die ganze EU.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Welches Recht schützt das?</h2>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wirkung auf Beschaffung und Wettbewerb</h2>
+<div class="two">
+<div><h3>Für den Inhaber</h3><ul><li>zeitweises Monopol, höhere Preise möglich</li><li>Einnahmen aus Lizenzen</li><li>Anreiz, in Forschung zu investieren</li><li>Image, etwa durch eine bekannte Marke</li></ul></div>
+<div><h3>Für Käufer und Konkurrenten</h3><ul><li>Lizenzgebühren erhöhen die Beschaffungskosten</li><li>Abhängigkeit vom Inhaber (Single Sourcing erzwungen)</li><li>eigene Entwicklung muss das Patent umgehen</li><li>nach Ablauf: Nachahmer, Preise fallen (Generika bei Medikamenten)</li></ul></div>
+</div>
+<div class="ctl">
+<div><label for="lz">Lizenzgebühr je Stück (€)</label><input type="number" id="lz" value="4" step="0.5"></div>
+<div><label for="eg">einmalige Kosten eigener Entwicklung (€)</label><input type="number" id="eg" value="250000" step="5000"></div>
+<div><label for="me">geplante Stückzahl über die Laufzeit</label><input type="number" id="me" value="40000" step="1000"></div>
+</div>
+<div class="out" id="o"></div>
+<div class="merk"><p>Patent 20 Jahre, Gebrauchsmuster 10, Design 25, Marke 10 und verlängerbar, Urheberrecht 70 Jahre nach dem Tod.</p></div>
+<div class="abi"><b>Im Abi:</b> 2017-18 B 2.5 (Patent für ein Produkt "Studio Line plus"). Schutzrechte tauchen sonst in Argumenten zur Preispolitik (Monopol, Skimming) und zu Make or Buy auf.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+const R=[['Patent','technische Erfindungen, die neu, erfinderisch und gewerblich anwendbar sind',20,'Anmeldung beim DPMA, wird geprüft (dauert oft Jahre), Veröffentlichung nach 18 Monaten','neue Batteriezelle, Verfahren zum Recycling','var(--em)'],['Gebrauchsmuster','technische Erfindungen, „kleines Patent“, keine Verfahren',10,'Eintragung ohne Prüfung auf Neuheit, schnell und billig, aber angreifbar','neuartiger Fahrradständer, Werkzeuggriff','var(--yel)'],['Design','Aussehen eines Produkts: Form, Farbe, Muster',25,'Eintragung beim DPMA, in Schritten von 5 Jahren verlängerbar bis 25','Form eines Stuhls, Flaschendesign','var(--pk)'],['Marke','Zeichen zur Unterscheidung: Name, Logo, Farbe, Klang',10,'Eintragung, alle 10 Jahre verlängerbar, also unbegrenzt','Name „Pendix“, Logo, Telekom-Magenta','var(--pkt)'],['Urheberrecht','persönliche geistige Schöpfungen: Texte, Musik, Bilder, Software',70,'entsteht automatisch, keine Anmeldung, gilt bis 70 Jahre nach dem Tod','Werbeslogan-Text, Firmensoftware, Produktfotos','var(--card)']];let sel=0;
+$('za').addEventListener('click',e=>{const g=e.target.closest('[data-r]');if(g){sel=+g.dataset.r;render()}});
+const Q=[['Neues Verfahren, um Kakao energiesparend zu rösten',0,'Verfahren sind nur als Patent schützbar.'],['Der Name „Schokostar“',3,'Name zur Unterscheidung = Marke.'],['Die besondere Form einer Pralinenschachtel',2,'Aussehen = Design.'],['Die Bedienungsanleitung und die Steuerungssoftware',4,'Texte und Software sind urheberrechtlich geschützt.'],['Ein einfacher neuer Klemmmechanismus, schnell geschützt',1,'Schnell, günstig, ungeprüft: Gebrauchsmuster.']];const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="margin:8px 0"><b>${q[0]}</b><div class="seg" style="margin:6px 0">${R.map((r,j)=>`<button type="button" data-q="${i}" data-v="${j}">${r[0]}</button>`).join('')}</div><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){A[b.dataset.q]=+b.dataset.v;render()}});
+function render(){
+const X=L.scale(0,80,140,650);let s='';for(let k=0;k<=80;k+=10)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="14" y2="262" stroke="var(--line)"/><text x="${X(k)}" y="278" text-anchor="middle" font-size="10" fill="var(--mut)">${k} J</text>`;
+R.forEach((r,i)=>{const y=20+i*48,on=i===sel,len=i===3?80:i===4?80:r[2];s+=`<g data-r="${i}" style="cursor:pointer"><text x="130" y="${y+24}" text-anchor="end" font-size="13" font-weight="${on?800:600}" fill="var(--ink)">${r[0]}</text><rect x="${X(0)}" y="${y+6}" width="${X(len)-X(0)}" height="30" rx="5" fill="${r[5]}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?3:1}" ${i===3?'fill-opacity=".5"':''}/>`;
+if(i===3)for(let k=10;k<80;k+=10)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="${y+6}" y2="${y+36}" stroke="var(--bg)" stroke-width="2"/>`;
+s+=`<text x="${i>=3?X(1)+4:X(len)+6}" y="${y+26}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${i===3?'10 J, beliebig verlängerbar →':i===4?'Lebenszeit + 70 J →':r[2]+' J'}</text></g>`});
+$('za').innerHTML=s;const r=R[sel];$('zd').innerHTML=`<div class="gl"><div><b>${r[0]}: was geschützt wird</b>${r[1]}</div><div><b>Entstehung</b>${r[3]}</div><div><b>Beispiele</b>${r[4]}</div></div>`;
+let ok=0;Q.forEach((q,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}if(A[i]===q[1])ok++;f.innerHTML=`<b style="color:${A[i]===q[1]?'var(--emd)':'var(--red)'}">${A[i]===q[1]?'richtig':'nein'}</b> ${q[2]}`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+const lz=L.val('lz'),eg=L.val('eg'),me=L.val('me'),kl=lz*me,xk=lz>0?eg/lz:Infinity;
+$('o').innerHTML=`<div><small>Lizenzkosten gesamt</small><b>${eur(kl,0)}</b></div><div><small>eigene Entwicklung</small><b>${eur(eg,0)}</b></div><div><small>kritische Stückzahl</small><b>${isFinite(xk)?num(xk,0):'–'}</b></div><div class="hi"><small>günstiger</small><b>${kl<eg?'Lizenz kaufen':'selbst entwickeln'}</b></div>`;
+}
+L.init(render);
+}
+</script>

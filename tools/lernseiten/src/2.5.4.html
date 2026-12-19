@@ -1,0 +1,68 @@
+<!--lead:Kapazität ist das, was ein Betrieb in einer Zeit höchstens herstellen kann. Die optimale Auslastung liegt meist darunter, weil Maschinen im Grenzbereich mehr Energie, Verschleiß und Ausschuss verursachen. Kommt ein Großauftrag, muss der Betrieb sich anpassen: länger arbeiten, schneller arbeiten oder mehr Maschinen. Hier rechnest du alle drei Wege an einem Beispiel wie im Abi 2024-25.-->
+<!--tags:Formelsammlung S. 3|Rechnen|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Kennzahlen</h2>
+<div class="f">Beschäftigungsgrad in % = <span class="frac"><span>genutzte Kapazität</span><span>Kapazität</span></span> · 100<small>Formelsammlung S. 3</small></div>
+<div class="f">Ausbringungsmenge x = Intensität · Anzahl der Maschinen · Arbeitszeit<small>Formelsammlung S. 3. Intensität = Stück je Stunde.</small></div>
+<div class="gl">
+<div><b>maximale Kapazität</b>Technisch höchste Leistung. Auf Dauer teuer: mehr Verschleiß, mehr Ausschuss, höherer Energieverbrauch je Stück.</div>
+<div><b>optimale Kapazität</b>Auslastung mit den niedrigsten Stückkosten (Betriebsoptimum). Oft 80 bis 90 % der Maximalkapazität.</div>
+<div><b>Leerkosten und Nutzkosten</b>Fixkosten für den ungenutzten Teil der Kapazität heißen Leerkosten, für den genutzten Teil Nutzkosten.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Stückkosten und Auslastung</h2>
+<div class="ctl"><div><label for="bg">Beschäftigungsgrad (%)</label><input type="range" id="bg" min="10" max="100" value="60"></div></div>
+<svg id="sk" viewBox="0 0 640 290" role="img" aria-label="Stückkosten über dem Beschäftigungsgrad"></svg>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Großauftrag: drei Arten der Anpassung</h2>
+<p>Zwei Stanzwerkzeuge, optimal 25 Stück je Stunde, maximal 30, Regelarbeitszeit 40 Stunden je Woche. Überstundenzuschlag 25 % auf die Lohnkosten, Lohnkosten sind 50 % der variablen Kosten. Diese Zahlen stammen aus 2024-25 A 2, die Kosten je Stück sind ergänzt.</p>
+<div class="ctl">
+<div><label for="io">optimale Intensität (Stück je Stunde)</label><input type="number" id="io" value="25" step="1"></div>
+<div><label for="im">maximale Intensität (Stück je Stunde)</label><input type="number" id="im" value="30" step="1"></div>
+<div><label for="nm">Anzahl Maschinen</label><input type="number" id="nm" value="2" step="1"></div>
+<div><label for="az">Regelarbeitszeit je Woche (h)</label><input type="number" id="az" value="40" step="1"></div>
+<div><label for="ga">Großauftrag zusätzlich (Stück)</label><input type="number" id="ga" value="500" step="10"></div>
+<div><label for="kv">variable Kosten je Stück bei optimaler Intensität (€)</label><input type="number" id="kv" value="4" step="0.1"></div>
+<div><label for="kz">Mehrkosten je Stück bei maximaler Intensität (%)</label><input type="number" id="kz" value="15" step="1"></div>
+<div><label for="km">Fixkosten einer zusätzlichen Maschine je Woche (€)</label><input type="number" id="km" value="700" step="10"></div>
+</div>
+<svg id="an" viewBox="0 0 640 230" role="img" aria-label="Vergleich der Anpassungsformen"></svg>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Anpassung</th><th>Was passiert</th><th>schafft den Auftrag?</th><th>Mehrkosten</th></tr></thead><tbody></tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Bei der zeitlichen Anpassung steigen nur die Lohnkosten um den Zuschlag, also 25 % von 50 % der variablen Kosten = 12,5 % mehr variable Kosten je Überstunden-Stück. Nicht die vollen 25 % auf alles rechnen.</div>
+<div class="merk"><p>zeitlich = länger (Überstunden, Zusatzschicht), intensitätsmäßig = schneller, quantitativ = mehr Maschinen oder Personal. Die beiden ersten ändern die variablen Kosten, die dritte die Fixkosten.</p></div>
+<div class="abi"><b>Im Abi:</b> 2024-25 A 2 (Seidenblumen, Großauftrag 500 Stück, jede Anpassung beurteilen) und 2019-20 Nachprüfung A 2 (Käserei bei Vollauslastung, Kostenfunktionen mit Sprung bei 50.000 Stück deuten).</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const cap=10000,KF=30000,kvf=b=>3+0.0000*b+(b>80?0.06*(b-80)**1.6:0)/10,kb=b=>KF/(cap*b/100)+kvf(b);
+let bo=10,bv=kb(10);for(let b=10;b<=100;b+=0.5){if(kb(b)<bv){bv=kb(b);bo=b}}
+const bg=L.val('bg'),X=L.scale(0,100,60,620),Y=L.scale(0,Math.min(kb(10),40),260,20);let s='';
+for(let k=0;k<=100;k+=20)s+=`<text x="${X(k)}" y="276" text-anchor="middle" font-size="10" fill="var(--mut)">${k} %</text>`;
+s+=`<rect x="${X(bo)}" y="20" width="${X(100)-X(bo)}" height="240" fill="var(--red)" opacity=".06"/><text x="${X((bo+100)/2)}" y="40" text-anchor="middle" font-size="11" fill="var(--red)">Überlastung</text>`;
+let d='',dv='';for(let b=12;b<=100;b+=1){d+=(d?'L':'M')+X(b)+','+Math.max(20,Y(kb(b))).toFixed(1);dv+=(dv?'L':'M')+X(b)+','+Y(kvf(b)).toFixed(1)}
+s+=`<path d="${dv}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4"/><path d="${d}" fill="none" stroke="var(--pkt)" stroke-width="3.5"/>`;
+s+=`<circle cx="${X(bo)}" cy="${Y(bv)}" r="7" fill="var(--em)" stroke="var(--ink)" stroke-width="2"/><text x="${X(bo)}" y="${Y(bv)-16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--emd)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Betriebsoptimum ${num(bo,0)} %</text>`;
+s+=`<circle cx="${X(bg)}" cy="${Math.max(20,Y(kb(bg)))}" r="8" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${bg>bo-35?X(bg)-12:X(bg)+10}" text-anchor="${bg>bo-35?'end':'start'}" y="${Math.max(30,Y(kb(bg))-12)}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${eur(kb(bg))} je Stück</text>`;
+s+=`<text x="70" y="${Y(kvf(30))-8}" font-size="11" fill="var(--mut)">variable Stückkosten</text><text x="${X(bo)-8}" y="16" text-anchor="end" font-size="11" fill="var(--pkt)">Stückkosten k = K<tspan baseline-shift="sub" font-size="8">F</tspan>/x + k<tspan baseline-shift="sub" font-size="8">v</tspan></text>`;
+$('sk').innerHTML=s;
+$('o').innerHTML=`<div><small>Menge (Kapazität 10.000)</small><b>${num(cap*bg/100,0)} Stück</b></div><div><small>Nutzkosten / Leerkosten</small><b>${num(KF*bg/100,0)} / ${num(KF*(1-bg/100),0)} €</b></div><div class="hi"><small>Stückkosten</small><b>${eur(kb(bg))}</b></div>`;
+const io=L.val('io'),im=L.val('im'),nm=Math.max(1,L.val('nm')),az=L.val('az'),ga=L.val('ga'),kv=L.val('kv'),kz=L.val('kz')/100,kmf=L.val('km');
+const xn=io*nm*az,xmx=im*nm*az,hz=ga/(io*nm),m1=ga*kv*0.5*0.25,ok2=xmx-xn>=ga,m2=(xn+ga)*kv*kz,hq=ga/io,ok3=hq<=az,m3=kmf;
+const R=[['zeitlich',`${num(hz,1)} Überstunden je Maschine bei optimaler Intensität`,true,m1,'Personal muss mitmachen, Arbeitszeitgesetz (max. 10 h täglich), Zuschläge, Ermüdung.'],['intensitätsmäßig',`Intensität von ${io} auf ${im} Stück je Stunde: Mehrmenge ${num(xmx-xn,0)} Stück`,ok2,m2,'Alle Stücke der Woche werden teurer, mehr Verschleiß und Ausschuss.'],['quantitativ',`dritte Maschine: ${num(hq,1)} h für den Auftrag`,ok3,m3,'Fixkosten fallen weiter an, auch wenn der Auftrag einmalig ist. Lohnt sich nur bei dauerhaft mehr Nachfrage.']];
+$('tb').tBodies[0].innerHTML=R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}<br><small>${r[4]}</small></td><td>${r[2]?'ja':'<b style="color:var(--red)">nein</b>'}</td><td>${r[2]?eur(r[3]):'–'}</td></tr>`).join('');
+const mx=Math.max(...R.map(r=>r[2]?r[3]:0),1)*1.2;let g=`<text x="20" y="20" font-size="12" fill="var(--mut)">Normalmenge je Woche: ${num(xn,0)} Stück · Maximalmenge: ${num(xmx,0)} Stück · gebraucht: ${num(xn+ga,0)} Stück</text>`;
+R.forEach((r,i)=>{const y=40+i*60,w=r[2]?r[3]/mx*400:0;g+=`<text x="150" y="${y+26}" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${r[0]}</text>${r[2]?`<rect x="160" y="${y+6}" width="${w}" height="32" rx="4" fill="${r[3]===Math.min(...R.filter(z=>z[2]).map(z=>z[3]))?'var(--em)':'var(--pk)'}"/><text x="${166+w}" y="${y+27}" font-size="12" font-weight="700" fill="var(--ink)">${eur(r[3],0)} Mehrkosten</text>`:`<text x="160" y="${y+27}" font-size="12" font-weight="700" fill="var(--red)">reicht nicht für den Auftrag</text>`}`});
+$('an').innerHTML=g;
+}
+L.init(render);
+}
+</script>

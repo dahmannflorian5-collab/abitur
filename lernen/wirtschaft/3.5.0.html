@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Deckungsbeitrag · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/3">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 3 Marketing · Teilkostenrechnung und Preisuntergrenzen</div>
+<h1>Deckungsbeitrag</h1>
+<p class="lead">Die Deckungsbeitragsrechnung trennt variable und fixe Kosten. Jedes Produkt soll zuerst seine eigenen variablen Kosten verdienen, was darüber hinaus übrig bleibt, wandert in einen gemeinsamen Topf für die Fixkosten. Hier füllst du diesen Topf mit drei Produkten, rechnest das Betriebsergebnis und planst das beste Produktionsprogramm, wenn eine Maschine zum Engpass wird.</p>
+<div><span class="tag fs">Formelsammlung S. 4</span><span class="tag">Rechnen</span><span class="tag">Grafik</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Die Formeln</h2>
+<div class="f">db = e − k<sub>v</sub><small>Formelsammlung S. 4: Stückdeckungsbeitrag = Preis minus variable Stückkosten.</small></div>
+<div class="f">DB = E − K<sub>v</sub> = db · x<small>Periodendeckungsbeitrag eines Produkts.</small></div>
+<div class="f">BE = ΣDB − K<sub>F</sub><small>Betriebsergebnis: Summe aller Deckungsbeiträge minus Fixkosten des Unternehmens.</small></div>
+<div class="f">relativer db = <span class="frac"><span>db</span><span>Engpassbelastung je ME</span></span><small>Formelsammlung S. 4. Deckungsbeitrag je Minute (oder Stunde, kg …) des knappen Faktors.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Fixkostentopf</h2>
+<p>Ein Möbelhersteller fertigt drei Produkte. Ändere Preise, Kosten und Mengen.</p>
+<div class="scroll"><table class="stack" id="pt"><thead><tr><th>Produkt</th><th>Preis e</th><th>k<sub>v</sub></th><th>Menge x</th><th>db</th><th>DB</th></tr></thead><tbody></tbody></table></div>
+<div class="ctl"><div><label for="kf">Fixkosten des Unternehmens (€)</label><input type="number" id="kf" value="180000" step="5000"></div></div>
+<svg id="tp" viewBox="0 0 640 260" role="img" aria-label="Deckungsbeiträge füllen den Fixkostentopf"></svg>
+<ol class="steps" id="st"></ol>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Ein Produkt mit positivem db niemals einfach streichen, auch wenn es nach Vollkostenrechnung Verlust macht. Seine Fixkosten fallen trotzdem an und müssen dann von den anderen Produkten getragen werden. Das Betriebsergebnis würde schlechter. Streichen lohnt sich kurzfristig nur bei negativem db.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Engpass: Was zuerst produzieren?</h2>
+<p>Alle drei Produkte laufen über dieselbe Fräsmaschine. Sie hat nur eine begrenzte Zahl Minuten im Monat. Jetzt zählt nicht mehr, welches Produkt je Stück am meisten bringt, sondern welches je Maschinenminute am meisten bringt.</p>
+<div class="ctl" id="ec"></div>
+<div class="ctl"><div><label for="kap">Kapazität der Fräse (Minuten im Monat)</label><input type="range" id="kap" min="5000" max="40000" step="500" value="20000"></div></div>
+<div class="scroll"><table class="stack" id="et"><thead><tr><th>Produkt</th><th>db</th><th>Minuten je Stück</th><th>relativer db</th><th>Rang</th><th>Plan (Stück)</th></tr></thead><tbody></tbody></table></div>
+<svg id="eb" viewBox="0 0 640 170" role="img" aria-label="Verteilung der Maschinenminuten"></svg>
+<ol class="steps" id="st2"></ol>
+<div class="out" id="o2"></div>
+<div class="merk"><p>db = e − kv. Positiver db: Produkt trägt zur Fixkostendeckung bei. BE = ΣDB − KF. Bei Engpass nach relativem db sortieren, dann die Kapazität in dieser Reihenfolge füllen, bis die Absatzhöchstmenge oder die Kapazität erreicht ist.</p></div>
+<div class="abi"><b>Im Abi:</b> 2017-18 B 2.4, 2020-21 B 2.3, 2022-23 B 2.5. Typisch: Deckungsbeiträge und Betriebsergebnis berechnen, dann das optimale Produktionsprogramm bei einem Engpass bestimmen. Schreib die Rangfolge nach relativem db ausdrücklich hin und zeig die Restkapazität nach jedem Produkt.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/3">Zurück zu LB 3 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html" class="cur" aria-current="page">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur}=L;
+const P=[['Tisch',420,250,600,'var(--em)'],['Stuhl',95,55,2400,'var(--pk)'],['Regal',260,170,900,'var(--yel)']];
+$('pt').tBodies[0].innerHTML=P.map((p,i)=>`<tr><td>${p[0]}</td><td><input type="number" id="e${i}" value="${p[1]}" style="width:6em"></td><td><input type="number" id="v${i}" value="${p[2]}" style="width:6em"></td><td><input type="number" id="x${i}" value="${p[3]}" step="50" style="width:6em"></td><td id="d${i}"></td><td id="D${i}"></td></tr>`).join('')+`<tr><td><b>Summe</b></td><td></td><td></td><td></td><td></td><td id="DS"></td></tr>`;
+const MIN=[24,4,12],MAX=[700,3000,1000];
+$('ec').innerHTML=P.map((p,i)=>`<div><label for="m${i}">${p[0]}: Minuten je Stück</label><input type="number" id="m${i}" value="${MIN[i]}" step="1"></div><div><label for="h${i}">${p[0]}: Absatzhöchstmenge</label><input type="number" id="h${i}" value="${MAX[i]}" step="50"></div>`).join('');
+function render(){
+const d=P.map((_,i)=>L.val('e'+i)-L.val('v'+i)),x=P.map((_,i)=>L.val('x'+i)),D=d.map((v,i)=>v*x[i]),DS=D.reduce((a,b)=>a+b,0),kf=L.val('kf'),be=DS-kf;
+P.forEach((_,i)=>{$('d'+i).innerHTML=`<span style="color:${d[i]<0?'var(--red)':'inherit'}">${eur(d[i])}</span>`;$('D'+i).textContent=eur(D[i],0)});$('DS').innerHTML=`<b>${eur(DS,0)}</b>`;
+const top=Math.max(DS,kf,1)*1.12,Y=L.scale(0,top,230,20);let s='';
+let acc=0;D.forEach((v,i)=>{if(v<=0)return;const y0=Y(acc+v),h=Y(acc)-y0;s+=`<rect x="140" y="${y0}" width="120" height="${h}" fill="${P[i][4]}" stroke="var(--bg)" stroke-width="2"/>${h>16?`<text x="200" y="${y0+h/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#04140d">${P[i][0]} ${num(v/1000,0)} T€</text>`:''}`;s+=`<rect x="380" y="${y0}" width="120" height="${h}" fill="${P[i][4]}" opacity=".85"/>`;acc+=v});
+s+=`<text x="200" y="${Y(DS)-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">ΣDB ${num(DS/1000,0)} T€</text><line x1="100" x2="540" y1="230" y2="230" stroke="var(--ink)"/>`;
+s+=be>=0?`<text x="510" y="${(Y(DS)+Y(kf))/2+4}" font-size="12" font-weight="800" fill="var(--emd)">Gewinn ${num(be/1000,1)} T€</text>`:`<text x="510" y="${(Y(DS)+Y(kf))/2+4}" font-size="12" font-weight="800" fill="var(--red)">Verlust ${num(-be/1000,1)} T€</text>`;
+s+=`<rect x="380" y="${Y(kf)}" width="120" height="${230-Y(kf)}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 5"/><text x="376" y="${Y(kf)+4}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">Fixkosten ${num(kf/1000,0)} T€</text>`;
+s+=`<text x="200" y="250" text-anchor="middle" font-size="11" fill="var(--mut)">Deckungsbeiträge</text><text x="440" y="250" text-anchor="middle" font-size="11" fill="var(--mut)">Topf</text>`;
+$('tp').innerHTML=s;
+$('st').innerHTML=P.map((p,i)=>`<li>${p[0]}: db = ${num(L.val('e'+i),2)} − ${num(L.val('v'+i),2)} = ${num(d[i],2)} €; DB = ${num(d[i],2)} · ${num(x[i],0)} = ${eur(D[i],0)}.</li>`).join('')+`<li>BE = ${eur(DS,0)} − ${eur(kf,0)} = ${eur(be,0)}.</li>`;
+$('o').innerHTML=`<div><small>Summe der Deckungsbeiträge</small><b>${eur(DS,0)}</b></div><div class="hi"><small>Betriebsergebnis</small><b style="color:${be>=0?'var(--emd)':'var(--red)'}">${eur(be,0)}</b></div>`;
+const m=P.map((_,i)=>L.val('m'+i)||1),h=P.map((_,i)=>L.val('h'+i)),rel=d.map((v,i)=>v/m[i]),ord=[0,1,2].sort((a,b)=>rel[b]-rel[a]),kap=L.val('kap');let rest=kap;const plan=[0,0,0],steps=[];
+ord.forEach(i=>{if(rel[i]<=0){steps.push(`${P[i][0]}: negativer db, wird nicht produziert.`);return}const q=Math.min(h[i],Math.floor(rest/m[i]));plan[i]=q;const used=q*m[i];steps.push(`${P[i][0]} (Rang ${ord.indexOf(i)+1}): ${num(q,0)} Stück · ${num(m[i],0)} Min. = ${num(used,0)} Min., Rest ${num(rest-used,0)} Min.${q<h[i]?' Kapazität reicht nicht für die ganze Nachfrage.':''}`);rest-=used});
+const dbE=plan.reduce((a,q,i)=>a+q*d[i],0);
+const ordA=[0,1,2].sort((a,b)=>d[b]-d[a]);let r2=kap,dbA=0;ordA.forEach(i=>{if(d[i]<=0)return;const q=Math.min(h[i],Math.floor(r2/m[i]));dbA+=q*d[i];r2-=q*m[i]});
+$('et').tBodies[0].innerHTML=P.map((p,i)=>`<tr><td>${p[0]}</td><td>${eur(d[i])}</td><td>${num(m[i],0)}</td><td><b>${eur(rel[i])}</b> je Min.</td><td>${ord.indexOf(i)+1}</td><td>${num(plan[i],0)} von ${num(h[i],0)}</td></tr>`).join('');
+const X=L.scale(0,kap,40,620);let g='',x0=40;ord.forEach(i=>{const w=X(plan[i]*m[i])-40;if(w<=0)return;g+=`<rect x="${x0}" y="30" width="${w}" height="50" fill="${P[i][4]}" stroke="var(--bg)" stroke-width="2"/>${w>60?`<text x="${x0+w/2}" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#04140d">${P[i][0]}</text>`:''}`;x0+=w});
+if(rest>0)g+=`<rect x="${x0}" y="30" width="${620-x0}" height="50" fill="none" stroke="var(--line)" stroke-dasharray="4 3"/>${620-x0>60?`<text x="${(x0+620)/2}" y="60" text-anchor="middle" font-size="11" fill="var(--mut)">frei ${num(rest,0)}</text>`:''}`;
+g+=`<text x="40" y="20" font-size="11" fill="var(--mut)">Maschinenminuten nach Rang des relativen db</text><text x="620" y="20" text-anchor="end" font-size="11" fill="var(--mut)">${num(kap,0)} Min.</text>`;
+g+=`<text x="40" y="112" font-size="12" fill="var(--ink)">Nach relativem db: <tspan font-weight="800" fill="var(--emd)">${eur(dbE,0)}</tspan> Deckungsbeitrag</text><text x="40" y="136" font-size="12" fill="var(--ink)">Nach absolutem db (falsch): <tspan font-weight="800" fill="var(--red)">${eur(dbA,0)}</tspan></text>`;
+$('eb').innerHTML=g;$('st2').innerHTML=`<li>Relativer db: ${P.map((p,i)=>`${p[0]} ${num(d[i],2)} ÷ ${num(m[i],0)} = ${num(rel[i],2)} €`).join('; ')}.</li><li>Rangfolge: ${ord.map(i=>P[i][0]).join(' vor ')}.</li>`+steps.map(t=>`<li>${t}</li>`).join('');
+$('o2').innerHTML=`<div class="hi"><small>DB bei optimalem Programm</small><b>${eur(dbE,0)}</b></div><div><small>Vorteil gegenüber absolutem db</small><b>${eur(dbE-dbA,0)}</b></div><div><small>Betriebsergebnis</small><b style="color:${dbE-kf>=0?'var(--emd)':'var(--red)'}">${eur(dbE-kf,0)}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

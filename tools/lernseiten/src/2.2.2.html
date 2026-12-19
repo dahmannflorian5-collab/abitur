@@ -1,0 +1,55 @@
+<!--lead:Die Kostenartenrechnung fragt: Welche Kosten sind angefallen? Man kann sie nach verbrauchten Produktionsfaktoren gliedern, nach der Zurechenbarkeit auf das Produkt oder nach dem Verhalten bei Mengenänderung. Hier siehst du die Kostenstruktur eines Industriebetriebs zum Antippen und rechnest den Materialverbrauch mit drei Methoden.-->
+<!--tags:Grafik|Rechnen-->
+
+<section class="band"><div class="in">
+<h2>Kostenstruktur eines Industriebetriebs</h2>
+<p>Modellwerte für einen mittleren Hersteller. Tippe auf ein Segment.</p>
+<div class="two">
+<svg id="pi" viewBox="0 0 320 300" role="img" aria-label="Kostenarten als Kreisdiagramm" style="max-width:340px"></svg>
+<div id="pd"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Drei Gliederungen, ein Posten</h2>
+<p>Jede Kostenart lässt sich in allen Gliederungen einordnen. Wähle einen Posten.</p>
+<div class="seg" data-g="k" data-d="fm"><button data-v="fm">Fertigungsmaterial</button><button data-v="fl">Fertigungslöhne</button><button data-v="hl">Hilfslöhne</button><button data-v="mi">Miete</button><button data-v="sv">Spezialverpackung für einen Auftrag</button><button data-v="im">Imagekampagne</button><button data-v="en">Energie</button></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Gliederung nach</th><th>Einordnung</th><th>Warum</th></tr></thead><tbody id="gt"></tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Einzelkosten sind meist variabel, Gemeinkosten aber nicht automatisch fix. Energie für die Maschinen ist Gemeinkosten und trotzdem variabel. Solche Posten heißen unechte Gemeinkosten: Man könnte sie zurechnen, der Aufwand lohnt sich nur nicht.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Materialverbrauch ermitteln</h2>
+<div class="seg" data-g="m" data-d="i"><button data-v="i">Inventurmethode</button><button data-v="s">Skontrationsmethode</button><button data-v="r">Retrograde Methode</button></div>
+<div class="ctl">
+<div><label for="ab">Anfangsbestand (kg)</label><input type="number" id="ab" value="1200" step="10"></div>
+<div><label for="zu">Zugänge (kg)</label><input type="number" id="zu" value="8400" step="10"></div>
+<div><label for="sb">Schlussbestand laut Inventur (kg)</label><input type="number" id="sb" value="1450" step="10"></div>
+<div><label for="en">Summe der Entnahmescheine (kg)</label><input type="number" id="en" value="8020" step="10"></div>
+<div><label for="st">hergestellte Stück</label><input type="number" id="st" value="4000" step="10"></div>
+<div><label for="sv">Sollverbrauch je Stück laut Stückliste (kg)</label><input type="number" id="sv" value="1.95" step="0.01"></div>
+</div>
+<svg id="mv" viewBox="0 0 640 140" role="img" aria-label="Verbrauch nach drei Methoden"></svg>
+<div id="md"></div>
+<div class="merk"><p>Nach Produktionsfaktoren: Material, Personal, Abschreibung, Zinsen, Fremdleistungen, Steuern und Abgaben. Nach Zurechenbarkeit: Einzel- und Gemeinkosten. Nach Beschäftigung: fix und variabel.</p></div>
+<div class="abi"><b>Im Abi:</b> 2022-23 A 2: Kostenarten nach Zurechenbarkeit abgrenzen, Imagekampagne, Spezialverpackung, Fertigungslöhne, Miete, Steuern, Hilfslöhne, Rohstoffe zuordnen und Folgen steigender Material- und Energiepreise beurteilen. Genau diese Posten stehen oben zur Auswahl.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const C=[['Materialkosten',42,'var(--em)','Roh-, Hilfs- und Betriebsstoffe, Fremdbauteile. In der Industrie oft der größte Block. Steigende Rohstoff- und Energiepreise schlagen hier zuerst durch.'],['Personalkosten',27,'var(--pk)','Löhne, Gehälter, Sozialabgaben des Arbeitgebers, freiwillige Leistungen.'],['Abschreibungen',8,'var(--yel)','Kalkulatorische Abschreibungen auf Maschinen und Gebäude.'],['Zinsen',3,'var(--pkt)','Kalkulatorische Zinsen auf das betriebsnotwendige Kapital.'],['Fremdleistungen',9,'var(--mut)','Leistungen anderer Unternehmen: Reparaturen, Transporte, Beratung, Leiharbeit.'],['Energie',6,'var(--emd)','Strom, Gas, Wärme. Seit 2022 stark schwankend.'],['Steuern, Gebühren, Versicherungen',5,'var(--card)','Kostensteuern wie Kfz- und Grundsteuer, Beiträge, Versicherungsprämien.']];let sel=0;
+['pi','pd'].forEach(id=>$(id).addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p){sel=+p.dataset.c;render()}}));
+const G={fm:['Material','Einzelkosten','variabel','Lässt sich über die Stückliste genau einem Produkt zuordnen und steigt mit jeder Einheit.'],fl:['Personal','Einzelkosten','variabel (bei Akkordlohn), sonst eher fix','Arbeitszeit direkt am Produkt, über Zeiterfassung zurechenbar.'],hl:['Personal','Gemeinkosten','eher fix','Lagerarbeiter, Reinigung, Instandhaltung: arbeiten für alle Produkte.'],mi:['Raum/Fremdleistung','Gemeinkosten','fix','Fällt monatlich an, egal wie viel produziert wird.'],sv:['Material/Fremdleistung','Sondereinzelkosten des Vertriebs','variabel','Nur für diesen einen Auftrag, also direkt zurechenbar, aber nicht je Stück.'],im:['Fremdleistung (Werbung)','Gemeinkosten','fix','Wirbt für das ganze Unternehmen, keinem Produkt zuzuordnen.'],en:['Energie (Material)','unechte Gemeinkosten','variabel','Wäre mit Zählern je Maschine zurechenbar, wird aber meist pauschal verteilt.']};
+function render(){
+let s='',a=-90;const c=[160,150],R=118;C.forEach((x,i)=>{const a0=a*Math.PI/180,a1=(a+x[1]*3.6)*Math.PI/180,r=i===sel?R+8:R;s+=`<path data-c="${i}" d="M${c[0]},${c[1]} L${c[0]+r*Math.cos(a0)},${c[1]+r*Math.sin(a0)} A${r},${r} 0 ${x[1]>50?1:0} 1 ${c[0]+r*Math.cos(a1)},${c[1]+r*Math.sin(a1)} Z" fill="${x[2]}" stroke="${i===sel?'var(--ink)':'var(--bg)'}" stroke-width="${i===sel?3:2}" style="cursor:pointer"/>`;if(x[1]>=6){const am=(a+x[1]*1.8)*Math.PI/180;s+=`<text x="${c[0]+r*.66*Math.cos(am)}" y="${c[1]+r*.66*Math.sin(am)+4}" text-anchor="middle" font-size="12" font-weight="800" fill="${x[2]==='var(--pkt)'||x[2]==='var(--emd)'||x[2]==='var(--mut)'?'var(--bg)':'var(--ink)'}" pointer-events="none">${x[1]} %</text>`}a+=x[1]*3.6});
+$('pi').innerHTML=s;$('pd').innerHTML=`<h3 style="margin-top:0">${C[sel][0]}: ${C[sel][1]} %</h3><p>${C[sel][3]}</p><div style="display:grid;gap:4px">${C.map((x,i)=>`<button type="button" data-c="${i}" style="display:flex;gap:8px;align-items:center;background:none;border:0;padding:4px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left;font-weight:${i===sel?800:400}"><span style="width:14px;height:14px;border-radius:3px;background:${x[2]};border:1px solid var(--line)"></span>${x[0]} ${x[1]} %</button>`).join('')}</div>`;
+const g=G[L.state.k];$('gt').innerHTML=`<tr><td>verbrauchtem Produktionsfaktor</td><td><b>${g[0]}</b></td><td>Was wurde verbraucht?</td></tr><tr><td>Zurechenbarkeit auf den Kostenträger</td><td><b>${g[1]}</b></td><td>${g[3]}</td></tr><tr><td>Verhalten bei Mengenänderung</td><td><b>${g[2]}</b></td><td>Steigt es mit der produzierten Menge?</td></tr>`;
+const ab=L.val('ab'),zu=L.val('zu'),sb=L.val('sb'),en=L.val('en'),stk=L.val('st'),sv=L.val('sv'),vi=ab+zu-sb,vs=en,vr=stk*sv,mx=Math.max(vi,vs,vr)*1.12,m=L.state.m;let h='';
+[['Inventur',vi,'i'],['Skontration',vs,'s'],['Retrograd',vr,'r']].forEach((x,i)=>{const y=8+i*42,w=x[1]/mx*460;h+=`<text x="110" y="${y+24}" text-anchor="end" font-size="13" font-weight="${m===x[2]?800:600}" fill="var(--ink)">${x[0]}</text><rect x="120" y="${y+6}" width="${w}" height="28" rx="4" fill="${m===x[2]?'var(--em)':'var(--pk)'}"/><text x="${126+w}" y="${y+25}" font-size="12" font-weight="700" fill="var(--ink)">${num(x[1],0)} kg</text>`});$('mv').innerHTML=h;
+const D={i:['Verbrauch = Anfangsbestand + Zugänge − Schlussbestand',`${num(ab,0)} + ${num(zu,0)} − ${num(sb,0)} = ${num(vi,0)} kg`,'Einfach, braucht nur eine Inventur. Schwund und Diebstahl stecken unsichtbar im Verbrauch, und man weiß nicht, wofür verbraucht wurde.'],s:['Verbrauch = Summe der Materialentnahmescheine',`${num(vs,0)} kg`,'Genau und laufend, jede Entnahme ist einem Auftrag zugeordnet. Mit Inventur verglichen zeigt sich der Schwund.'],r:['Verbrauch = hergestellte Menge · Sollverbrauch je Stück',`${num(stk,0)} · ${num(sv,2)} = ${num(vr,0)} kg`,'Rückrechnung aus der Stückliste. Zeigt den Sollverbrauch. Ausschuss und Verschwendung fallen erst im Vergleich auf.']}[m];
+$('md').innerHTML=`<div class="f">${D[0]}<small>${D[1]}</small></div><p>${D[2]}</p><div class="out"><div><small>Inventur − Skontration (Schwund, Diebstahl)</small><b>${num(vi-vs,0)} kg</b></div><div><small>Skontration − Retrograd (Mehrverbrauch, Ausschuss)</small><b>${num(vs-vr,0)} kg</b></div></div>`;
+}
+L.init(render);
+}
+</script>

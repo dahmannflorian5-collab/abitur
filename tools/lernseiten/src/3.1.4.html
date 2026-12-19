@@ -1,0 +1,72 @@
+<!--lead:Ein Polypolist muss den Marktpreis hinnehmen, ein Monopolist kann ihn selbst setzen. Aber auch der Monopolist kann nicht beliebig hoch gehen, denn mit jedem Euro mehr verliert er Kunden. Den Preis mit dem höchsten Gewinn findet er im Cournot'schen Punkt. Hier verschiebst du Nachfrage und Kosten und siehst, wo Grenzerlös und Grenzkosten sich schneiden und warum der Monopolpreis über dem Wettbewerbspreis liegt.-->
+<!--tags:Formelsammlung S. 5|Rechnen|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Die Begriffe in Kurzform</h2>
+<div class="gl">
+<div><b>Preis-Absatz-Funktion</b>p(x) = a − b · x. Je mehr der Monopolist verkaufen will, desto niedriger muss der Preis sein.</div>
+<div><b>Erlösfunktion</b>E(x) = p(x) · x = a · x − b · x². Eine nach unten geöffnete Parabel.</div>
+<div><b>Grenzerlös</b>E'(x) = a − 2b · x. Zusätzlicher Erlös für ein Stück mehr. Fällt doppelt so steil wie die Preis-Absatz-Funktion.</div>
+<div><b>Grenzkosten</b>K'(x), bei linearen Kosten gleich k<sub>v</sub>. Zusatzkosten für ein Stück mehr.</div>
+</div>
+<div class="f">G'(x) = 0 &nbsp;⇔&nbsp; E'(x) = K'(x)<small>Formelsammlung S. 5. Der Gewinn ist maximal, wo ein weiteres Stück genauso viel einbringt, wie es kostet. Cournot'scher Punkt C(x<sub>max</sub>; p(x<sub>max</sub>)): die Menge setzt man in die Preis-Absatz-Funktion ein.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Monopolist sucht seinen Preis</h2>
+<div class="ctl">
+<div><label for="a">Höchstpreis a (€)</label><input type="range" id="a" min="60" max="200" step="5" value="120"></div>
+<div><label for="b">Steigung b (€ je Stück)</label><input type="range" id="b" min="0.5" max="3" step="0.1" value="1"></div>
+<div><label for="kv">Grenzkosten k<sub>v</sub> (€)</label><input type="range" id="kv" min="0" max="80" step="1" value="40"></div>
+<div><label for="kf">Fixkosten K<sub>F</sub> (€)</label><input type="number" id="kf" value="600" step="100"></div>
+</div>
+<div class="seg" data-g="v" data-d="p"><button data-v="p">Preis und Grenzgrößen</button><button data-v="e">Erlös, Kosten, Gewinn</button></div>
+<svg id="ch" viewBox="0 0 640 340" role="img" aria-label="Cournot'scher Punkt"></svg>
+<ol class="steps" id="st"></ol>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Im Schnittpunkt von Grenzerlös und Grenzkosten liest du nur die Menge ab. Den Preis findest du senkrecht darüber auf der Preis-Absatz-Funktion. Wer den Preis auf der Grenzerlöskurve abliest, liegt viel zu tief.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Monopol gegen Polypol</h2>
+<p>Im Polypol gibt es so viele Anbieter, dass keiner den Preis beeinflussen kann. Der Wettbewerb drückt den Preis, bis er nur noch die Grenzkosten deckt (p = K'). Vergleiche mit dem Monopol bei derselben Nachfrage und denselben Kosten:</p>
+<div class="scroll"><table class="stack" id="vg"><thead><tr><th></th><th>Monopol</th><th>Polypol</th></tr></thead><tbody></tbody></table></div>
+<div class="two">
+<div><h3>Polypolist (Mengenanpasser)</h3><p>Seine Preis-Absatz-Funktion ist waagerecht: Zum Marktpreis kann er jede Menge verkaufen, darüber gar nichts. Er entscheidet nur über die Menge und bietet an, solange der Preis die Grenzkosten deckt.</p></div>
+<div><h3>Monopolist (Preisfixierer)</h3><p>Ihm gehört die ganze Nachfragekurve. Er verknappt die Menge, um einen höheren Preis zu erzielen. Die Kunden zahlen mehr und bekommen weniger. Darum schaut das Kartellamt hin.</p></div>
+</div>
+<div class="merk"><p>Gewinnmaximum: E'(x) = K'(x), dann x in p(x) einsetzen. Gewinn = (p − k) · x oder E − K. Monopolpreis &gt; Polypolpreis, Monopolmenge &lt; Polypolmenge.</p></div>
+<div class="abi"><b>Im Abi:</b> 2018-19 B 3.3 und 3.4: Cournot'schen Punkt berechnen, grafisch darstellen und Monopol mit Polypol vergleichen. Schreib die Ableitung immer hin (E'(x) = …, K'(x) = …), auch wenn es schnell geht.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const a=L.val('a'),b=L.val('b')||1,kv=Math.min(L.val('kv'),a-5),kf=L.val('kf'),xs=a/b,xc=Math.max(0,(a-kv)/(2*b)),pc=a-b*xc,G=(pc-kv)*xc-kf,xp=Math.max(0,(a-kv)/b),pp=kv;
+const v=L.state.v;let s='';
+if(v==='p'){const X=L.scale(0,xs,70,620),pm=a*1.05,Y=L.scale(0,pm,300,20),step=L.nice(pm/5);
+for(let p=0;p<=pm;p+=step)s+=`<line x1="70" x2="620" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="64" y="${Y(p)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(p,0)} €</text>`;
+s+=`<rect x="70" y="${Y(pc)}" width="${X(xc)-70}" height="${Y(kv)-Y(pc)}" fill="var(--em)" opacity=".3"/><text x="78" y="${Y(kv)-8}" font-size="12" font-weight="700" fill="var(--emd)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Deckungsbeitrag</text>`;
+s+=`<path d="M${X(xc)},${Y(pc)} L${X(xp)},${Y(pp)} L${X(xc)},${Y(kv)} Z" fill="var(--red)" opacity=".2"/>`;
+s+=`<line x1="${X(0)}" y1="${Y(a)}" x2="${X(xs)}" y2="${Y(0)}" stroke="var(--pkt)" stroke-width="3.5"/><line x1="${X(0)}" y1="${Y(a)}" x2="${X(xs/2)}" y2="${Y(0)}" stroke="var(--yel)" stroke-width="3" stroke-dasharray="8 4"/><line x1="70" x2="620" y1="${Y(kv)}" y2="${Y(kv)}" stroke="var(--emd)" stroke-width="3"/>`;
+s+=`<text x="${X(xs*0.15)+14}" y="${Y(a*0.85)+4}" font-size="12" font-weight="700" fill="var(--pkt)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">p(x) Nachfrage</text><text x="${X(xs*0.38)+8}" y="${Y(a*0.24)}" font-size="12" font-weight="700" fill="var(--yel)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">E'(x)</text><text x="616" y="${Y(kv)-6}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">K'(x) = ${num(kv,0)} €</text>`;
+s+=`<line x1="${X(xc)}" x2="${X(xc)}" y1="${Y(pc)}" y2="300" stroke="var(--ink)" stroke-dasharray="4 3"/><line x1="70" x2="${X(xc)}" y1="${Y(pc)}" y2="${Y(pc)}" stroke="var(--ink)" stroke-dasharray="4 3"/>`;
+s+=`<circle cx="${X(xc)}" cy="${Y(kv)}" r="5" fill="var(--ink)"/><circle cx="${X(xc)}" cy="${Y(pc)}" r="8" fill="var(--red)" stroke="var(--ink)" stroke-width="2"/><text x="${X(xc)+12}" y="${Y(pc)-8}" font-size="13" font-weight="800" fill="var(--red)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">C (${num(xc,1)} | ${num(pc,2)} €)</text>`;
+s+=`<circle cx="${X(xp)}" cy="${Y(pp)}" r="6" fill="var(--bg)" stroke="var(--pkt)" stroke-width="3"/><text x="${Math.min(X(xp),560)}" y="${Y(pp)+20}" text-anchor="middle" font-size="11" fill="var(--pkt)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Polypol: p = K'</text>`;
+s+=`<text x="${X(xc)}" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">x = ${num(xc,1)}</text><text x="620" y="334" text-anchor="end" font-size="11" fill="var(--mut)">Menge →</text><text x="76" y="14" font-size="11" fill="var(--mut)">Preis</text><text x="390" y="40" font-size="11" fill="var(--mut)"><tspan fill="var(--red)" font-weight="700">rotes Dreieck</tspan>: Menge, die im Monopol fehlt</text>`;}
+else{const X=L.scale(0,xs,70,620),em=a*a/(4*b),km=kf+kv*xs,top=Math.max(em,Math.min(km,em*1.6))*1.08,bot=-kf*1.2,Y=L.scale(bot,top,300,20),step=L.nice((top-bot)/6);
+for(let q=Math.ceil(bot/step)*step;q<=top;q+=step)s+=`<line x1="70" x2="620" y1="${Y(q)}" y2="${Y(q)}" stroke="${q===0?'var(--ink)':'var(--line)'}"/><text x="64" y="${Y(q)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(Math.round(q)||0,0)}</text>`;
+let de='',dg='';for(let i=0;i<=60;i++){const x=xs*i/60,e=a*x-b*x*x,g=e-kf-kv*x;de+=(i?'L':'M')+X(x).toFixed(1)+','+Y(e).toFixed(1);dg+=(i?'L':'M')+X(x).toFixed(1)+','+Y(g).toFixed(1)}
+const xk=Math.min(xs,(top-kf)/(kv||1e-9));
+s+=`<defs><clipPath id="cl"><rect x="70" y="10" width="560" height="295"/></clipPath></defs><path d="${de}" fill="none" stroke="var(--pkt)" stroke-width="3.5"/><line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xk)}" y2="${Y(kf+kv*xk)}" stroke="var(--ink)" stroke-width="3"/><path d="${dg}" fill="none" stroke="var(--em)" stroke-width="3.5" clip-path="url(#cl)"/>`;
+s+=`<line x1="${X(xc)}" x2="${X(xc)}" y1="${Y(a*xc-b*xc*xc)}" y2="${Y(G)}" stroke="var(--emd)" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(xc)}" cy="${Y(G)}" r="7" fill="var(--em)" stroke="var(--ink)" stroke-width="2"/><text x="${X(xc)+10}" y="${Y(G)+18}" font-size="12" font-weight="700" fill="var(--emd)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Gewinnmaximum ${eur(G,0)}</text>`;
+s+=`<text x="${X(xs*0.5)}" y="${Y(em)-8}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pkt)">E(x)</text><text x="${X(xk)-6}" y="${Y(kf+kv*xk)-8}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">K(x)</text><text x="76" y="${Y(-kf)+16}" font-size="12" font-weight="700" fill="var(--emd)">G(x) = E(x) − K(x)</text><text x="620" y="334" text-anchor="end" font-size="11" fill="var(--mut)">Menge →</text>`;}
+$('ch').innerHTML=s;
+$('st').innerHTML=`<li>p(x) = ${num(a,0)} − ${num(b,1)}x, also E(x) = ${num(a,0)}x − ${num(b,1)}x² und E'(x) = ${num(a,0)} − ${num(2*b,1)}x.</li><li>K(x) = ${num(kv,0)}x + ${num(kf,0)}, also K'(x) = ${num(kv,0)}.</li><li>E'(x) = K'(x): ${num(a,0)} − ${num(2*b,1)}x = ${num(kv,0)} → x = ${num(a-kv,0)} ÷ ${num(2*b,1)} = ${num(xc,2)}.</li><li>Preis: p = ${num(a,0)} − ${num(b,1)} · ${num(xc,2)} = ${num(pc,2)} €. Cournot'scher Punkt C(${num(xc,2)} | ${num(pc,2)}).</li><li>Gewinn: (${num(pc,2)} − ${num(kv,0)}) · ${num(xc,2)} − ${num(kf,0)} = ${eur(G,2)}.</li>`;
+$('o').innerHTML=`<div class="hi"><small>Cournot-Menge</small><b>${num(xc,2)}</b></div><div class="hi"><small>Cournot-Preis</small><b>${eur(pc)}</b></div><div><small>maximaler Gewinn</small><b style="color:${G>=0?'var(--emd)':'var(--red)'}">${eur(G,0)}</b></div>`;
+$('vg').tBodies[0].innerHTML=`<tr><td>Preis</td><td>${eur(pc)}</td><td>${eur(pp)}</td></tr><tr><td>Menge</td><td>${num(xc,1)}</td><td>${num(xp,1)}</td></tr><tr><td>Umsatz</td><td>${eur(pc*xc,0)}</td><td>${eur(pp*xp,0)}</td></tr><tr><td>Deckungsbeitrag (p − k<sub>v</sub>) · x</td><td>${eur((pc-kv)*xc,0)}</td><td>0 € (Preis deckt nur die Grenzkosten)</td></tr><tr><td>Für die Kunden</td><td>teurer, weniger Ware</td><td>billiger, mehr Ware</td></tr>`;
+}
+L.init(render);
+}
+</script>

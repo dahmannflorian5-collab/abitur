@@ -1,0 +1,66 @@
+<!--lead:Eine neue Maschine: kaufen oder leasen? Und wenn gekauft, wie wird der Wertverlust über die Jahre verteilt? Hier rechnest du die lineare Abschreibung aus der Formelsammlung, auch zeitanteilig im Anschaffungsjahr, siehst den Buchwert als Grafik und vergleichst Kauf und Leasing.-->
+<!--tags:Formelsammlung S. 3|Gesetze|Rechnen-->
+
+<section class="band"><div class="in">
+<h2>Abschreibung kurz und genau</h2>
+<div class="gl">
+<div><b>Abschreibung (AfA)</b>Absetzung für Abnutzung. Verteilt die Anschaffungskosten eines abnutzbaren Anlageguts als Aufwand auf die Nutzungsdauer. Mindert den Gewinn, aber nicht das Bankkonto.</div>
+<div><b>Nutzungsdauer</b>Steuerlich aus den amtlichen AfA-Tabellen des Finanzministeriums, z. B. Pkw 6 Jahre, Computer 1 Jahr.</div>
+<div><b>Buchwert</b>Anschaffungskosten minus bisherige Abschreibungen. Steht in der Bilanz.</div>
+</div>
+<div class="f">linearer Abschreibungsbetrag = <span class="frac"><span>Anschaffungskosten</span><span>Nutzungsdauer</span></span><small>Formelsammlung S. 3</small></div>
+<div class="f">linearer Abschreibungssatz = <span class="frac"><span>100 %</span><span>Nutzungsdauer</span></span><small>Formelsammlung S. 3</small></div>
+<div class="law"><b>§ 253 Abs. 3 Satz 1 und 2 HGB (sinngemäß) und § 7 Abs. 1 EStG (sinngemäß)</b><p>Bei Vermögensgegenständen des Anlagevermögens, deren Nutzung zeitlich begrenzt ist, sind die Anschaffungskosten um planmäßige Abschreibungen zu vermindern, die auf die Geschäftsjahre der voraussichtlichen Nutzung verteilt werden. Im Jahr der Anschaffung vermindert sich der Betrag um ein Zwölftel für jeden vollen Monat vor dem Monat der Anschaffung.</p><small>Zeitanteilig: Kauf im Juli heißt 6/12 der Jahres-AfA (Juli bis Dezember). Grundstücke werden nicht planmäßig abgeschrieben, sie nutzen sich nicht ab.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Abschreibungsplan</h2>
+<div class="ctl">
+<div><label for="ak">Anschaffungskosten (€)</label><input type="number" id="ak" value="154000" step="1000"></div>
+<div><label for="nd">Nutzungsdauer (Jahre)</label><input type="number" id="nd" value="8" min="1" max="30" step="1"></div>
+<div><label for="mo">Anschaffungsmonat (1 bis 12)</label><input type="number" id="mo" value="7" min="1" max="12" step="1"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 260" role="img" aria-label="Buchwertverlauf"></svg>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Jahr</th><th>Buchwert Anfang</th><th>Abschreibung</th><th>Buchwert Ende</th></tr></thead><tbody></tbody></table></div>
+<div class="out" id="o"></div>
+<div class="gl">
+<div><b>geringwertige Wirtschaftsgüter</b>Bis 800 € netto dürfen sofort voll abgeschrieben werden (§ 6 Abs. 2 EStG).</div>
+<div><b>degressive Abschreibung</b>Fester Prozentsatz vom Restbuchwert, am Anfang hohe Beträge. Für Anschaffungen von Juli 2025 bis Ende 2027 wieder erlaubt, bis 30 % (Investitionsbooster). Im Abi rechnest du linear.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kauf oder Leasing</h2>
+<p>Vereinfachter Vergleich über die Nutzungsdauer. Beim Kauf auf Kredit kommen Zinsen dazu, beim Leasing zahlt man Raten, die sofort Aufwand sind.</p>
+<div class="ctl">
+<div><label for="lr">Leasingrate im Monat (€)</label><input type="number" id="lr" value="2100" step="50"></div>
+<div><label for="lj">Leasingdauer (Jahre)</label><input type="number" id="lj" value="6" step="1"></div>
+<div><label for="zs">Kreditzins beim Kauf (%)</label><input type="number" id="zs" value="5" step="0.25"></div>
+</div>
+<div class="out" id="o2"></div>
+<div class="two">
+<div><h3>Für Kauf</h3><ul><li>Eigentum, freie Nutzung, keine Vertragsbindung</li><li>über die Gesamtdauer meist billiger</li><li>Restwert gehört dem Unternehmen</li></ul></div>
+<div><h3>Für Leasing</h3><ul><li>schont Liquidität und Kreditrahmen, keine hohe Anfangsauszahlung</li><li>immer aktuelle Technik, Service oft inklusive</li><li>feste Raten, gut planbar; Gut steht meist nicht in der Bilanz des Leasingnehmers</li></ul></div>
+</div>
+<div class="merk"><p>AfA-Betrag = AK ÷ Nutzungsdauer, im ersten Jahr mal Monate ÷ 12. Buchwert = AK − Summe der Abschreibungen.</p></div>
+<div class="abi"><b>Im Abi:</b> Lineare Abschreibung kommt in Teil B oft direkt nach den Anschaffungskosten, etwa 2020-21 B 1.6 (Fertigungsanlage für 154.000 €) oder 2023-24 B 2.1. Leasing gehört zur Finanzierung (LB 4).</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const ak=L.val('ak'),nd=Math.max(1,Math.round(L.val('nd'))),mo=Math.min(12,Math.max(1,Math.round(L.val('mo')))),a=ak/nd,m1=13-mo;
+let bw=ak,rows=[],y=0;while(bw>0.005&&y<nd+1){const af=Math.min(bw,y===0?a*m1/12:a);rows.push([y+1,bw,af,bw-af]);bw-=af;y++}
+$('tb').tBodies[0].innerHTML=rows.map(r=>`<tr><td>${r[0]}${r[0]===1?` (${m1}/12)`:''}</td><td>${eur(r[1],0)}</td><td>${eur(r[2],0)}</td><td>${eur(r[3],0)}</td></tr>`).join('');
+const n=rows.length,X=i=>70+i*(540/n),Y=L.scale(0,ak*1.08,220,20);let s='';
+for(let k=0;k<=4;k++){const v=ak*k/4;s+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="54" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(v/1000,0)} T</text>`}
+rows.forEach((r,i)=>{const w=540/n-10;s+=`<rect x="${X(i)}" y="${Y(r[3])}" width="${w}" height="${220-Y(r[3])}" rx="3" fill="var(--em)"/><rect x="${X(i)}" y="${Y(r[1])}" width="${w}" height="${Y(r[3])-Y(r[1])}" rx="3" fill="var(--red)" opacity=".75"/><text x="${X(i)+w/2}" y="238" text-anchor="middle" font-size="10" fill="var(--mut)">J ${r[0]}</text>`});
+s+=`<text x="620" y="254" text-anchor="end" font-size="11" fill="var(--mut)">grün: Buchwert am Jahresende, rot: Abschreibung des Jahres</text>`;$('ch').innerHTML=s;
+$('o').innerHTML=`<div><small>AfA-Satz</small><b>${num(100/nd,2)} %</b></div><div class="hi"><small>volle Jahres-AfA</small><b>${eur(a,0)}</b></div><div><small>AfA im Anschaffungsjahr</small><b>${eur(a*m1/12,0)}</b></div><div><small>Abschreibung läuft über</small><b>${n} Kalenderjahre</b></div>`;
+const lr=L.val('lr'),lj=L.val('lj'),z=L.val('zs')/100,zi=ak*z*nd/2;
+$('o2').innerHTML=`<div><small>Leasing gesamt</small><b>${eur(lr*12*lj,0)}</b></div><div><small>Kauf: AK + Zinsen (Ratenkredit, grob ½ · AK · Zins · Jahre)</small><b>${eur(ak+zi,0)}</b></div><div class="hi"><small>günstiger über die Laufzeit</small><b>${lr*12*lj<ak+zi?'Leasing':'Kauf'}</b></div>`;
+}
+L.init(render);
+}
+</script>

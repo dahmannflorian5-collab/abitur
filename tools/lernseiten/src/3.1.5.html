@@ -1,0 +1,76 @@
+<!--lead:Ein Preis ist mehr als eine Zahl auf dem Etikett. Er sagt allen Beteiligten, was knapp ist, lockt Anbieter dorthin, wo sie gebraucht werden, räumt den Markt und sortiert unwirtschaftliche Betriebe aus. Hier spielst du einen Nachfrageschub in vier Schritten durch und siehst jede Funktion einzeln wirken.-->
+<!--tags:Grafik|Argumentieren-->
+
+<section class="band"><div class="in">
+<h2>Die Funktionen auf einen Blick</h2>
+<div class="gl">
+<div><b>Signal- oder Informationsfunktion</b>Der Preis zeigt Knappheit an. Steigt er, wissen Käufer und Verkäufer ohne weitere Absprache: Das Gut ist gefragter geworden.</div>
+<div><b>Ausgleichs- oder Markträumungsfunktion</b>Beim Gleichgewichtspreis wollen Käufer genau so viel kaufen, wie Verkäufer anbieten. Kein Überhang, keine Warteschlange.</div>
+<div><b>Lenkungs- oder Allokationsfunktion</b>Hohe Preise und Gewinne ziehen Kapital, Arbeit und neue Anbieter in diesen Markt. Produktionsfaktoren wandern dorthin, wo sie am meisten bringen.</div>
+<div><b>Anreizfunktion</b>Wer billiger produziert, verdient mehr. Das treibt Unternehmen zu Innovation und Kostensenkung.</div>
+<div><b>Auslese- oder Selektionsfunktion</b>Wer zum Marktpreis nicht kostendeckend anbieten kann, scheidet aus. Hart, aber so bleiben die wirtschaftlichsten Betriebe übrig.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Ein Nachfrageschub in vier Schritten</h2>
+<p>Beispiel E-Bikes: Ein Förderprogramm macht sie plötzlich beliebt. Stelle ein, wie stark die Nachfrage steigt, und geh die Schritte durch.</p>
+<div class="ctl"><div><label for="sh">Stärke des Nachfrageschubs</label><input type="range" id="sh" min="10" max="40" step="2" value="24"></div></div>
+<div class="seg" data-g="ph" data-d="1"><button data-v="1">1 Signal</button><button data-v="2">2 Ausgleich</button><button data-v="3">3 Lenkung</button><button data-v="4">4 Auslese</button></div>
+<svg id="ch" viewBox="0 0 640 330" role="img" aria-label="Angebot und Nachfrage nach einem Nachfrageschub"></svg>
+<div class="out" id="o"></div>
+<p id="tx"></p>
+<h3>Die Anbieter im Markt</h3>
+<p>Sechs Hersteller mit unterschiedlichen Stückkosten. Die Linie ist der Marktpreis im gewählten Schritt.</p>
+<svg id="fi" viewBox="0 0 640 220" role="img" aria-label="Stückkosten der Anbieter im Vergleich zum Marktpreis"></svg>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wenn der Staat den Preis festhält</h2>
+<p>Setzt der Staat einen Höchstpreis unter dem Gleichgewicht (etwa eine harte Mietobergrenze), können die Funktionen nicht mehr wirken. Das Signal „hier ist es knapp“ kommt nicht an, es lohnt sich nicht, neu zu bauen, und der Markt wird nicht geräumt. Statt über den Preis wird über Wartelisten, Beziehungen oder Glück verteilt. Das heißt nicht, dass solche Eingriffe immer falsch sind: Sie schützen Mieter mit wenig Geld. Aber du solltest im Abi beide Seiten nennen können.</p>
+<div class="warn"><b>Stolperfalle:</b> Lenkung und Signal werden gern verwechselt. Signal heißt: Der Preis informiert. Lenkung heißt: Wegen dieser Information verschieben sich tatsächlich Produktionsfaktoren, etwa wenn ein Fahrradhersteller eine zweite Schicht einführt oder ein Autozulieferer auf E-Bike-Motoren umsattelt.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Welche Funktion ist das?</h2>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+<div class="merk"><p>Signal = informiert über Knappheit. Ausgleich = räumt den Markt. Lenkung = schiebt Produktionsfaktoren in gefragte Märkte. Anreiz = belohnt Kostensenkung. Auslese = drängt unwirtschaftliche Anbieter hinaus.</p></div>
+<div class="abi"><b>Im Abi:</b> Kommt meist als Erläuterungsaufgabe im Teil A zum Marketing oder in Verbindung mit staatlichen Preiseingriffen. Erkläre jede Funktion mit dem Fall aus dem Material, nicht nur mit der Definition.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+const F=[['Alpha',34],['Bike AG',41],['Cyclo',47],['Dynamo',52],['E-Rad',58],['Fahrwerk',66]];
+const Q=[['Weil Speiseeis im Hitzesommer teurer wird, weiß jeder: Eis ist gerade sehr gefragt.','s'],['Ein Bauer stellt von Weizen auf Raps um, weil Raps mehr einbringt.','l'],['Am Wochenmarkt senkt ein Händler kurz vor Schluss den Preis, bis alle Erdbeeren weg sind.','a'],['Ein kleiner Buchladen schließt, weil er mit den Preisen des Onlinehandels nicht mithalten kann.','x'],['Ein Hersteller führt eine neue Fertigungsstraße ein, um billiger als die Konkurrenz zu werden.','r']];
+const O=[['s','Signal'],['a','Ausgleich'],['l','Lenkung'],['r','Anreiz'],['x','Auslese']];const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="margin:10px 0"><b>${q[0]}</b><div class="seg" style="margin-top:4px">${O.map(o=>`<button type="button" data-q="${i}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){A[b.dataset.q]=b.dataset.v;render()}});
+function render(){
+const sh=L.val('sh'),ph=+L.state.ph,A0=90,A1=90+sh,c0=10,c1=10-sh*0.7;
+const x0=(A0-c0)/2,p0=c0+x0,x1=(A1-c0)/2,p1=c0+x1,x2=(A1-c1)/2,p2=c1+x2;
+const X=L.scale(0,100,70,620),Y=L.scale(0,110,290,20);let s='';
+for(let p=0;p<=100;p+=20)s+=`<line x1="70" x2="620" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="64" y="${Y(p)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${p} €</text>`;
+const D=(A,col,da,lab)=>`<line x1="${X(Math.max(0,A-110))}" y1="${Y(Math.min(110,A))}" x2="${X(Math.min(100,A))}" y2="${Y(Math.max(0,A-100))}" stroke="${col}" stroke-width="3.5" ${da?'stroke-dasharray="7 5"':''}/><text x="${X(Math.min(98,A-8))}" y="${Y(Math.max(0,A-100))-8}" text-anchor="end" font-size="12" font-weight="700" fill="${col}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${lab}</text>`;
+const S=(c,col,da,lab)=>{const xe=Math.min(100,110-c),xs=Math.max(0,-c);return `<line x1="${X(xs)}" y1="${Y(c+xs)}" x2="${X(xe)}" y2="${Y(c+xe)}" stroke="${col}" stroke-width="3.5" ${da?'stroke-dasharray="7 5"':''}/><text x="${X(xe)-6}" y="${Y(c+xe)+16}" text-anchor="end" font-size="12" font-weight="700" fill="${col}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${lab}</text>`};
+s+=D(A0,'var(--mut)',true,'N alt');s+=D(A1,'var(--pkt)',false,'N neu');
+s+=S(c0,ph>=3?'var(--mut)':'var(--emd)',ph>=3,ph>=3?'A alt':'Angebot');if(ph>=3)s+=S(c1,'var(--emd)',false,'A neu');
+const pt=(x,p,col,lab,dx)=>`<line x1="70" x2="${X(x)}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(p)}" r="7" fill="${col}" stroke="var(--ink)" stroke-width="2"/><text x="${X(x)+(dx||12)}" y="${Y(p)+4}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${lab}</text>`;
+let pr=p0;
+if(ph===1){const xd=A1-p0;s+=`<line x1="${X(x0)}" x2="${X(xd)}" y1="${Y(p0)}" y2="${Y(p0)}" stroke="var(--red)" stroke-width="6"/><text x="${(X(x0)+X(xd))/2}" y="${Y(p0)+22}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Nachfrageüberhang ${num(xd-x0,0)}</text>`+pt(x0,p0,'var(--yel)','alter Preis '+num(p0,0)+' €',-150);pr=p0}
+if(ph===2){s+=pt(x0,p0,'var(--line)','',0)+pt(x1,p1,'var(--yel)','neues Gleichgewicht '+num(p1,0)+' €');pr=p1}
+if(ph>=3){s+=pt(x1,p1,'var(--line)','',0)+pt(x2,p2,'var(--em)',(ph===3?'mehr Anbieter: ':'')+num(p2,0)+' €');pr=p2}
+s+=`<text x="620" y="318" text-anchor="end" font-size="11" fill="var(--mut)">Menge (Tausend Stück) →</text>`;$('ch').innerHTML=s;
+const T={1:`Zum alten Preis von ${num(p0,0)} € wollen plötzlich ${num(A1-p0,0)} Tausend Kunden kaufen, angeboten werden nur ${num(x0,0)} Tausend. Händler haben Wartelisten, Lieferzeiten steigen, erste Anbieter erhöhen die Preise. Das ist die Signalfunktion: Alle merken, dass E-Bikes knapp sind.`,2:`Der Preis steigt auf ${num(p1,0)} €. Ein Teil der Kunden verzichtet, die Hersteller produzieren mehr. Bei ${num(x1,0)} Tausend Stück ist der Markt geräumt. Das ist die Ausgleichsfunktion.`,3:`Der hohe Preis lockt: Bestehende Hersteller bauen aus, neue kommen dazu. Das Angebot verschiebt sich nach rechts, der Preis sinkt auf ${num(p2,0)} €, die Menge steigt auf ${num(x2,0)} Tausend. Das ist die Lenkungsfunktion, ausgelöst vom Anreiz hoher Gewinne.`,4:`Mit dem gesunkenen Preis von ${num(p2,0)} € können nicht mehr alle mithalten. Wer teurer produziert, macht Verlust und muss Kosten senken oder aufgeben. Das ist die Auslesefunktion.`};
+$('tx').textContent=T[ph];
+$('o').innerHTML=`<div class="hi"><small>Marktpreis</small><b>${eur(pr,0)}</b></div><div><small>Menge</small><b>${num(ph===1?x0:ph===2?x1:x2,0)} Tsd.</b></div><div><small>Funktion</small><b>${['Signal','Ausgleich','Lenkung','Auslese'][ph-1]}</b></div>`;
+const X2=L.scale(0,80,150,480);let g='';
+F.forEach((f,i)=>{const y=12+i*32,out=f[1]>pr;g+=`<text x="140" y="${y+17}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">${f[0]}</text><rect x="150" y="${y}" width="${X2(f[1])-150}" height="22" rx="4" fill="${out?'var(--red)':'var(--em)'}" opacity="${out?.55:1}"/><text x="${X2(f[1])+6}" y="${y+16}" font-size="11" fill="${out?'var(--red)':'var(--ink)'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${num(f[1],0)} €${out?' · Verlust, scheidet aus':''}</text>`});
+g+=`<line x1="${X2(pr)}" x2="${X2(pr)}" y1="4" y2="206" stroke="var(--ink)" stroke-width="2.5"/><text x="${X2(pr)}" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Preis ${num(pr,0)} €</text>`;$('fi').innerHTML=g;
+let ok=0;Q.forEach((q,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}const r=A[i]===q[1];if(r)ok++;f.innerHTML=`<b style="color:${r?'var(--emd)':'var(--red)'}">${r?'richtig':'nein, '+O.find(o=>o[0]===q[1])[1]}</b>`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+}
+L.init(render);
+}
+</script>

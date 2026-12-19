@@ -1,0 +1,44 @@
+<!--lead:Der billigste Listenpreis ist nicht automatisch das beste Angebot. Erst nach Rabatt, Skonto und Bezugskosten sieht man den echten Preis, und dann zählen noch Qualität, Lieferzeit und Zuverlässigkeit. Hier vergleichst du drei Angebote erst quantitativ, dann mit einer Nutzwertanalyse, und siehst, ob sich die Rangfolge dreht.-->
+<!--tags:Rechnen|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Quantitativer Vergleich</h2>
+<p>Bezugskalkulation für jedes Angebot, bezogen auf 500 Stück.</p>
+<div class="scroll"><table class="stack" id="q"><thead><tr><th></th><th>Lieferer A</th><th>Lieferer B</th><th>Lieferer C</th></tr></thead><tbody></tbody></table></div>
+<svg id="qb" viewBox="0 0 640 170" role="img" aria-label="Bezugspreise im Vergleich"></svg>
+<div class="warn"><b>Stolperfalle:</b> Skonto wird vom Zieleinkaufspreis gerechnet, also nach Rabatt. Und Bezugskosten können pauschal (pro Lieferung) oder je Stück anfallen. Lies genau.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Qualitativer Vergleich: Nutzwertanalyse</h2>
+<p>Gewichte (zusammen 100 %) und Punkte (1 bis 10). Beim Preis bekommt das günstigste Angebot automatisch 10 Punkte, die anderen anteilig.</p>
+<div class="scroll"><table class="stack" id="nw"><thead><tr><th>Kriterium</th><th>Gewicht (%)</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody></tbody></table></div>
+<svg id="nb" viewBox="0 0 640 170" role="img" aria-label="Nutzwerte gestapelt"></svg>
+<p id="nt"></p>
+<div class="merk"><p>Erst rechnen, dann gewichten. Die Nutzwertanalyse macht weiche Kriterien vergleichbar, aber die Gewichte sind eine Entscheidung, keine Rechnung. Im Abi die Gewichtung kurz begründen.</p></div>
+<div class="abi"><b>Im Abi:</b> 2018-19 B 2.3 (Batteriesysteme aus USA, China und Korea mit Wechselkurs und Zoll), 2017-18 B 3.1 (Styroporblöcke, Lieferantenwechsel), 2021-22 B 1.2 und 2022-23 B 1.2 (Ersatzbeschaffung mit Angebotsvergleich). Typisch: Bezugspreise berechnen, dann zwei qualitative Gründe gegen das billigste Angebot nennen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+const O=[['Listenpreis je Stück (€)',[42,39,45],'lp'],['Rabatt (%)',[5,0,12],'ra'],['Skonto (%)',[2,3,0],'sk'],['Bezugskosten pauschal (€)',[600,1400,0],'bk']];
+$('q').tBodies[0].innerHTML=O.map(o=>`<tr><td>${o[0]}</td>${o[1].map((v,j)=>`<td><input type="number" id="${o[2]}${j}" value="${v}" step="${o[2]==='bk'?50:0.5}" style="width:6em"></td>`).join('')}</tr>`).join('')+['Listenpreis gesamt','− Rabatt','= Zieleinkaufspreis','− Skonto','= Bareinkaufspreis','+ Bezugskosten','= Bezugspreis','Bezugspreis je Stück'].map((t,i)=>`<tr><td>${t.startsWith('=')||i===7?'<b>'+t+'</b>':t}</td>${[0,1,2].map(j=>`<td id="r${i}${j}"></td>`).join('')}</tr>`).join('');
+const K=[['Preis (automatisch)',40,null],['Qualität',25,[7,6,9]],['Lieferzeit',15,[8,9,5]],['Zuverlässigkeit',10,[9,6,7]],['Umwelt und Nachhaltigkeit',10,[5,4,8]]];
+$('nw').tBodies[0].innerHTML=K.map((k,i)=>`<tr><td>${k[0]}</td><td><input type="number" id="w${i}" value="${k[1]}" style="width:5em"></td>${[0,1,2].map(j=>k[2]?`<td><input type="number" id="p${i}${j}" value="${k[2][j]}" min="1" max="10" style="width:4em"></td>`:`<td id="pp${j}"></td>`).join('')}</tr>`).join('')+`<tr><td><b>Nutzwert</b></td><td id="ws"></td>${[0,1,2].map(j=>`<td id="n${j}"></td>`).join('')}</tr>`;
+function render(){
+const bp=[0,1,2].map(j=>{const lp=L.val('lp'+j)*500,r=lp*L.val('ra'+j)/100,z=lp-r,s=z*L.val('sk'+j)/100,b=z-s,bk=L.val('bk'+j),e=b+bk;[lp,-r,z,-s,b,bk,e].forEach((v,i)=>$('r'+i+j).innerHTML=i===2||i===4||i===6?'<b>'+eur(v)+'</b>':eur(v));$('r7'+j).innerHTML='<b>'+eur(e/500)+'</b>';return e});
+const mi=bp.indexOf(Math.min(...bp)),mx=Math.max(...bp)*1.1;let s='';
+['A','B','C'].forEach((n,j)=>{const y=10+j*52;s+=`<text x="40" y="${y+26}" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">${n}</text><rect x="50" y="${y+6}" width="${bp[j]/mx*520}" height="32" rx="4" fill="${j===mi?'var(--em)':'var(--pk)'}"/><text x="${56+bp[j]/mx*520}" y="${y+27}" font-size="12" font-weight="700" fill="var(--ink)">${eur(bp[j],0)}${j===mi?' günstigster':''}</text>`});$('qb').innerHTML=s;
+const pp=bp.map(b=>Math.min(...bp)/b*10);pp.forEach((v,j)=>$('pp'+j).textContent=num(v,1));
+const w=K.map((_,i)=>L.val('w'+i)),ws=w.reduce((a,b)=>a+b,0);$('ws').innerHTML=`<b style="color:${ws===100?'var(--emd)':'var(--red)'}">${ws} %</b>`;
+const part=[0,1,2].map(j=>K.map((k,i)=>w[i]/100*(k[2]?L.val('p'+i+j):pp[j]))),n=part.map(p=>p.reduce((a,b)=>a+b,0));n.forEach((v,j)=>$('n'+j).innerHTML='<b>'+num(v,2)+'</b>');
+const best=n.indexOf(Math.max(...n)),col=['var(--em)','var(--pk)','var(--yel)','var(--mut)','var(--emd)'];let g='';
+['A','B','C'].forEach((nm,j)=>{const y=10+j*48;let x=50;g+=`<text x="40" y="${y+24}" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)">${nm}</text>`;part[j].forEach((v,i)=>{const ww=v/10*500;g+=`<rect x="${x}" y="${y+6}" width="${Math.max(0,ww-1)}" height="28" fill="${col[i]}" stroke="var(--line)"/>`;x+=ww});g+=`<text x="${x+6}" y="${y+25}" font-size="12" font-weight="700" fill="var(--ink)">${num(n[j],2)}${j===best?' bester':''}</text>`});
+let lx=50;K.forEach((k,i)=>{g+=`<rect x="${lx}" y="156" width="12" height="10" fill="${col[i]}"/><text x="${lx+16}" y="165" font-size="10" fill="var(--mut)">${k[0].replace(' (automatisch)','').replace(' und Nachhaltigkeit','')}</text>`;lx+=110});
+$('nb').innerHTML=g;
+$('nt').textContent=ws!==100?'Die Gewichte ergeben nicht 100 %.':best===mi?`Lieferer ${'ABC'[best]} ist günstigster und bester zugleich. Senke das Gewicht des Preises und schau, ob sich das ändert.`:`Quantitativ gewinnt ${'ABC'[mi]}, qualitativ ${'ABC'[best]}. Das ist die typische Abi-Situation: Begründe, warum du trotzdem ${'ABC'[best]} wählen würdest oder nicht.`;
+}
+L.init(render);
+}
+</script>

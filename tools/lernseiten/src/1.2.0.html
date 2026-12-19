@@ -1,0 +1,82 @@
+<!--lead:Bevor eingekauft wird, muss klar sein, wie viel gebraucht wird. Aus dem Produktionsplan folgt über die Stückliste der Bedarf an Teilen, davon zieht man ab, was schon da oder bestellt ist, und legt eine Sicherheit drauf. Hier tippst du dich durch eine Stückliste und rechnest Brutto- und Nettobedarf.-->
+<!--tags:Rechnen|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Bedarfsarten</h2>
+<div class="gl">
+<div><b>Primärbedarf</b>Bedarf an fertigen Erzeugnissen und verkaufsfähigen Ersatzteilen, aus dem Absatzplan.</div>
+<div><b>Sekundärbedarf</b>Bedarf an Rohstoffen, Baugruppen und Einzelteilen, die in den Primärbedarf eingehen. Wird über die Stückliste berechnet.</div>
+<div><b>Tertiärbedarf</b>Hilfs- und Betriebsstoffe, Verschleißwerkzeuge. Wird meist aus dem Verbrauch der Vergangenheit geschätzt.</div>
+<div><b>programmgebunden (deterministisch)</b>Bedarf wird aus dem Produktionsprogramm exakt abgeleitet. Für teure A-Güter.</div>
+<div><b>verbrauchsgebunden (stochastisch)</b>Bedarf wird aus dem bisherigen Verbrauch hochgerechnet, etwa per Durchschnitt. Für billige C-Güter.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Stückliste: vom Fahrrad zum Teil</h2>
+<p>Primärbedarf eintragen, dann auf ein Teil tippen. Die Zahl an der Linie sagt, wie oft das Teil in der übergeordneten Stufe steckt.</p>
+<div class="ctl"><div><label for="pb">Primärbedarf: Fahrräder im Quartal</label><input type="number" id="pb" value="1200" step="50"></div></div>
+<div class="two wide">
+<svg id="sl" viewBox="0 0 640 300" role="img" aria-label="Stückliste als Baum"></svg>
+<div id="sd"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vom Brutto- zum Nettobedarf</h2>
+<div class="ctl">
+<div><label for="bb">Bruttobedarf (Stück)</label><input type="number" id="bb" value="2400" step="10"></div>
+<div><label for="lb">Lagerbestand (Stück)</label><input type="number" id="lb" value="520" step="10"></div>
+<div><label for="vm">reservierte Bestände für andere Aufträge (Stück)</label><input type="number" id="vm" value="120" step="10"></div>
+<div><label for="bs">offene Bestellungen, die noch kommen (Stück)</label><input type="number" id="bs" value="300" step="10"></div>
+<div><label for="sb">Sicherheitsbestand (Stück)</label><input type="number" id="sb" value="150" step="10"></div>
+</div>
+<svg id="wf" viewBox="0 0 640 260" role="img" aria-label="Wasserfall vom Brutto- zum Nettobedarf"></svg>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Schritt</th><th>Stück</th></tr></thead><tbody></tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Reservierte Mengen sind zwar im Lager, aber schon verplant. Sie mindern den verfügbaren Bestand, erhöhen also den Nettobedarf. Den Sicherheitsbestand will man am Ende noch haben, darum wird er addiert.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Verbrauchsgebunden schätzen</h2>
+<p>Verbrauch eines Schmierstoffs in den letzten sechs Monaten. Der einfache Durchschnitt reagiert träge, der gleitende Durchschnitt der letzten drei Monate folgt dem Trend schneller.</p>
+<div class="ctl" id="vc"></div>
+<svg id="vb" viewBox="0 0 640 220" role="img" aria-label="Verbrauch und Prognosen"></svg>
+<div class="out" id="o"></div>
+<div class="merk"><p>Nettobedarf = Bruttobedarf − Lagerbestand + Reservierungen − offene Bestellungen + Sicherheitsbestand.</p><p>A-Güter programmgebunden und genau, C-Güter verbrauchsgebunden und grob. Das verbindet die Bedarfsermittlung mit der ABC-Analyse.</p></div>
+<div class="abi"><b>Im Abi:</b> Steckt meist in größeren Beschaffungsaufgaben, etwa 2018-19 B 2.2 (Modell Visio 2 kommt auf den Markt, Bedarf an Teilen planen) oder 2024-25 B 3.2 (Controlling in Lager und Beschaffung).</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const T={r:['Fahrrad',null,1,[320,40]],ra:['Rahmen','r',1,[110,130]],la:['Laufrad','r',2,[320,130]],an:['Antrieb','r',1,[530,130]],ro:['Stahlrohr (m)','ra',4.5,[60,240]],la2:['Lack (l)','ra',0.4,[170,240]],fe:['Felge','la',1,[260,240]],sp:['Speiche','la',32,[350,240]],re:['Reifen','la',1,[440,240]],ke:['Kette','an',1,[530,240]],ku:['Kurbel','an',2,[610,240]]};
+let sel='sp';
+const need=k=>{let m=1,c=k;const path=[];while(c){path.unshift(c);m*=T[c][2];c=T[c][1]}return [m,path]};
+$('sl').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){sel=g.dataset.k;render()}});
+const V=[410,430,425,470,500,540];$('vc').innerHTML=V.map((v,i)=>`<div><label for="v${i}">Monat ${i+1} (l)</label><input type="number" id="v${i}" value="${v}" step="10"></div>`).join('');
+function render(){
+const pb=L.val('pb'),[,path]=need(sel);let s='';
+Object.entries(T).forEach(([k,t])=>{if(!t[1])return;const p=T[t[1]][3],q=t[3],on=path.includes(k)&&path.includes(t[1]);s+=`<line x1="${p[0]}" y1="${p[1]+20}" x2="${q[0]}" y2="${q[1]-20}" stroke="${on?'var(--em)':'var(--line)'}" stroke-width="${on?4:2}"/><text x="${(p[0]+q[0])/2+6}" y="${(p[1]+q[1])/2+4}" font-size="12" font-weight="700" fill="${on?'var(--emd)':'var(--mut)'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${num(t[2],t[2]%1?1:0)}×</text>`});
+Object.entries(T).forEach(([k,t])=>{const [x,y]=t[3],on=k===sel,inp=path.includes(k);const w=k==='r'?110:t[0].length*7.2+20;s+=`<g data-k="${k}" style="cursor:pointer"><rect x="${x-w/2}" y="${y-20}" width="${w}" height="40" rx="10" fill="${on?'var(--em)':inp?'var(--pk)':'var(--card)'}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?3:1}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'#04140d':'var(--ink)'}" pointer-events="none">${t[0]}</text></g>`});
+s+=`<text x="10" y="294" font-size="11" fill="var(--mut)">Stufe 0: Erzeugnis · Stufe 1: Baugruppen · Stufe 2: Teile und Rohstoffe</text>`;
+$('sl').innerHTML=s;
+const chain=path.map(k=>`${num(T[k][2],T[k][2]%1?1:0)} ${T[k][0]}`).join(' · ');const [m]=need(sel);
+$('sd').innerHTML=`<h3 style="margin-top:0">${T[sel][0]}</h3><div class="gl"><div><b>Weg durch die Stückliste</b>${path.map(k=>T[k][0]).join(' → ')}</div><div><b>Menge je Fahrrad</b>${path.slice(1).map(k=>num(T[k][2],T[k][2]%1?1:0)).join(' · ')||'1'} = ${num(m,m%1?1:0)}</div><div><b>Bruttobedarf bei ${num(pb,0)} Rädern</b><span style="font-size:22px;font-weight:800">${num(m*pb,m*pb%1?1:0)}</span></div></div>`;
+const bb=L.val('bb'),lb=L.val('lb'),vm=L.val('vm'),bs=L.val('bs'),sb=L.val('sb'),nb=bb-lb+vm-bs+sb;
+const st=[['Bruttobedarf',bb,0],['− Lagerbestand',-lb,1],['+ Reservierungen',vm,1],['− offene Bestellungen',-bs,1],['+ Sicherheitsbestand',sb,1],['= Nettobedarf',nb,0]];
+const mx=Math.max(bb,nb,bb+vm+sb)*1.1,Y=L.scale(0,mx,220,20);let run=0,g='';
+st.forEach((x,i)=>{const X=30+i*100;let y0,y1;if(!x[2]){y0=0;y1=x[1];run=x[1]}else{y0=run;y1=run+x[1];run=y1}const top=Math.max(y0,y1),bot=Math.min(y0,y1);
+g+=`<rect x="${X}" y="${Y(top)}" width="80" height="${Math.max(2,Y(bot)-Y(top))}" rx="4" fill="${i===5?'var(--em)':!x[2]?'var(--pk)':x[1]<0?'var(--red)':'var(--yel)'}"/><text x="${X+40}" y="${Y(top)-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(x[1],0)}</text><text x="${X+40}" y="240" text-anchor="middle" font-size="10" fill="var(--mut)">${x[0].replace('offene ','')}</text>`});
+$('wf').innerHTML=g;$('tb').tBodies[0].innerHTML=st.map(x=>`<tr><td>${x[0]}</td><td>${num(x[1],0)}</td></tr>`).join('');
+const v=V.map((_,i)=>L.val('v'+i)),avg=v.reduce((a,b)=>a+b,0)/v.length,gl=(v[3]+v[4]+v[5])/3;
+const X2=i=>60+i*80,Y2=L.scale(Math.min(...v,avg)*0.9,Math.max(...v,gl)*1.08,200,20);let h='';
+v.forEach((x,i)=>h+=`<rect x="${X2(i)-22}" y="${Y2(x)}" width="44" height="${200-Y2(x)}" rx="4" fill="var(--pk)"/><text x="${X2(i)}" y="${Y2(x)-5}" text-anchor="middle" font-size="11" fill="var(--ink)">${num(x,0)}</text><text x="${X2(i)}" y="215" text-anchor="middle" font-size="10" fill="var(--mut)">M ${i+1}</text>`);
+h+=`<rect x="${X2(6)-22}" y="20" width="44" height="180" fill="var(--card)" stroke="var(--line)" stroke-dasharray="4 3"/><text x="${X2(6)}" y="215" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">M 7 ?</text>`;
+h+=`<line x1="40" x2="${X2(6)+30}" y1="${Y2(avg)}" y2="${Y2(avg)}" stroke="var(--pkt)" stroke-width="2.5" stroke-dasharray="6 4"/><text x="${X2(6)+34}" y="${Y2(avg)+4}" font-size="11" font-weight="700" fill="var(--pkt)">Ø ${num(avg,0)}</text>`;
+h+=`<line x1="${X2(3)-30}" x2="${X2(6)+30}" y1="${Y2(gl)}" y2="${Y2(gl)}" stroke="var(--em)" stroke-width="3"/><text x="${X2(6)+34}" y="${Y2(gl)+4}" font-size="11" font-weight="700" fill="var(--emd)">gleitend ${num(gl,0)}</text>`;
+$('vb').innerHTML=h;
+$('o').innerHTML=`<div><small>Prognose einfacher Durchschnitt</small><b>${num(avg,0)} l</b></div><div class="hi"><small>Prognose gleitender Durchschnitt (3 Monate)</small><b>${num(gl,0)} l</b></div><div><small>Unterschied</small><b>${num(gl-avg,0)} l</b></div>`;
+}
+L.init(render);
+}
+</script>

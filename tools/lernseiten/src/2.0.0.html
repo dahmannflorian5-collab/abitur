@@ -1,0 +1,53 @@
+<!--lead:Die Buchführung spricht von Aufwand und Ertrag, die Kostenrechnung von Kosten und Leistung. Die Begriffe überlappen sich, sind aber nicht gleich. Hier siehst du die Überlappung als Balkenbild nach Schmalenbach, tippst die Bereiche an und sortierst Geschäftsfälle ein.-->
+<!--tags:Grafik|Grundlagen-->
+
+<section class="band"><div class="in">
+<h2>Vier Begriffspaare in einer Reihe</h2>
+<div class="gl">
+<div><b>Auszahlung / Einzahlung</b>Bargeld oder Bankguthaben fließt ab oder zu. Ebene: Liquidität.</div>
+<div><b>Ausgabe / Einnahme</b>Auszahlung plus Änderung von Forderungen und Verbindlichkeiten. Wer auf Ziel kauft, hat eine Ausgabe, aber noch keine Auszahlung.</div>
+<div><b>Aufwand / Ertrag</b>Werteverzehr bzw. Wertzuwachs eines Geschäftsjahres, egal wofür. Ebene: Gewinn- und Verlustrechnung (Rechnungskreis I).</div>
+<div><b>Kosten / Leistung</b>Werteverzehr bzw. Wertzuwachs, der durch den Betriebszweck entsteht, also durch Herstellen und Verkaufen. Ebene: Kosten- und Leistungsrechnung (Rechnungskreis II).</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Aufwand und Kosten überlappen sich</h2>
+<div class="seg" data-g="s" data-d="k"><button data-v="k">Aufwand und Kosten</button><button data-v="l">Ertrag und Leistung</button></div>
+<svg id="sm" viewBox="0 0 680 230" role="img" aria-label="Abgrenzung nach Schmalenbach"></svg>
+<div id="sd"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Einsortieren</h2>
+<p>Ein Fahrradhersteller im Geschäftsjahr. Wohin gehört der Fall?</p>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+<div class="warn"><b>Stolperfalle:</b> Neutral heißt nicht unwichtig. Neutrale Aufwendungen mindern den Gewinn genauso, sie gehören nur nicht in die Kalkulation der Produkte, weil sie nichts mit dem Betriebszweck oder diesem Jahr zu tun haben.</div>
+<div class="merk"><p>Aufwand = neutraler Aufwand + Zweckaufwand. Kosten = Grundkosten (= Zweckaufwand) + kalkulatorische Kosten (Zusatz- und Anderskosten).</p><p>Neutral ist, was betriebsfremd, periodenfremd oder außerordentlich ist.</p></div>
+<div class="abi"><b>Im Abi:</b> Grundlage für die Abgrenzungsrechnung und die kalkulatorischen Kosten, etwa 2017-18 A 2. In Teil-B-Aufgaben mit Ergebnistabelle musst du Posten als neutral oder betrieblich einordnen.</div>
+</div></section>
+
+<script>
+{
+const {$}=L;
+const Z={k:{t:['Aufwand','Kosten'],a:[['neutraler Aufwand','Aufwand, der keine Kosten ist. Drei Sorten: betriebsfremd (Spende, Verlust aus Wertpapieren), periodenfremd (Steuernachzahlung für ein Vorjahr), außerordentlich (Brandschaden, Verlust beim Verkauf einer Maschine).',0,130,'var(--red)'],['Zweckaufwand = Grundkosten','Aufwand, der genau so auch Kosten ist: Rohstoffverbrauch, Fertigungslöhne, Miete der Halle, Energie. Wird unverändert übernommen.',130,330,'var(--em)'],['Anderskosten','Kosten, denen Aufwand in anderer Höhe gegenübersteht. Beispiel: kalkulatorische Abschreibung vom Wiederbeschaffungswert statt bilanzieller vom Anschaffungswert.',330,420,'var(--yel)'],['Zusatzkosten','Kosten ohne jeden Aufwand. Beispiel: kalkulatorischer Unternehmerlohn im Einzelunternehmen, kalkulatorische Zinsen auf das Eigenkapital.',420,540,'var(--pk)']]},
+l:{t:['Ertrag','Leistung'],a:[['neutraler Ertrag','Ertrag, der keine Leistung ist: Zinserträge, Mieterträge aus nicht betrieblich genutzten Räumen, Erlös aus dem Verkauf einer Maschine über Buchwert, Steuererstattung für Vorjahre.',0,130,'var(--red)'],['Zweckertrag = Grundleistung','Umsatzerlöse aus eigenen Erzeugnissen, Bestandserhöhungen, selbst erstellte Anlagen.',130,380,'var(--em)'],['Zusatzleistung','Leistung ohne Ertrag, etwa ein kostenloser Prototyp für einen Kunden, selten im Abi.',380,500,'var(--pk)']]}};let sel=1;
+$('sm').addEventListener('click',e=>{const g=e.target.closest('[data-i]');if(g){sel=+g.dataset.i;render()}});
+const Q=[['Verbrauch von Stahlrohren für die Produktion',1,'Zweckaufwand, also Grundkosten.'],['Spende an den Sportverein',0,'Betriebsfremd, neutraler Aufwand.'],['Kalkulatorischer Unternehmerlohn des Inhabers',3,'Keine Buchung, kein Aufwand: Zusatzkosten.'],['Gewerbesteuernachzahlung für das Vorjahr',0,'Periodenfremd, neutral.'],['Kalkulatorische Abschreibung, höher als die bilanzielle',2,'Gleicher Grund, andere Höhe: Anderskosten.'],['Fertigungslöhne',1,'Grundkosten.'],['Hochwasserschaden im Lager',0,'Außerordentlich, neutral.'],['Kalkulatorische Zinsen auf das Eigenkapital',3,'Zinsen auf eigenes Geld werden nicht gebucht: Zusatzkosten.']];const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="margin:8px 0"><b>${q[0]}</b><div class="seg" style="margin:6px 0">${['neutraler Aufwand','Grundkosten','Anderskosten','Zusatzkosten'].map((n,j)=>`<button type="button" data-q="${i}" data-v="${j}">${n}</button>`).join('')}</div><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){A[b.dataset.q]=+b.dataset.v;render()}});
+function render(){
+const z=Z[L.state.s];if(sel>=z.a.length)sel=1;const X=x=>70+x*1.1;let s='';
+const ae=z.a[1][3],ks=z.a[1][2];
+s+=`<text x="60" y="52" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${z.t[0]}</text><text x="60" y="162" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">${z.t[1]}</text>`;
+z.a.forEach((a,i)=>{const on=i===sel,row=i===0?0:i===1?2:1;const ys=row===0?[30]:row===2?[30,140]:[140];ys.forEach(y=>{s+=`<g data-i="${i}" style="cursor:pointer"><rect x="${X(a[2])}" y="${y}" width="${(a[3]-a[2])*1.1}" height="40" rx="6" fill="${a[4]}" stroke="${on?'var(--ink)':'var(--bg)'}" stroke-width="${on?3:2}"/><text x="${X((a[2]+a[3])/2)}" y="${y+25}" text-anchor="middle" font-size="12" font-weight="700" fill="${a[4]==='var(--red)'?'var(--bg)':'var(--ink)'}" pointer-events="none">${a[0].split(' = ')[0]}</text></g>`})});
+s+=`<line x1="${X(ks)}" x2="${X(ks)}" y1="74" y2="136" stroke="var(--ink)" stroke-dasharray="4 3"/><line x1="${X(ae)}" x2="${X(ae)}" y1="74" y2="136" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X((ks+ae)/2)}" y="110" text-anchor="middle" font-size="11" fill="var(--mut)">gleicher Betrag</text>`;
+s+=`<text x="${X(z.a[z.a.length-1][3])}" y="215" text-anchor="end" font-size="11" fill="var(--mut)">${L.state.s==='k'?'Anders- und Zusatzkosten = kalkulatorische Kosten':''}</text>`;
+$('sm').innerHTML=s;$('sd').innerHTML=`<div class="gl"><div><b>${z.a[sel][0]}</b>${z.a[sel][1]}</div></div>`;
+let ok=0;Q.forEach((q,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}if(A[i]===q[1])ok++;f.innerHTML=`<b style="color:${A[i]===q[1]?'var(--emd)':'var(--red)'}">${A[i]===q[1]?'richtig':'nein'}</b> ${q[2]}`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+}
+L.init(render);
+}
+</script>

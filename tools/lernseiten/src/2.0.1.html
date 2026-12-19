@@ -1,0 +1,79 @@
+<!--lead:Kalkulatorische Kosten stehen nicht in der Buchführung oder dort in anderer Höhe. Die Kostenrechnung setzt sie an, damit die Preise alle echten Kosten decken und Unternehmen unterschiedlicher Rechtsform vergleichbar werden. Hier vergleichst du bilanzielle und kalkulatorische Abschreibung als Grafik und rechnest kalkulatorische Zinsen und Unternehmerlohn.-->
+<!--tags:Rechnen|Argumentieren-->
+
+<section class="band"><div class="in">
+<h2>Warum es sie gibt</h2>
+<div class="gl">
+<div><b>Substanzerhaltung</b>Die Preise sollen so viel einbringen, dass die Maschine am Ende zum dann höheren Preis ersetzt werden kann.</div>
+<div><b>Vergleichbarkeit</b>Ein Einzelunternehmer zahlt sich kein Gehalt, ein GmbH-Geschäftsführer bekommt eins. Ohne Unternehmerlohn wären die Kosten des Einzelunternehmens zu niedrig.</div>
+<div><b>Opportunitätskosten</b>Eigenkapital könnte auch Zinsen bringen. Wer es im Betrieb bindet, verzichtet darauf, also sind die Zinsen Kosten.</div>
+<div><b>Glättung</b>Einzelne Schäden schwanken stark. Kalkulatorische Wagnisse verteilen das Risiko gleichmäßig auf die Jahre.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Bilanzielle und kalkulatorische Abschreibung</h2>
+<div class="ctl">
+<div><label for="ak">Anschaffungskosten (€)</label><input type="number" id="ak" value="120000" step="1000"></div>
+<div><label for="nb">Nutzungsdauer laut AfA-Tabelle (Jahre)</label><input type="number" id="nb" value="8" step="1"></div>
+<div><label for="wb">erwarteter Wiederbeschaffungswert (€)</label><input type="number" id="wb" value="160000" step="1000"></div>
+<div><label for="nk">tatsächliche Nutzungsdauer (Jahre)</label><input type="number" id="nk" value="10" step="1"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 250" role="img" aria-label="Buchwerte bilanziell und kalkulatorisch"></svg>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>bilanziell</th><th>kalkulatorisch</th></tr></thead><tbody>
+<tr><td>Zweck</td><td>Gewinnermittlung, Steuern, Gläubigerschutz</td><td>Preiskalkulation, Substanzerhaltung</td></tr>
+<tr><td>Basis</td><td>Anschaffungskosten (§ 253 HGB)</td><td>Wiederbeschaffungswert</td></tr>
+<tr><td>Nutzungsdauer</td><td>laut AfA-Tabelle</td><td>tatsächlich erwartet</td></tr>
+<tr><td>Ende</td><td>Buchwert 0 oder 1 € Erinnerungswert</td><td>läuft weiter, solange die Maschine genutzt wird</td></tr>
+<tr><td>Wo</td><td>GuV, Bilanz</td><td>Kostenrechnung, Kalkulation</td></tr>
+</tbody></table></div>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kalkulatorische Zinsen</h2>
+<div class="f">kalkulatorische Zinsen = betriebsnotwendiges Kapital · kalkulatorischer Zinssatz</div>
+<div class="ctl">
+<div><label for="av">betriebsnotwendiges Anlagevermögen (Ø Restwerte) (€)</label><input type="number" id="av" value="800000" step="10000"></div>
+<div><label for="uv">betriebsnotwendiges Umlaufvermögen (Ø) (€)</label><input type="number" id="uv" value="300000" step="10000"></div>
+<div><label for="az">Abzugskapital (Anzahlungen von Kunden, Lieferantenkredite) (€)</label><input type="number" id="az" value="100000" step="10000"></div>
+<div><label for="zs">kalkulatorischer Zinssatz (%)</label><input type="number" id="zs" value="6" step="0.25"></div>
+</div>
+<svg id="zb" viewBox="0 0 640 120" role="img" aria-label="Betriebsnotwendiges Kapital"></svg>
+<div class="out" id="o2"></div>
+<div class="warn"><b>Stolperfalle:</b> Nicht betriebsnotwendig sind z. B. vermietete Wohnungen oder Wertpapiere. Sie kommen nicht in die Rechnung. Abzugskapital ist Kapital, das dem Unternehmen zinslos zur Verfügung steht.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Unternehmerlohn, Wagnis, Miete</h2>
+<div class="gl">
+<div><b>kalkulatorischer Unternehmerlohn</b>Nur bei Einzelunternehmen und Personengesellschaften (OHG, KG, GbR), deren Inhaber kein Gehalt beziehen, das als Aufwand gebucht wird. Höhe: Gehalt eines angestellten Geschäftsführers in vergleichbarer Position. Bei GmbH und AG nicht, dort sind Geschäftsführer- und Vorstandsgehälter schon Personalaufwand.</div>
+<div><b>kalkulatorische Wagnisse</b>Einzelwagnisse wie Ausschuss, Gewährleistung, Forderungsausfälle, Schwund. Durchschnitt der Vergangenheit statt tatsächlicher Schaden. Das allgemeine Unternehmerrisiko wird nicht angesetzt, es ist durch den Gewinn abgegolten.</div>
+<div><b>kalkulatorische Miete</b>Wenn der Unternehmer eigene private Räume betrieblich nutzt und keine Miete gebucht wird.</div>
+</div>
+<div class="merk"><p>Kalkulatorische Kosten = Zusatzkosten (kein Aufwand: Unternehmerlohn, EK-Zinsen, Miete) + Anderskosten (Aufwand in anderer Höhe: Abschreibung, Wagnisse, Zinsen auf FK-Anteil).</p></div>
+<div class="abi"><b>Im Abi:</b> 2017-18 A 2 fragte genau das: Wesen und Aufgaben kalkulatorischer Kosten, bilanzielle gegen kalkulatorische Abschreibung, Notwendigkeit des Unternehmerlohns und welche Rechtsformen ihn ansetzen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const ak=L.val('ak'),nb=Math.max(1,L.val('nb')),wb=L.val('wb'),nk=Math.max(1,L.val('nk')),ab=ak/nb,akk=wb/nk,T=Math.max(nb,nk)+1;
+const X=t=>60+t*(560/T),Y=L.scale(0,Math.max(ak,wb)*1.08,215,20);let s='';
+for(let k=0;k<=4;k++){const v=Math.max(ak,wb)*k/4;s+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="54" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(v/1000,0)} T</text>`}
+let d1='',d2='';for(let t=0;t<=T;t++){d1+=(t?'L':'M')+X(t)+','+Y(Math.max(0,ak-ab*t));d2+=(t?'L':'M')+X(t)+','+Y(Math.max(0,wb-akk*t))}
+s+=`<path d="${d1}" fill="none" stroke="var(--pkt)" stroke-width="3"/><path d="${d2}" fill="none" stroke="var(--em)" stroke-width="3" stroke-dasharray="8 5"/>`;
+s+=`<text x="${X(Math.min(nb,nk)/2)+8}" y="${Y(ak-ab*Math.min(nb,nk)/2)+18}" font-size="12" font-weight="700" fill="var(--pkt)">bilanziell: ${eur(ab,0)} je Jahr</text><text x="${X(1)+6}" y="${Y(wb-akk)-8}" font-size="12" font-weight="700" fill="var(--emd)">kalkulatorisch: ${eur(akk,0)} je Jahr</text>`;
+for(let t=0;t<=T;t+=2)s+=`<text x="${X(t)}" y="232" text-anchor="middle" font-size="10" fill="var(--mut)">${t}</text>`;s+=`<text x="620" y="246" text-anchor="end" font-size="11" fill="var(--mut)">Jahre →</text>`;
+$('ch').innerHTML=s;
+$('o').innerHTML=`<div><small>bilanzielle AfA je Jahr</small><b>${eur(ab,0)}</b></div><div class="hi"><small>kalkulatorische AfA je Jahr</small><b>${eur(akk,0)}</b></div><div><small>Unterschied (Anderskosten-Teil)</small><b>${eur(akk-ab,0)}</b></div><div><small>über die Nutzung verdient (kalkulatorisch)</small><b>${eur(akk*nk,0)}</b></div>`;
+const av=L.val('av'),uv=L.val('uv'),az=L.val('az'),zs=L.val('zs'),bk=av+uv-az,S=560/Math.max(av+uv,1);let g='';
+g+=`<rect x="40" y="20" width="${av*S}" height="34" rx="4" fill="var(--pk)"/><text x="${40+av*S/2}" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pkt)">Anlagevermögen</text><rect x="${40+av*S}" y="20" width="${uv*S}" height="34" rx="4" fill="var(--yel)"/><text x="${40+av*S+uv*S/2}" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">UV</text>`;
+g+=`<rect x="${40+(av+uv-az)*S}" y="60" width="${az*S}" height="20" fill="var(--red)" opacity=".7"/><text x="${36+(av+uv-az)*S}" y="75" text-anchor="end" font-size="11" fill="var(--red)">− Abzugskapital</text><line x1="40" x2="${40+bk*S}" y1="96" y2="96" stroke="var(--em)" stroke-width="4"/><text x="40" y="114" font-size="12" font-weight="700" fill="var(--emd)">betriebsnotwendiges Kapital ${eur(bk,0)}</text>`;
+$('zb').innerHTML=g;
+$('o2').innerHTML=`<div><small>betriebsnotwendiges Kapital</small><b>${eur(bk,0)}</b></div><div class="hi"><small>kalkulatorische Zinsen</small><b>${eur(bk*zs/100,0)}</b></div>`;
+}
+L.init(render);
+}
+</script>

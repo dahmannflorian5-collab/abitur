@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Distributionspolitik · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/3">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 3 Marketing · Marketing-Mix</div>
+<h1>Distributionspolitik</h1>
+<p class="lead">Ein gutes Produkt nützt nichts, wenn es nicht dort ist, wo die Kunden kaufen. Die Distributionspolitik entscheidet über den Weg vom Hersteller zum Kunden: selbst verkaufen oder über den Handel, im Laden oder online, mit eigenen Reisenden oder mit selbstständigen Handelsvertretern. Hier klickst du dich durch die Absatzwege, siehst, wie der Preis auf dem Weg durch den Handel wächst, und rechnest den klassischen Abi-Vergleich Reisender gegen Handelsvertreter.</p>
+<div><span class="tag">Grafik</span><span class="tag">Rechnen</span><span class="tag">Gesetze</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Die Absatzwege</h2>
+<p>Tippe auf einen Weg.</p>
+<div class="seg" data-g="w" data-d="d"><button data-v="d">direkt: eigener Onlineshop</button><button data-v="f">direkt: eigene Filialen</button><button data-v="e">indirekt: über Einzelhandel</button><button data-v="g">indirekt: Groß- und Einzelhandel</button><button data-v="p">indirekt: Plattform</button></div>
+<svg id="aw" viewBox="0 0 640 256" role="img" aria-label="Absatzwege vom Hersteller zum Kunden"></svg>
+<div id="awd"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wie der Preis durch den Handel wächst</h2>
+<p>Jede Handelsstufe will ihre Kosten und einen Gewinn decken. Sie schlägt auf ihren Einkaufspreis einen Prozentsatz auf (Handelsspanne vom Verkaufspreis aus gesehen).</p>
+<div class="ctl">
+<div><label for="hp">Herstellerabgabepreis netto (€)</label><input type="number" id="hp" value="40" step="1"></div>
+<div><label for="ag">Aufschlag Großhandel (%)</label><input type="number" id="ag" value="25" step="1"></div>
+<div><label for="ae">Aufschlag Einzelhandel (%)</label><input type="number" id="ae" value="60" step="1"></div>
+</div>
+<svg id="pk" viewBox="0 0 640 230" role="img" aria-label="Preisaufbau über die Handelsstufen"></svg>
+<div class="out" id="o1"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Reisender oder Handelsvertreter?</h2>
+<div class="two">
+<div><h3>Reisender</h3><p>Angestellter des Unternehmens im Außendienst. Bekommt ein festes Gehalt (Fixum) plus Spesen und meist eine kleine Umsatzprovision. Weisungsgebunden, verkauft nur für seinen Arbeitgeber.</p></div>
+<div><h3>Handelsvertreter</h3><p>Selbstständiger Kaufmann, der für ein oder mehrere Unternehmen Geschäfte vermittelt oder abschließt. Bekommt nur Provision, trägt seine Kosten selbst.</p></div>
+</div>
+<div class="law"><b>§ 84 Abs. 1 HGB</b>
+<p>(1) Handelsvertreter ist, wer als selbständiger Gewerbetreibender ständig damit betraut ist, für einen anderen Unternehmer (Unternehmer) Geschäfte zu vermitteln oder in dessen Namen abzuschließen. Selbständig ist, wer im wesentlichen frei seine Tätigkeit gestalten und seine Arbeitszeit bestimmen kann.</p>
+<small>Quelle: gesetze-im-internet.de, Wortlaut geprüft am 19.12.2026. Abs. 2: Wer nicht selbstständig ist, gilt als Angestellter, also als Reisender.</small></div>
+<div class="ctl">
+<div><label for="rf">Reisender: Fixum und Spesen im Jahr (€)</label><input type="number" id="rf" value="60000" step="1000"></div>
+<div><label for="rp">Reisender: Provision (%)</label><input type="number" id="rp" value="2" step="0.5"></div>
+<div><label for="vp">Handelsvertreter: Provision (%)</label><input type="number" id="vp" value="8" step="0.5"></div>
+<div><label for="um">erwarteter Umsatz im Jahr (€)</label><input type="range" id="um" min="0" max="2000000" step="25000" value="1200000"></div>
+</div>
+<svg id="rv" viewBox="0 0 640 300" role="img" aria-label="Kostenvergleich Reisender und Handelsvertreter"></svg>
+<ol class="steps" id="st"></ol>
+<div class="out" id="o2"></div>
+<div class="warn"><b>Stolperfalle:</b> Die Rechnung entscheidet nicht allein. Ein Reisender ist besser steuerbar, kennt nur deine Produkte und baut Kundenbeziehungen für dich auf. Ein Handelsvertreter bringt eigene Kontakte mit, kostet nichts, wenn nichts verkauft wird, vertritt aber oft auch andere Hersteller. Im Abi gehören beide Seiten in die Begründung.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Onlinehandel und Recht</h2>
+<p>Wer online an Verbraucher verkauft, schließt Fernabsatzverträge. Der Kunde kann ohne Begründung widerrufen:</p>
+<div class="law"><b>§ 355 Abs. 2 BGB</b>
+<p>(2) Die Widerrufsfrist beträgt 14 Tage. Sie beginnt mit Vertragsschluss, soweit nichts anderes bestimmt ist.</p>
+<small>Bei Warenlieferungen beginnt die Frist nach § 356 BGB erst mit Erhalt der Ware. Retouren sind darum ein großer Kostenblock im Onlinehandel, bei Mode teils jede zweite Bestellung.</small></div>
+<div class="merk"><p>Direkt = ohne fremden Händler, indirekt = über Absatzmittler (Groß- und Einzelhandel), die die Ware kaufen. Absatzhelfer (Handelsvertreter, Kommissionär, Makler) kaufen nicht selbst. Kritischer Umsatz = Fixkosten Reisender ÷ (Provisionssatz HV − Provisionssatz Reisender). Darüber ist der Reisende billiger.</p></div>
+<div class="abi"><b>Im Abi:</b> 2021-22 A3 fragt nach Absatzwegen für ein konkretes Unternehmen. Der Kostenvergleich Reisender gegen Handelsvertreter ist ein beliebter Rechenteil mit grafischer Lösung. Gib den kritischen Umsatz an und entscheide für den erwarteten Umsatz aus dem Material.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/3">Zurück zu LB 3 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html" class="cur" aria-current="page">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur}=L;
+const W={d:[['H',0],['Web',1],['K',2]],f:[['H',0],['Fil',1],['K',2]],e:[['H',0],['EH',1],['K',2]],g:[['H',0],['GH',1],['EH',1],['K',2]],p:[['H',0],['Pl',1],['K',2]]};
+const Nd={Web:[250,12,'Onlineshop'],Fil:[250,57,'eigene Filiale'],EH:[380,103,'Einzelhandel'],GH:[200,148,'Großhandel'],Pl:[250,196,'Plattform (z. B. Amazon)']};
+const T={d:['direkt','Volle Kontrolle über Preis, Auftritt und Kundendaten, keine Handelsspanne.','Eigene Kosten für Shop, Versand, Retouren. Kunden müssen den Shop erst finden.'],f:['direkt','Markenerlebnis, Beratung, Kontrolle über Präsentation.','Sehr hohe Fixkosten (Miete, Personal), nur in großen Städten lohnend.'],e:['indirekt','Händler bringen Kunden und Regalplatz mit, wenig eigener Aufwand.','Handelsspanne geht verloren, wenig Einfluss auf Präsentation und Endpreis.'],g:['indirekt (zweistufig)','Erreicht auch viele kleine Läden, Großhandel übernimmt Lager und Feinverteilung.','Zwei Spannen, der Hersteller ist weit weg vom Kunden.'],p:['indirekt','Riesige Reichweite, Logistik kann ausgelagert werden.','Gebühren 8 bis 15 % vom Umsatz, Plattform kennt die Kunden, nicht der Hersteller. Preisvergleich mit Konkurrenz auf einen Klick.']};
+function render(){
+const w=L.state.w,path=W[w].map(p=>p[0]);let s='';
+const wd=k=>k==='Pl'?190:120,cy=k=>Nd[k][1]+19;
+const allE=[['H','Web'],['Web','K'],['H','Fil'],['Fil','K'],['H','EH'],['EH','K'],['H','GH'],['GH','EH'],['H','Pl'],['Pl','K']];
+s+=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--emd)"/></marker></defs>`;
+allE.forEach(e=>{const i=path.indexOf(e[0]),on=i>=0&&path[i+1]===e[1];let x1,y1,x2,y2;
+if(e[0]==='H'){x1=140;y1=cy(e[1]);x2=Nd[e[1]][0];y2=y1}else if(e[1]==='K'){x1=Nd[e[0]][0]+wd(e[0]);y1=cy(e[0]);x2=520;y2=y1}else{x1=Nd.GH[0]+120;y1=cy('GH');x2=Nd.EH[0];y2=cy('EH')}
+s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'var(--emd)':'var(--line)'}" stroke-width="${on?4:1.5}" ${on?'marker-end="url(#ah)"':''}/>`});
+s+=`<rect x="20" y="10" width="120" height="224" rx="10" fill="var(--em)" stroke="var(--ink)" stroke-width="2.5"/><text x="80" y="127" text-anchor="middle" font-size="13" font-weight="800" fill="#04140d">Hersteller</text><rect x="520" y="10" width="110" height="224" rx="10" fill="var(--em)" stroke="var(--ink)" stroke-width="2.5"/><text x="575" y="127" text-anchor="middle" font-size="13" font-weight="800" fill="#04140d">Kunde</text>`;
+['Web','Fil','EH','GH','Pl'].forEach(k=>{const n=Nd[k],on=path.includes(k);s+=`<rect x="${n[0]}" y="${n[1]}" width="${wd(k)}" height="38" rx="8" fill="${on?'var(--pk)':'var(--bg)'}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?2.5:1}"/><text x="${n[0]+wd(k)/2}" y="${n[1]+24}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'#04140d':'var(--mut)'}">${n[2]}</text>`});
+s+=`<text x="20" y="250" font-size="11" fill="var(--mut)">Stufen zwischen Hersteller und Kunde: ${path.length-2}</text>`;
+$('aw').innerHTML=s;const t=T[w];
+$('awd').innerHTML=`<div class="gl"><div><b>Art</b>${t[0]}</div><div><b>Vorteile</b>${t[1]}</div><div><b>Nachteile</b>${t[2]}</div></div>`;
+const hp=L.val('hp'),ag=L.val('ag'),ae=L.val('ae'),gp=hp*(1+ag/100),ep=gp*(1+ae/100),br=ep*1.19;
+const st=[['Hersteller',hp,'var(--em)'],['+ Großhandel',gp-hp,'var(--yel)'],['+ Einzelhandel',ep-gp,'var(--pk)'],['+ 19 % USt',br-ep,'var(--line)']],Y=L.scale(0,br*1.1,190,20);let g='',acc=0;
+st.forEach((q,i)=>{const x=60+i*130,y0=Y(acc+q[1]),h=Y(acc)-y0;g+=`<rect x="${x}" y="${y0}" width="90" height="${h}" rx="3" fill="${q[2]}" stroke="var(--ink)" stroke-width=".5"/><text x="${x+45}" y="${y0-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${eur(q[1])}</text><text x="${x+45}" y="210" text-anchor="middle" font-size="11" fill="var(--mut)">${q[0]}</text>`;if(i<3)g+=`<line x1="${x+90}" x2="${x+130}" y1="${Y(acc+q[1])}" y2="${Y(acc+q[1])}" stroke="var(--ink)" stroke-dasharray="3 3"/>`;acc+=q[1]});
+g+=`<rect x="580" y="${Y(br)}" width="40" height="${Y(0)-Y(br)}" rx="3" fill="var(--pkt)"/><text x="600" y="${Y(br)-6}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--pkt)">${eur(br)}</text><text x="600" y="210" text-anchor="middle" font-size="11" fill="var(--mut)">Kunde</text>`;$('pk').innerHTML=g;
+$('o1').innerHTML=`<div><small>Großhandelspreis</small><b>${eur(gp)}</b></div><div><small>Einzelhandel netto</small><b>${eur(ep)}</b></div><div class="hi"><small>Verbraucherpreis brutto</small><b>${eur(br)}</b></div><div><small>Anteil des Herstellers</small><b>${num(hp/br*100,1)} %</b></div>`;
+const rf=L.val('rf'),rp=L.val('rp')/100,vp=L.val('vp')/100,um=L.val('um'),uk=vp>rp?rf/(vp-rp):Infinity,kr=rf+rp*um,kv=vp*um,um2=Math.max(2000000,isFinite(uk)?uk*1.2:0);
+const X=L.scale(0,um2,80,620),km=Math.max(rf+rp*um2,vp*um2)*1.05,Y2=L.scale(0,km,260,20);let r='';
+for(let k=0;k<=4;k++){const v=km*k/4;r+=`<line x1="80" x2="620" y1="${Y2(v)}" y2="${Y2(v)}" stroke="var(--line)"/><text x="74" y="${Y2(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(v/1000,0)} T€</text>`}
+for(let k=0;k<=4;k++){const v=um2*k/4;r+=`<text x="${X(v)}" y="278" text-anchor="middle" font-size="10" fill="var(--mut)">${num(v/1e6,1)} Mio.</text>`}
+r+=`<line x1="${X(0)}" y1="${Y2(rf)}" x2="${X(um2)}" y2="${Y2(rf+rp*um2)}" stroke="var(--pkt)" stroke-width="3.5"/><line x1="${X(0)}" y1="${Y2(0)}" x2="${X(um2)}" y2="${Y2(vp*um2)}" stroke="var(--emd)" stroke-width="3.5"/>`;
+r+=`<text x="${X(um2)-6}" y="${Y2(rf+rp*um2)+(rf+rp*um2>vp*um2?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--pkt)">Reisender</text><text x="${X(um2)-6}" y="${Y2(vp*um2)+(vp*um2>=rf+rp*um2?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">Handelsvertreter</text>`;
+if(isFinite(uk)&&uk<=um2)r+=`<line x1="${X(uk)}" x2="${X(uk)}" y1="${Y2(vp*uk)}" y2="260" stroke="var(--ink)" stroke-dasharray="4 3"/><circle cx="${X(uk)}" cy="${Y2(vp*uk)}" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/><text x="${X(uk)+10}" y="${Y2(vp*uk)+20}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">kritischer Umsatz ${num(uk,0)} €</text>`;
+r+=`<line x1="${X(um)}" x2="${X(um)}" y1="20" y2="260" stroke="var(--red)" stroke-width="2"/><text x="${X(um)}" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)">erwartet</text><text x="620" y="296" text-anchor="end" font-size="11" fill="var(--mut)">Umsatz →</text>`;
+$('rv').innerHTML=r;
+$('st').innerHTML=`<li>Kosten Reisender: ${num(rf,0)} + ${num(rp*100,1)} % · U. Kosten Handelsvertreter: ${num(vp*100,1)} % · U.</li><li>Gleichsetzen: ${num(rf,0)} + ${num(rp,3)} · U = ${num(vp,3)} · U → U = ${num(rf,0)} ÷ ${num(vp-rp,3)} = ${isFinite(uk)?num(uk,0)+' €':'keine Lösung'}.</li><li>Beim erwarteten Umsatz von ${num(um,0)} €: Reisender ${eur(kr,0)}, Handelsvertreter ${eur(kv,0)}.</li><li>${um>uk?'Der Umsatz liegt über dem kritischen Umsatz: Der Reisende ist günstiger.':um<uk?'Der Umsatz liegt unter dem kritischen Umsatz: Der Handelsvertreter ist günstiger.':'Beide kosten gleich viel.'}</li>`;
+$('o2').innerHTML=`<div class="hi"><small>kritischer Umsatz</small><b>${isFinite(uk)?eur(uk,0):'–'}</b></div><div><small>günstiger bei ${num(um/1e6,2)} Mio. €</small><b>${kr<kv?'Reisender':kr>kv?'Handelsvertreter':'gleich'}</b></div><div><small>Ersparnis</small><b>${eur(Math.abs(kr-kv),0)}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

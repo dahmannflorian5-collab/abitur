@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Personalkosten · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/1">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 1 Beschaffung von Produktionsfaktoren · Personalbeschaffung</div>
+<h1>Personalkosten</h1>
+<p class="lead">Was ein Mitarbeiter kostet, ist mehr als sein Bruttolohn. Der Arbeitgeber zahlt die Hälfte der Sozialversicherung dazu, und vor der Einstellung fallen Kosten für Anzeigen, Auswahl und Einarbeitung an. Hier rechnest du mit den Beitragssätzen 2026 vom Arbeitgeberbrutto bis zum Netto, siehst die Aufteilung als Balken und rechnest Kaufkraft mit dem Reallohn.</p>
+<div><span class="tag">Rechnen</span><span class="tag fs">Formelsammlung S. 5</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Begriffe</h2>
+<div class="gl">
+<div><b>Bruttolohn</b>Vereinbartes Entgelt laut Arbeitsvertrag oder Tarif, vor Abzügen.</div>
+<div><b>Nettolohn</b>Brutto minus Lohnsteuer, Solidaritätszuschlag, Kirchensteuer und Arbeitnehmeranteil zur Sozialversicherung.</div>
+<div><b>Arbeitgeberbrutto</b>Brutto plus Arbeitgeberanteil zur Sozialversicherung plus Umlagen. Das sind die Personalkosten für das Unternehmen.</div>
+<div><b>Lohnnebenkosten</b>Alles über den Bruttolohn hinaus: gesetzlich (Sozialversicherung, Unfallversicherung, Lohnfortzahlung im Krankheitsfall, bezahlter Urlaub), tariflich (Weihnachtsgeld) und freiwillig (Betriebsrente, Jobticket).</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Lohnabrechnung mit den Sätzen 2026</h2>
+<p>Sozialversicherung 2026: Krankenversicherung 14,6 % plus durchschnittlicher Zusatzbeitrag 2,9 %, Rentenversicherung 18,6 %, Arbeitslosenversicherung 2,6 %, Pflegeversicherung 3,6 %. Arbeitgeber und Arbeitnehmer zahlen je die Hälfte, mit zwei Ausnahmen: Kinderlose ab 23 zahlen 0,6 % Pflegezuschlag allein, und in Sachsen trägt der Arbeitnehmer bei der Pflege 2,3 %, der Arbeitgeber nur 1,3 %, weil Sachsen den Buß- und Bettag als Feiertag behalten hat.</p>
+<div class="ctl">
+<div><label for="br">Bruttolohn im Monat (€)</label><input type="number" id="br" value="3500" step="50"></div>
+<div><label for="ls">Lohnsteuer laut Tabelle (€)</label><input type="number" id="ls" value="430" step="5"></div>
+<div><label for="kv">Zusatzbeitrag der Krankenkasse (%)</label><input type="number" id="kv" value="2.9" step="0.1"></div>
+</div>
+<div class="seg" data-g="sx" data-d="s"><button data-v="s">Sachsen</button><button data-v="d">übrige Länder</button></div>
+<div class="seg" data-g="ki" data-d="0"><button data-v="0">mit Kind</button><button data-v="1">kinderlos, ab 23</button></div>
+<div class="seg" data-g="kst" data-d="0"><button data-v="0">keine Kirchensteuer</button><button data-v="9">Kirchensteuer 9 %</button></div>
+<svg id="ba" viewBox="0 0 640 190" role="img" aria-label="Aufteilung der Personalkosten"></svg>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Zweig</th><th>Satz gesamt</th><th>Arbeitnehmer</th><th>Arbeitgeber</th></tr></thead><tbody></tbody></table></div>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Die Lohnsteuer kann man nicht mit einem festen Prozentsatz rechnen. Im Abi ist sie immer gegeben. Den Solidaritätszuschlag zahlen seit 2021 nur noch Gutverdiener, bei normalen Löhnen ist er 0.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Beschaffungskosten je Stelle</h2>
+<div class="ctl">
+<div><label for="a1">Stellenanzeigen, Jobportale (€)</label><input type="number" id="a1" value="2400" step="100"></div>
+<div><label for="a2">Arbeitszeit Personalabteilung und Führungskräfte für Auswahl (€)</label><input type="number" id="a2" value="1800" step="100"></div>
+<div><label for="a3">Assessment-Center oder Tests (€)</label><input type="number" id="a3" value="0" step="100"></div>
+<div><label for="a4">Einarbeitung (Kosten für Mentor, geringere Leistung) (€)</label><input type="number" id="a4" value="5000" step="100"></div>
+<div><label for="a5">eingestellte Personen</label><input type="number" id="a5" value="1" min="1" step="1"></div>
+</div>
+<div class="out" id="o3"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Mehr Lohn, aber weniger im Geldbeutel?</h2>
+<div class="f">Reallohn = <span class="frac"><span>Nominallohn</span><span>Preisindex</span></span> · 100<small>Formelsammlung S. 5. Kaufkraft = 1 ÷ Preisindex, also wie viel Warenkorb man für einen Euro bekommt.</small></div>
+<div class="ctl">
+<div><label for="lw">Lohnerhöhung (%)</label><input type="number" id="lw" value="2" step="0.1"></div>
+<div><label for="pi">Inflationsrate (%)</label><input type="number" id="pi" value="3.5" step="0.1"></div>
+</div>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Personalkosten ≈ Brutto · 1,2. Rund ein Fünftel kommt beim Arbeitgeber obendrauf, bevor Urlaub, Weihnachtsgeld und Betriebsrente überhaupt gerechnet sind.</p></div>
+<div class="abi"><b>Im Abi:</b> 2020-21 B 1.8: Lohn steigt um 2 %, die Angestellten klagen trotzdem. Antwort mit Reallohn und Inflation. Personalkosten tauchen außerdem bei Rationalisierung, Mindestlohn (2024-25 B 3.4) und in der Kostenrechnung als Personalkosten auf.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/1">Zurück zu LB 1 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html" class="cur" aria-current="page">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const br=L.val('br'),ls=L.val('ls'),zb=L.val('kv'),sx=L.state.sx==='s',kl=L.state.ki==='1',kst=+L.state.kst;
+const R=[['Krankenversicherung',14.6+zb,(14.6+zb)/2,(14.6+zb)/2],['Pflegeversicherung',3.6+(kl?.6:0),(sx?2.3:1.8)+(kl?.6:0),sx?1.3:1.8],['Rentenversicherung',18.6,9.3,9.3],['Arbeitslosenversicherung',2.6,1.3,1.3]];
+const an=R.reduce((a,r)=>a+r[2],0),ag=R.reduce((a,r)=>a+r[3],0),u=1.5,svAN=br*an/100,svAG=br*ag/100,ks=ls*kst/100,net=br-ls-ks-svAN,agb=br+svAG+br*u/100;
+$('tb').tBodies[0].innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${num(r[1],2)} %</td><td>${num(r[2],2)} % = ${eur(br*r[2]/100)}</td><td>${num(r[3],2)} % = ${eur(br*r[3]/100)}</td></tr>`).join('')+`<tr><td><b>Summe</b></td><td>${num(an+ag,2)} %</td><td><b>${eur(svAN)}</b></td><td><b>${eur(svAG)}</b></td></tr><tr><td>Umlagen U1, U2, Insolvenzgeld, Unfallversicherung (geschätzt)</td><td>≈ ${num(u,1)} %</td><td>–</td><td>${eur(br*u/100)}</td></tr>`;
+const S=600/agb,parts=[['Netto',net,'var(--em)'],['Steuern',ls+ks,'var(--yel)'],['SV AN',svAN,'var(--pk)'],['SV AG',svAG+br*u/100,'var(--red)']];let x=20,s='';
+parts.forEach(p=>{const w=p[1]*S;s+=`<rect x="${x}" y="40" width="${Math.max(0,w-2)}" height="56" rx="4" fill="${p[2]}"/>${w>54?`<text x="${x+w/2}" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="${p[2]==='var(--red)'?'var(--bg)':'var(--ink)'}">${p[0]}</text><text x="${x+w/2}" y="84" text-anchor="middle" font-size="12" fill="${p[2]==='var(--red)'?'var(--bg)':'var(--ink)'}">${num(p[1],0)} €</text>`:''}`;x+=w});
+s+=`<line x1="20" x2="${20+br*S}" y1="116" y2="116" stroke="var(--ink)" stroke-width="2"/><text x="${20+br*S/2}" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Bruttolohn ${num(br,0)} €</text><line x1="20" x2="620" y1="24" y2="24" stroke="var(--red)" stroke-width="2"/><text x="20" y="16" font-size="12" font-weight="700" fill="var(--red)">Arbeitgeberbrutto (Personalkosten) ${num(agb,0)} €</text><line x1="20" x2="${20+net*S}" y1="150" y2="150" stroke="var(--emd)" stroke-width="2"/><text x="620" y="170" text-anchor="end" font-size="11" fill="var(--mut)">SV = Sozialversicherung, AN/AG = Arbeitnehmer/Arbeitgeber</text><text x="20" y="170" font-size="12" font-weight="700" fill="var(--emd)">Netto ${num(net,0)} € = ${num(net/agb*100,0)} % der Personalkosten</text>`;
+$('ba').innerHTML=s;
+$('o').innerHTML=`<div class="hi"><small>Nettolohn</small><b>${eur(net)}</b></div><div><small>Arbeitgeberbrutto im Monat</small><b>${eur(agb)}</b></div><div><small>Personalkosten im Jahr (12 Gehälter)</small><b>${eur(agb*12,0)}</b></div><div><small>Aufschlag auf Brutto</small><b>${num((agb/br-1)*100,1)} %</b></div>`;
+const bk=['a1','a2','a3','a4'].reduce((a,k)=>a+L.val(k),0),n=Math.max(1,L.val('a5'));
+$('o3').innerHTML=`<div><small>Beschaffungskosten gesamt</small><b>${eur(bk,0)}</b></div><div class="hi"><small>je eingestellter Person</small><b>${eur(bk/n,0)}</b></div><div><small>entspricht Monatsgehältern (Arbeitgeberbrutto)</small><b>${num(bk/n/agb,1)}</b></div>`;
+const lw=L.val('lw'),pi=L.val('pi'),rl=(100+lw)/(100+pi)*100;
+$('o2').innerHTML=`<div><small>Nominallohn (Index)</small><b>${num(100+lw,1)}</b></div><div><small>Preisindex</small><b>${num(100+pi,1)}</b></div><div class="hi"><small>Reallohn (Index)</small><b>${num(rl,2)}</b></div><div><small>Kaufkraft verändert sich um</small><b>${num(rl-100,2)} %</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

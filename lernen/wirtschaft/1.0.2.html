@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Beschaffungsprinzipien · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/1">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 1 Beschaffung von Produktionsfaktoren · Grundlagen und Ziele</div>
+<h1>Beschaffungsprinzipien</h1>
+<p class="lead">Wie viel ein Unternehmen lagert und bei wem es kauft, ist eine strategische Entscheidung. Just-in-time spart Lagerkosten, macht aber anfällig für Lieferstörungen, wie 2020 bis 2023 bei Chips und Containern. Hier vergleichst du die Prinzipien an einer Lagerbestandskurve, mit der du selbst einen Lieferausfall auslösen kannst.</p>
+<div><span class="tag">Grafik</span><span class="tag">Argumentieren</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Drei Beschaffungsprinzipien</h2>
+<div class="gl">
+<div><b>Vorratsbeschaffung</b>Große Mengen auf Lager kaufen, dann nach Bedarf entnehmen. Sicher, Mengenrabatte, aber hohe Lager- und Zinskosten, Kapitalbindung, Risiko von Schwund und Veralten.</div>
+<div><b>Einzelbeschaffung im Bedarfsfall</b>Erst kaufen, wenn ein Auftrag da ist. Kaum Lager, aber Wartezeiten und kein Mengenrabatt. Typisch für Einzelfertigung und teure Sonderteile.</div>
+<div><b>fertigungssynchrone Beschaffung (Just-in-time)</b>Der Lieferant liefert genau die Menge zum Zeitpunkt, an dem sie in der Produktion gebraucht wird. Kaum Lager, aber Abhängigkeit vom Lieferanten, Verkehr und Datenaustausch. Steigerung: Just-in-sequence, also in der Reihenfolge der Montage.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Lagerbestand im Vergleich</h2>
+<div class="seg" data-g="p" data-d="v"><button data-v="v">Vorratsbeschaffung</button><button data-v="j">Just-in-time</button></div>
+<div class="ctl"><div><label for="st">Lieferausfall (Tage, ab Tag 20)</label><input type="range" id="st" min="0" max="15" value="0"></div></div>
+<svg id="lg" viewBox="0 0 680 280" role="img" aria-label="Lagerbestandsverlauf"></svg>
+<div class="out" id="o"></div>
+<div class="two">
+<div><h3>Vorteile Just-in-time</h3><ul><li>geringe Lagerkosten und Kapitalbindung</li><li>weniger Lagerfläche, kein Veralten</li><li>Lieferant übernimmt Qualitätsprüfung oft selbst</li></ul></div>
+<div><h3>Nachteile Just-in-time</h3><ul><li>Bandstillstand bei Stau, Streik, Pandemie, Krieg</li><li>hohe Abhängigkeit vom Lieferanten</li><li>mehr Lkw-Verkehr, Umweltbelastung</li><li>teurer Datenaustausch, enge Verträge mit Konventionalstrafen</li></ul></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Bei wem kaufen? Sourcing-Strategien</h2>
+<div class="seg" data-g="s" data-d="si"><button data-v="si">Single Sourcing</button><button data-v="du">Dual Sourcing</button><button data-v="mu">Multiple Sourcing</button><button data-v="gl">Global Sourcing</button><button data-v="lo">Local Sourcing</button></div>
+<div class="two">
+<svg id="sc" viewBox="0 0 320 220" role="img" aria-label="Lieferantennetz"></svg>
+<div id="sd"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Eigenfertigung oder Fremdbezug (Make or Buy)</h2>
+<p>Selbst machen kostet Fixkosten (Maschine, Personal) plus variable Kosten. Kaufen kostet nur den Einkaufspreis je Stück. Ab einer bestimmten Menge lohnt sich das Selbermachen: die kritische Menge.</p>
+<div class="f">x<sub>krit</sub> = <span class="frac"><span>K<sub>F,A</sub> − K<sub>F,B</sub></span><span>k<sub>v,B</sub> − k<sub>v,A</sub></span></span><small>Formelsammlung S. 3. Beim Fremdbezug sind die Fixkosten meist 0.</small></div>
+<div class="ctl">
+<div><label for="kf">Fixkosten Eigenfertigung (€)</label><input type="number" id="kf" value="60000" step="1000"></div>
+<div><label for="kv">variable Kosten je Stück Eigenfertigung (€)</label><input type="number" id="kv" value="18" step="0.5"></div>
+<div><label for="pf">Einkaufspreis je Stück Fremdbezug (€)</label><input type="number" id="pf" value="30" step="0.5"></div>
+<div><label for="x">geplante Menge (Stück)</label><input type="number" id="x" value="6000" step="100"></div>
+</div>
+<svg id="mb" viewBox="0 0 640 280" role="img" aria-label="Kostenvergleich Make or Buy"></svg>
+<div class="out" id="o2"></div>
+<div class="warn"><b>Stolperfalle:</b> Die Entscheidung hängt nicht nur an Kosten. Qualitative Gründe: Know-how-Schutz, Abhängigkeit, Qualität, freie Kapazitäten, Flexibilität. Im Abi gehören zwei davon zur Begründung.</div>
+<div class="merk"><p>JIT: wenig Lager, viel Abhängigkeit. Vorrat: viel Sicherheit, viel Kapitalbindung. Die Wahrheit liegt meist dazwischen: kritische Teile auf Vorrat oder bei mehreren Lieferanten, Standardteile just-in-time.</p></div>
+<div class="abi"><b>Im Abi:</b> 2016-17 B 3.4 (je zwei Vor- und Nachteile Vorrat und Just-in-time), 2023-24 A 1 (Just-in-time und Lieferengpässe), 2019-20 Nachprüfung A 1 (Zielkonflikte der Materialbeschaffung). Kritische Menge rechnest du auch in LB 2 bei Eigenfertigung gegen Fremdbezug.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/1">Zurück zu LB 1 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html" class="cur" aria-current="page">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num}=L;
+const SO={si:['Single Sourcing','Ein Lieferant pro Teil.','enge Partnerschaft, Mengenrabatt, einfache Abstimmung','totale Abhängigkeit: fällt er aus, steht das Band',1,0],du:['Dual Sourcing','Zwei Lieferanten, oft 70 zu 30 aufgeteilt.','Ausfallsicherheit, etwas Wettbewerb','höhere Verwaltungskosten, weniger Rabatt',2,0],mu:['Multiple Sourcing','Viele Lieferanten für dasselbe Teil.','Wettbewerb drückt Preise, hohe Sicherheit','viel Aufwand, Qualität schwankt, keine enge Bindung',4,0],gl:['Global Sourcing','Weltweit beim günstigsten Anbieter kaufen.','niedrige Preise, Zugang zu Spezialisten','lange Wege, Zölle, Währungsrisiko, Störungen wie 2021 im Suezkanal',3,1],lo:['Local Sourcing','Lieferanten in der Nähe.','kurze Wege, Just-in-time möglich, weniger CO₂, leichtere Kontrolle','oft teurer, kleinere Auswahl',3,2]};
+function render(){
+const p=L.state.p,stop=L.val('st'),T=60,use=10;let b=[],lb=0,fehl=0,lager=0;
+let inv=p==='v'?400:30;for(let t=0;t<=T;t++){const ausfall=t>=20&&t<20+stop;if(p==='v'){if(inv<100&&!ausfall)inv+=300}else{if(!ausfall)inv=Math.max(inv,30)}
+const take=Math.min(use,inv);if(take<use)fehl++;inv-=take;lager+=inv;b.push(inv)}
+const X=t=>50+t*10,Y=L.scale(0,450,250,20);let s='';
+for(let k=0;k<=400;k+=100)s+=`<line x1="50" x2="650" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="44" y="${Y(k)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${k}</text>`;
+if(stop>0)s+=`<rect x="${X(20)}" y="20" width="${stop*10}" height="230" fill="var(--red)" opacity=".1"/><text x="${X(20)+4}" y="34" font-size="11" fill="var(--red)">Lieferausfall</text>`;
+let d='';b.forEach((v,t)=>d+=(t?'L':'M')+X(t)+','+Y(v));s+=`<path d="${d}" fill="none" stroke="${p==='v'?'var(--pkt)':'var(--em)'}" stroke-width="3"/>`;
+b.forEach((v,t)=>{if(v<1&&t>0)s+=`<rect x="${X(t)-4}" y="244" width="8" height="8" fill="var(--red)"/>`});
+s+=`<text x="650" y="270" text-anchor="end" font-size="11" fill="var(--mut)">Tage →</text><text x="54" y="16" font-size="11" fill="var(--mut)">↑ Lagerbestand (Stück), Verbrauch 10 je Tag</text>`;
+$('lg').innerHTML=s;
+$('o').innerHTML=`<div><small>durchschnittlicher Bestand</small><b>${num(lager/(T+1),0)} Stück</b></div><div class="${fehl?'':'hi'}"><small>Tage mit Fehlmenge (Bandstillstand)</small><b>${fehl}</b></div><div><small>gebundenes Kapital bei 50 € je Stück</small><b>${num(lager/(T+1)*50,0)} €</b></div>`;
+const so=SO[L.state.s];let g='';
+const n=so[4];for(let i=0;i<n;i++){const a=(-90+(n>1?i*(360/n):0)+(n===2?90:0))*Math.PI/180,R=so[5]===1?95:so[5]===2?60:85,x=160+R*Math.cos(a)*1.4,y=110+R*Math.sin(a);g+=`<line x1="160" y1="110" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-width="${L.state.s==='du'&&i===1?1.5:3}" ${so[5]===1?'stroke-dasharray="6 4"':''}/><circle cx="${x}" cy="${y}" r="18" fill="var(--pk)" stroke="var(--ink)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--pkt)">L${i+1}</text>`}
+g+=`<rect x="125" y="90" width="70" height="40" rx="8" fill="var(--em)"/><text x="160" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#04140d">Wir</text>`;g+=`<text x="160" y="214" text-anchor="middle" font-size="11" fill="var(--mut)">${so[5]===1?'große Entfernungen':so[5]===2?'kurze Wege':'L = Lieferant'}</text>`;$('sc').innerHTML=g;
+$('sd').innerHTML=`<h3 style="margin-top:0">${so[0]}</h3><div class="gl"><div><b>Was</b>${so[1]}</div><div><b>Vorteil</b>${so[2]}</div><div><b>Nachteil</b>${so[3]}</div></div>`;
+const kf=L.val('kf'),kv=L.val('kv'),pf=L.val('pf'),x=L.val('x'),xk=pf>kv?kf/(pf-kv):Infinity,xm=Math.max(x*1.4,isFinite(xk)?xk*1.6:x*1.4,100);
+const XX=L.scale(0,xm,60,620),mx=Math.max(kf+kv*xm,pf*xm),YY=L.scale(0,mx,250,20);let m=`<line x1="60" x2="620" y1="250" y2="250" stroke="var(--ink)"/><line x1="60" x2="60" y1="20" y2="250" stroke="var(--ink)"/>`;
+m+=`<line x1="${XX(0)}" y1="${YY(kf)}" x2="${XX(xm)}" y2="${YY(kf+kv*xm)}" stroke="var(--pkt)" stroke-width="3"/><line x1="${XX(0)}" y1="${YY(0)}" x2="${XX(xm)}" y2="${YY(pf*xm)}" stroke="var(--em)" stroke-width="3"/>`;
+m+=`<text x="${XX(xm)-4}" y="${YY(kf+kv*xm)+(kf+kv*xm>pf*xm?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--pkt)">Eigenfertigung</text><text x="${XX(xm)-4}" y="${YY(pf*xm)+(pf*xm>=kf+kv*xm?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">Fremdbezug</text>`;
+if(isFinite(xk))m+=`<circle cx="${XX(xk)}" cy="${YY(pf*xk)}" r="6" fill="var(--ink)"/><line x1="${XX(xk)}" x2="${XX(xk)}" y1="${YY(pf*xk)}" y2="250" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${XX(xk)}" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">x krit = ${num(xk,0)}</text>`;
+m+=`<line x1="${XX(x)}" x2="${XX(x)}" y1="20" y2="250" stroke="var(--yel)" stroke-width="2"/><text x="${XX(x)+4}" y="32" font-size="11" fill="var(--yel)">geplant</text>`;
+$('mb').innerHTML=m;const kE=kf+kv*x,kB=pf*x;
+$('o2').innerHTML=`<div><small>kritische Menge</small><b>${isFinite(xk)?num(xk,0)+' Stück':'keine (kaufen immer billiger)'}</b></div><div><small>Kosten Eigenfertigung</small><b>${num(kE,0)} €</b></div><div><small>Kosten Fremdbezug</small><b>${num(kB,0)} €</b></div><div class="hi"><small>Empfehlung bei ${num(x,0)} Stück</small><b>${kE<kB?'selbst machen':kE>kB?'kaufen':'egal'}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

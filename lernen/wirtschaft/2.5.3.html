@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Break-even und kritische Menge · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/2">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 2 Leistungserstellung (Kosten- und Leistungsrechnung) · Kostenkontrolle und Kostenanalyse</div>
+<h1>Break-even und kritische Menge</h1>
+<p class="lead">Ab welcher Menge verdient ein Unternehmen Geld? Das ist die Gewinnschwelle oder der Break-even-Point. Und wenn zwei Verfahren oder Eigenfertigung und Fremdbezug zur Wahl stehen: Ab welcher Menge ist welches billiger? Das ist die kritische Menge. Hier schiebst du Preis und Kosten und siehst Gewinn- und Verlustzone wandern.</p>
+<div><span class="tag fs">Formelsammlung S. 3</span><span class="tag">Rechnen</span><span class="tag">Grafik</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Gewinnschwelle</h2>
+<div class="f">x<sub>BEP</sub> = <span class="frac"><span>K<sub>F</sub></span><span>e − k<sub>v</sub></span></span> = <span class="frac"><span>K<sub>F</sub></span><span>db</span></span><small>Formelsammlung S. 3. Jedes Stück bringt den Stückdeckungsbeitrag db = Preis − variable Stückkosten. Sobald genug Stücke die Fixkosten gedeckt haben, beginnt der Gewinn.</small></div>
+<div class="ctl">
+<div><label for="kf">Fixkosten (€)</label><input type="range" id="kf" min="20000" max="300000" step="5000" value="120000"></div>
+<div><label for="kv">variable Stückkosten (€)</label><input type="range" id="kv" min="5" max="60" step="0.5" value="24"></div>
+<div><label for="e">Verkaufspreis (€)</label><input type="range" id="e" min="10" max="100" step="0.5" value="40"></div>
+<div><label for="x">geplante Absatzmenge (Stück)</label><input type="range" id="x" min="0" max="20000" step="100" value="10000"></div>
+</div>
+<div class="seg" data-g="d" data-d="g"><button data-v="g">Gesamtbetrachtung (E und K)</button><button data-v="s">Stückbetrachtung (e und k)</button></div>
+<svg id="ch" viewBox="0 0 640 330" role="img" aria-label="Break-even-Diagramm"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Ist der Preis niedriger als die variablen Stückkosten, gibt es keine Gewinnschwelle. Jedes zusätzliche Stück vergrößert den Verlust.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kritische Menge zwischen zwei Alternativen</h2>
+<div class="f">x<sub>krit</sub> = <span class="frac"><span>K<sub>FA</sub> − K<sub>FB</sub></span><span>k<sub>vB</sub> − k<sub>vA</sub></span></span><small>Formelsammlung S. 3. Die Alternative mit höheren Fixkosten und niedrigeren variablen Kosten lohnt sich ab dieser Menge.</small></div>
+<div class="ctl">
+<div><label for="fa">Fixkosten A, z. B. Vollautomat (€)</label><input type="number" id="fa" value="90000" step="1000"></div>
+<div><label for="va">variable Stückkosten A (€)</label><input type="number" id="va" value="8" step="0.5"></div>
+<div><label for="fb">Fixkosten B, z. B. Halbautomat oder Fremdbezug (€)</label><input type="number" id="fb" value="30000" step="1000"></div>
+<div><label for="vb">variable Stückkosten B (€)</label><input type="number" id="vb" value="14" step="0.5"></div>
+</div>
+<svg id="kr" viewBox="0 0 640 280" role="img" aria-label="Kritische Menge"></svg>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Break-even = Fixkosten ÷ Stückdeckungsbeitrag. Kritische Menge = Fixkostendifferenz ÷ Differenz der variablen Stückkosten.</p><p>Bei Fremdbezug sind die Fixkosten 0 und die variablen Kosten der Einkaufspreis.</p></div>
+<div class="abi"><b>Im Abi:</b> 2016-17 B 1.1, 2017-18 B 1.2 (halbautomatisch gegen vollautomatisch), 2019-20 B 2.3, 2021-22 B 1.3, 2023-24 A 2 (Kurven a bis d mit Mengen 35, 90, 120 Mio. deuten) und 2019-20 Nachprüfung A 2 (Anpassung und Wirkung auf den Break-even).</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/2">Zurück zu LB 2 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html" class="cur" aria-current="page">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur}=L;
+function render(){
+const kf=L.val('kf'),kv=L.val('kv'),e=L.val('e'),x=L.val('x'),db=e-kv,bep=db>0?kf/db:Infinity,xm=20000;
+const X=L.scale(0,xm,70,620);let s='';
+if(L.state.d==='g'){const km=Math.max(e*xm,kf+kv*xm)*1.05,Y=L.scale(0,km,290,20);
+for(let k=0;k<=4;k++){const v=km*k/4;s+=`<line x1="70" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="64" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${num(v/1000,0)} T</text>`}
+if(isFinite(bep)&&bep<xm){s+=`<polygon points="${X(0)},${Y(0)} ${X(bep)},${Y(e*bep)} ${X(0)},${Y(kf)}" fill="var(--red)" opacity=".18"/><polygon points="${X(bep)},${Y(e*bep)} ${X(xm)},${Y(e*xm)} ${X(xm)},${Y(kf+kv*xm)}" fill="var(--em)" opacity=".22"/><text x="${X(bep*0.35)}" y="${Y(kf*0.85)}" font-size="12" font-weight="700" fill="var(--red)">Verlustzone</text><text x="${X((bep+xm)/2)}" y="${Y((e+kv)/2*((bep+xm)/2)+kf/2)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--emd)">Gewinnzone</text>`}
+s+=`<line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kf)}" stroke="var(--mut)" stroke-dasharray="6 4"/><text x="${X(xm)-4}" y="${Y(kf)-6}" text-anchor="end" font-size="11" fill="var(--mut)">K<tspan baseline-shift="sub" font-size="8">F</tspan></text>`;
+s+=`<line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kf+kv*xm)}" stroke="var(--pkt)" stroke-width="3.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xm)}" y2="${Y(e*xm)}" stroke="var(--em)" stroke-width="3.5"/>`;
+s+=`<text x="${X(xm)-4}" y="${Y(kf+kv*xm)+(kf+kv*xm>e*xm?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--pkt)">K(x)</text><text x="${X(xm)-4}" y="${Y(e*xm)+(e*xm>=kf+kv*xm?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">E(x)</text>`;
+if(isFinite(bep)&&bep<xm)s+=`<circle cx="${X(bep)}" cy="${Y(e*bep)}" r="7" fill="var(--ink)"/><line x1="${X(bep)}" x2="${X(bep)}" y1="${Y(e*bep)}" y2="290" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X(bep)}" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">BEP ${num(bep,0)}</text>`;
+s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(Math.max(e*x,kf+kv*x))}" y2="${Y(Math.min(e*x,kf+kv*x))}" stroke="${e*x>=kf+kv*x?'var(--emd)':'var(--red)'}" stroke-width="5"/><text x="${X(x)+8}" y="${(Y(e*x)+Y(kf+kv*x))/2+4}" font-size="11" font-weight="700" fill="${e*x>=kf+kv*x?'var(--emd)':'var(--red)'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${e*x>=kf+kv*x?'Gewinn':'Verlust'} ${num(Math.abs(e*x-kf-kv*x),0)}</text>`}
+else{const Y=L.scale(0,Math.max(e,kv)*2.6,290,20),k=q=>kf/q+kv;
+const q0=Math.max(500,Math.ceil(kf/(Math.max(e,kv)*2.6*0.97-kv)/100)*100);let d='';for(let q=q0;q<=xm;q+=100)d+=(d?'L':'M')+X(q).toFixed(1)+','+Math.max(10,Y(k(q))).toFixed(1);
+s+=`<line x1="70" x2="620" y1="${Y(kv)}" y2="${Y(kv)}" stroke="var(--mut)" stroke-dasharray="6 4"/><text x="616" y="${Y(kv)+16}" text-anchor="end" font-size="11" fill="var(--mut)">k<tspan baseline-shift="sub" font-size="8">v</tspan> ${eur(kv)}</text><path d="${d}" fill="none" stroke="var(--pkt)" stroke-width="3.5"/><line x1="70" x2="620" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--em)" stroke-width="3.5"/><text x="616" y="${Y(e)-8}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">Preis e ${eur(e)}</text><text x="${X(1800)}" y="40" font-size="12" font-weight="700" fill="var(--pkt)">Stückkosten k(x) = K<tspan baseline-shift="sub" font-size="8">F</tspan>/x + k<tspan baseline-shift="sub" font-size="8">v</tspan></text>`;
+if(isFinite(bep)&&bep<xm)s+=`<circle cx="${X(bep)}" cy="${Y(e)}" r="7" fill="var(--ink)"/><line x1="${X(bep)}" x2="${X(bep)}" y1="${Y(e)}" y2="290" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X(bep)}" y="306" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">BEP ${num(bep,0)}</text>`;
+s+=`<text x="620" y="60" text-anchor="end" font-size="11" fill="var(--mut)">Fixkostendegression: je mehr Stück, desto weniger Fixkosten je Stück</text>`}
+s+=`<text x="620" y="324" text-anchor="end" font-size="11" fill="var(--mut)">Menge →</text>`;$('ch').innerHTML=s;
+const g=e*x-kf-kv*x;
+$('o').innerHTML=`<div><small>Stückdeckungsbeitrag</small><b>${eur(db)}</b></div><div class="hi"><small>Break-even-Menge</small><b>${isFinite(bep)?num(Math.ceil(bep),0)+' Stück':'keine'}</b></div><div><small>Ergebnis bei ${num(x,0)} Stück</small><b style="color:${g>=0?'inherit':'var(--red)'}">${eur(g,0)}</b></div><div><small>Sicherheitsabstand</small><b>${isFinite(bep)&&x>0?num((x-bep)/x*100,1)+' %':'–'}</b></div>`;
+const fa=L.val('fa'),va=L.val('va'),fb=L.val('fb'),vb=L.val('vb'),xk=(vb-va)!==0?(fa-fb)/(vb-va):Infinity,xm2=isFinite(xk)&&xk>0?xk*2.2:20000;
+const X2=L.scale(0,xm2,70,620),km=Math.max(fa+va*xm2,fb+vb*xm2)*1.06,Y2=L.scale(0,km,250,20);let h='';
+h+=`<line x1="70" x2="620" y1="250" y2="250" stroke="var(--ink)"/><line x1="70" x2="70" y1="20" y2="250" stroke="var(--ink)"/>`;
+h+=`<line x1="${X2(0)}" y1="${Y2(fa)}" x2="${X2(xm2)}" y2="${Y2(fa+va*xm2)}" stroke="var(--pkt)" stroke-width="3.5"/><line x1="${X2(0)}" y1="${Y2(fb)}" x2="${X2(xm2)}" y2="${Y2(fb+vb*xm2)}" stroke="var(--em)" stroke-width="3.5"/><text x="${X2(xm2)-4}" y="${Y2(fa+va*xm2)+(fa+va*xm2>fb+vb*xm2?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--pkt)">A</text><text x="${X2(xm2)-4}" y="${Y2(fb+vb*xm2)+(fb+vb*xm2>=fa+va*xm2?-8:16)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">B</text>`;
+if(isFinite(xk)&&xk>0)h+=`<circle cx="${X2(xk)}" cy="${Y2(fa+va*xk)}" r="7" fill="var(--ink)"/><line x1="${X2(xk)}" x2="${X2(xk)}" y1="${Y2(fa+va*xk)}" y2="250" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X2(xk)}" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">x krit = ${num(xk,0)}</text><text x="${X2(xk/2)}" y="40" text-anchor="middle" font-size="12" fill="var(--mut)">hier ist ${fb<fa?'B':'A'} billiger</text><text x="${X2(xk*1.6)}" y="40" text-anchor="middle" font-size="12" fill="var(--mut)">hier ist ${fb<fa?'A':'B'} billiger</text>`;
+$('kr').innerHTML=h;
+$('o2').innerHTML=`<div class="hi"><small>kritische Menge</small><b>${isFinite(xk)&&xk>0?num(xk,0)+' Stück':'keine, eine Alternative ist immer besser'}</b></div><div><small>Gesamtkosten A bei x krit</small><b>${isFinite(xk)?eur(fa+va*xk,0):'–'}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

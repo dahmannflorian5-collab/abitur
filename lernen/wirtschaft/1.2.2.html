@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bestellverfahren · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/1">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 1 Beschaffung von Produktionsfaktoren · Materialwirtschaft</div>
+<h1>Bestellverfahren</h1>
+<p class="lead">Wann wird nachbestellt? Beim Bestellpunktverfahren, sobald der Bestand auf den Meldebestand sinkt. Beim Bestellrhythmusverfahren in festen Abständen, egal wie viel noch da ist. Hier simulierst du beide an einem Lagerbestandsdiagramm mit schwankendem Verbrauch und siehst, wann es eng wird.</p>
+<div><span class="tag fs">Formelsammlung S. 1</span><span class="tag">Grafik</span><span class="tag">Rechnen</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Die drei Linien im Diagramm</h2>
+<div class="f">Mindestbestand = durchschnittlicher Tagesverbrauch · Sicherheitstage<small>Formelsammlung S. 1. Eiserne Reserve, darf nur im Notfall angegriffen werden.</small></div>
+<div class="f">Meldebestand = Mindestbestand + Lieferzeit · Tagesverbrauch<small>Formelsammlung S. 1. Wird er erreicht, muss bestellt werden, damit die Lieferung kommt, bevor der Mindestbestand angegriffen wird.</small></div>
+<div class="f">Höchstbestand = Mindestbestand + optimale Bestellmenge<small>Formelsammlung S. 1. Mehr passt nicht ins Lager oder lohnt nicht.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Simulation</h2>
+<div class="seg" data-g="v" data-d="p"><button data-v="p">Bestellpunktverfahren</button><button data-v="r">Bestellrhythmusverfahren</button></div>
+<div class="ctl">
+<div><label for="tv">durchschnittlicher Tagesverbrauch (Stück)</label><input type="number" id="tv" value="40" step="1"></div>
+<div><label for="si">Sicherheitstage</label><input type="number" id="si" value="5" step="1"></div>
+<div><label for="lz">Lieferzeit (Tage)</label><input type="number" id="lz" value="6" step="1"></div>
+<div><label for="bm">optimale Bestellmenge (Stück)</label><input type="number" id="bm" value="800" step="10"></div>
+<div class="rh"><label for="rt">Bestellrhythmus (alle … Tage)</label><input type="number" id="rt" value="20" step="1"></div>
+<div><label for="sw">Schwankung des Verbrauchs (%)</label><input type="range" id="sw" min="0" max="60" value="25"></div>
+</div>
+<button class="btn" id="neu" type="button">neuer Zufallsverlauf</button>
+<svg id="ld" viewBox="0 0 680 320" role="img" aria-label="Lagerbestandsdiagramm"></svg>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vergleich</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Bestellpunktverfahren</th><th>Bestellrhythmusverfahren</th></tr></thead><tbody>
+<tr><td>Auslöser</td><td>Meldebestand erreicht</td><td>fester Termin, z. B. jeden Montag</td></tr>
+<tr><td>Bestellmenge</td><td>meist fest (optimale Bestellmenge)</td><td>variabel: auffüllen bis Höchstbestand</td></tr>
+<tr><td>Bestandskontrolle</td><td>laufend (Lagerwirtschaftssystem)</td><td>nur zum Termin</td></tr>
+<tr><td>Vorteil</td><td>reagiert auf Verbrauchsschwankungen, geringes Fehlmengenrisiko</td><td>planbar, Sammelbestellungen und Touren möglich, wenig Kontrollaufwand</td></tr>
+<tr><td>Nachteil</td><td>Bestellungen zu unregelmäßigen Zeiten, laufende Kontrolle nötig</td><td>bei starkem Verbrauch Fehlmengen zwischen den Terminen, daher höherer Sicherheitsbestand</td></tr>
+<tr><td>geeignet für</td><td>A- und B-Güter, schwankender Verbrauch</td><td>C-Güter, gleichmäßiger Verbrauch</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Im Diagramm fällt die Bestellung nicht auf den Zeitpunkt, an dem die Ware kommt. Zwischen Bestellung (Meldebestand) und Eingang liegt die Lieferzeit. Zeichne beides ein.</div>
+<div class="merk"><p>Mindest = Verbrauch · Sicherheitstage. Melde = Mindest + Lieferzeit · Verbrauch. Höchst = Mindest + Bestellmenge.</p></div>
+<div class="abi"><b>Im Abi:</b> 2017-18 B 3.2 (SchWeBa GmbH, Bestellung bei Meldebestand, Diagramm zeichnen), 2022-23 A 1 (Lagerbestand, Bestellverfahren). Typisch: Mindest-, Melde- und Höchstbestand berechnen, Diagramm skizzieren, Verfahren empfehlen.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/1">Zurück zu LB 1 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html" class="cur" aria-current="page">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num}=L;let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};let R=[];const gen=()=>{R=[];for(let i=0;i<120;i++)R.push(rnd())};gen();
+$('neu').addEventListener('click',()=>{gen();render()});
+function render(){
+const tv=L.val('tv'),si=L.val('si'),lz=Math.max(0,Math.round(L.val('lz'))),bm=L.val('bm'),rt=Math.max(1,Math.round(L.val('rt'))),sw=L.val('sw')/100,v=L.state.v;
+document.querySelectorAll('.rh').forEach(e=>e.style.display=v==='r'?'':'none');
+const mb=tv*si,me=mb+lz*tv,hb=mb+bm,T=90;let inv=hb,b=[],open=[],orders=[],arr=[],fehl=0,unter=0;
+for(let t=0;t<=T;t++){open=open.filter(o=>{if(o[0]===t){inv+=o[1];arr.push([t,inv]);return false}return true});
+if(v==='p'){if(inv<=me&&!open.length){open.push([t+lz,bm]);orders.push([t,inv])}}else{if(t>0&&t%rt===0){const q=Math.max(0,hb-inv-open.reduce((a,o)=>a+o[1],0)+lz*tv);open.push([t+lz,q]);orders.push([t,inv,q])}}
+const use=tv*(1+sw*(R[t%120]*2-1));const take=Math.min(use,inv);if(take<use)fehl++;inv-=take;if(inv<mb)unter++;b.push(inv)}
+const mx=Math.max(hb,...b)*1.12,X=t=>50+t*(610/T),Y=L.scale(0,mx,280,20);let s='';
+const hl=(y,c,l)=>`<line x1="50" x2="660" y1="${Y(y)}" y2="${Y(y)}" stroke="${c}" stroke-width="2" stroke-dasharray="6 4"/><text x="656" y="${Y(y)-5}" text-anchor="end" font-size="11" font-weight="700" fill="${c}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${l} ${num(y,0)}</text>`;
+s+=`<rect x="50" y="${Y(mb)}" width="610" height="${280-Y(mb)}" fill="var(--red)" opacity=".08"/>`;
+s+=hl(hb,'var(--emd)','Höchstbestand')+hl(me,'var(--yel)','Meldebestand')+hl(mb,'var(--red)','Mindestbestand');
+let d='';b.forEach((x,t)=>d+=(t?'L':'M')+X(t).toFixed(1)+','+Y(x).toFixed(1));s+=`<path d="${d}" fill="none" stroke="var(--pkt)" stroke-width="3"/>`;
+orders.forEach(o=>{s+=`<line x1="${X(o[0])}" x2="${X(o[0])}" y1="${Y(o[1])-4}" y2="${Y(o[1])+22}" stroke="var(--ink)" stroke-width="2"/><text x="${X(o[0])}" y="${Y(o[1])+34}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">B</text>`;if(lz>0)s+=`<line x1="${X(o[0])}" x2="${X(o[0]+lz)}" y1="${Y(o[1])+16}" y2="${Y(o[1])+16}" stroke="var(--mut)" stroke-dasharray="2 3"/>`});
+s+=`<text x="50" y="304" font-size="11" fill="var(--mut)">B = Bestellung, gepunktet = Lieferzeit, rot = Bestand unter Mindestbestand</text><text x="660" y="304" text-anchor="end" font-size="11" fill="var(--mut)">Tage →</text>`;
+$('ld').innerHTML=s;
+const avg=b.reduce((a,x)=>a+x,0)/b.length;
+$('o').innerHTML=`<div><small>Mindestbestand</small><b>${num(mb,0)}</b></div><div><small>Meldebestand</small><b>${num(me,0)}</b></div><div><small>Höchstbestand</small><b>${num(hb,0)}</b></div><div><small>Bestellungen in 90 Tagen</small><b>${orders.length}</b></div><div class="${fehl||unter?'':'hi'}"><small>Tage unter Mindestbestand / Fehlmenge</small><b>${unter} / ${fehl}</b></div><div><small>Ø Bestand</small><b>${num(avg,0)}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

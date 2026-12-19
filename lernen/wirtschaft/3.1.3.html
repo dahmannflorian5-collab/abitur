@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Preiselastizität · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/3">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 3 Marketing · Preisbildung</div>
+<h1>Preiselastizität</h1>
+<p class="lead">Wenn ein Anbieter den Preis erhöht, kaufen die Kunden weniger. Die Frage ist: wie viel weniger? Die Preiselastizität misst genau das, und sie entscheidet, ob eine Preiserhöhung den Umsatz steigert oder senkt. Hier verschiebst du den Preis auf einer Nachfragekurve, siehst den Umsatz als Fläche wachsen oder schrumpfen und rechnest die indirekte Elastizität zwischen zwei Gütern.</p>
+<div><span class="tag fs">Formelsammlung S. 5</span><span class="tag">Rechnen</span><span class="tag">Grafik</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Die Formeln</h2>
+<div class="f">El<sub>dir</sub> = <span class="frac"><span>Δx</span><span>Δp</span></span> · <span class="frac"><span>p<sub>0</sub></span><span>x<sub>0</sub></span></span><small>Formelsammlung S. 5, mit Betragsstrichen: Das Ergebnis ist immer positiv. Gleichbedeutend: prozentuale Mengenänderung ÷ prozentuale Preisänderung.</small></div>
+<div class="f">El<sub>ind</sub> = <span class="frac"><span>Δx<sub>A</sub></span><span>Δp<sub>B</sub></span></span> · <span class="frac"><span>p<sub>B</sub></span><span>x<sub>A</sub></span></span><small>Formelsammlung S. 5. Wie reagiert die Nachfrage nach Gut A, wenn sich der Preis von Gut B ändert? Hier zählt das Vorzeichen.</small></div>
+<div class="gl">
+<div><b>elastisch (El &gt; 1)</b>Die Menge reagiert stärker als der Preis. Preis +10 %, Menge −20 %. Preiserhöhung senkt den Umsatz.</div>
+<div><b>unelastisch (El &lt; 1)</b>Die Menge reagiert schwächer. Preis +10 %, Menge −4 %. Preiserhöhung steigert den Umsatz.</div>
+<div><b>proportional (El = 1)</b>Gleich starke Reaktion, der Umsatz bleibt gleich. Hier liegt das Umsatzmaximum.</div>
+<div><b>vollkommen unelastisch (El = 0)</b>Die Menge ändert sich gar nicht, etwa bei lebenswichtigen Medikamenten.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Preis verschieben, Umsatz beobachten</h2>
+<p>Die Nachfragekurve lautet x = 2.000 − 20 · p. Wähle den Ausgangspreis und die Preisänderung.</p>
+<div class="ctl">
+<div><label for="p0">Ausgangspreis p<sub>0</sub> (€)</label><input type="range" id="p0" min="10" max="90" step="1" value="60"></div>
+<div><label for="dp">Preisänderung (%)</label><input type="range" id="dp" min="-40" max="40" step="5" value="10"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 340" role="img" aria-label="Nachfragekurve mit Umsatzflächen"></svg>
+<ol class="steps" id="st"></ol>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Auf einer geraden Nachfragekurve ist die Elastizität nicht überall gleich. Oben (hoher Preis, kleine Menge) ist die Nachfrage elastisch, unten unelastisch. Probiere es: Bei p<sub>0</sub> = 50 € ist El genau 1. Die Steigung der Kurve allein sagt also noch nichts.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wovon hängt die Elastizität ab?</h2>
+<div class="two">
+<div><h3>eher unelastisch</h3><ul><li>lebensnotwendig: Strom, Wasser, Medikamente</li><li>kaum Ersatz: Benzin für Pendler auf dem Land</li><li>Gewohnheit oder Sucht: Zigaretten, Kaffee</li><li>kleiner Anteil am Budget: Salz, Streichhölzer</li></ul></div>
+<div><h3>eher elastisch</h3><ul><li>viele Ersatzprodukte: eine bestimmte Jeansmarke, Tankstelle A statt B</li><li>Luxus und Verzichtbares: Restaurantbesuch, Urlaub</li><li>großer Anteil am Budget: Auto, Möbel</li><li>Preisvergleich ist leicht: Onlinehandel</li></ul></div>
+</div>
+<p>Teste dich: Wie reagiert die Nachfrage?</p>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Indirekte Elastizität: Substitute und Komplemente</h2>
+<p>Gut B wird teurer. Was passiert mit der Nachfrage nach Gut A? Wähle ein Beispiel oder trage eigene Werte ein.</p>
+<div class="seg" data-g="b" data-d="s"><button data-v="s">Butter und Margarine</button><button data-v="k">Drucker und Patronen</button><button data-v="u">Brot und Socken</button></div>
+<div class="ctl">
+<div><label for="pb0">Preis B vorher (€)</label><input type="number" id="pb0" step="0.1"></div>
+<div><label for="pb1">Preis B nachher (€)</label><input type="number" id="pb1" step="0.1"></div>
+<div><label for="xa0">Menge A vorher</label><input type="number" id="xa0" step="10"></div>
+<div><label for="xa1">Menge A nachher</label><input type="number" id="xa1" step="10"></div>
+</div>
+<svg id="ix" viewBox="0 0 640 170" role="img" aria-label="Reaktion der Nachfrage nach Gut A"></svg>
+<ol class="steps" id="st2"></ol>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Direkt: El &gt; 1 elastisch, Preiserhöhung kostet Umsatz. El &lt; 1 unelastisch, Preiserhöhung bringt Umsatz. Indirekt: positiv = Substitute, negativ = Komplemente, nahe 0 = unabhängig.</p></div>
+<div class="abi"><b>Im Abi:</b> 2019-20 B 2.4 und 2.5, 2021-22 B 1.4, 2024-25 B 2.4. Meist: Elastizität aus zwei Preis-Mengen-Paaren berechnen, einordnen und die Folge für den Umsatz begründen. Rechne beide Umsätze aus, das ist der sicherste Beleg.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/3">Zurück zu LB 3 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.0.html">Produktionsfaktoren</a><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.0.2.html">Beschaffungsprinzipien</a><a href="1.1.0.html">Personalbedarf</a><a href="1.1.2.html">Auswahlverfahren</a><a href="1.1.3.html">Personalkosten</a><a href="1.2.0.html">Bedarfsermittlung</a><a href="1.2.2.html">Bestellverfahren</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.0.html">Lagerbestände</a><a href="1.3.1.html">Lagerkennzahlen</a><a href="1.4.0.html">Anschaffungskosten</a><a href="1.4.1.html">Angebotsvergleich</a><a href="1.5.0.html">Anlagenbeschaffung</a><a href="1.5.1.html">Schutzrechte</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.0.0.html">Aufwand und Kosten</a><a href="2.0.1.html">Kalkulatorische Kosten</a><a href="2.0.2.html">Abgrenzungsrechnung</a><a href="2.2.2.html">Kostenarten</a><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.0.html">Kostenauflösung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a><a href="2.5.3.html">Break-even und kritische Menge</a><a href="2.5.4.html">Kapazität</a></div><h3>LB 3 Marketing</h3><div class="more"><a href="3.0.0.html">Marktarten</a><a href="3.1.3.html" class="cur" aria-current="page">Preiselastizität</a><a href="3.1.4.html">Preisbildung bei Monopol und Polypol</a><a href="3.1.5.html">Funktionen des Preises</a><a href="3.2.0.html">Marketingziele</a><a href="3.2.1.html">Marktforschung</a><a href="3.3.0.html">Produktlebenszyklus</a><a href="3.4.1.html">Preispolitik</a><a href="3.4.2.html">Distributionspolitik</a><a href="3.4.3.html">Kommunikationspolitik</a><a href="3.5.0.html">Deckungsbeitrag</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur}=L;
+const a=2000,b=20,xf=p=>Math.max(0,a-b*p);
+const Q=[['Insulin für Diabetiker','u','Lebensnotwendig, kein Ersatz.'],['Kinokarten','e','Verzichtbar, Streaming als Ersatz.'],['Benzin kurzfristig','u','Pendler müssen trotzdem fahren. Langfristig wird es elastischer (E-Auto, Umzug).'],['Eine bestimmte Pizzeria','e','Viele andere Pizzerien in der Nähe.'],['Strom','u','Kaum verzichtbar, Verbrauch sinkt nur langsam.']];const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0"><b style="min-width:13em">${q[0]}</b><span class="seg" style="margin:0"><button type="button" data-q="${i}" data-v="e">elastisch</button><button type="button" data-q="${i}" data-v="u">unelastisch</button></span><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const bt=e.target.closest('[data-q]');if(bt){A[bt.dataset.q]=bt.dataset.v;render()}});
+const EX={s:[2.0,2.6,500,620],k:[25,35,800,700],u:[3.0,3.6,400,400]};let lastB='';
+function render(){
+const p0=L.val('p0'),dp=L.val('dp'),p1=p0*(1+dp/100),x0=xf(p0),x1=xf(p1),el=Math.abs((x1-x0)/((p1-p0)||1)*p0/(x0||1)),u0=p0*x0,u1=p1*x1;
+const X=L.scale(0,2000,70,620),Y=L.scale(0,100,300,20);let s='';
+for(let p=0;p<=100;p+=20)s+=`<line x1="70" x2="620" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="64" y="${Y(p)+4}" text-anchor="end" font-size="10" fill="var(--mut)">${p} €</text>`;
+for(let x=0;x<=2000;x+=500)s+=`<text x="${X(x)}" y="318" text-anchor="middle" font-size="10" fill="var(--mut)">${num(x,0)}</text>`;
+const lo=Math.min(x0,x1),hi=Math.max(p0,p1),loP=Math.min(p0,p1);
+s+=`<rect x="70" y="${Y(loP)}" width="${X(lo)-70}" height="${300-Y(loP)}" fill="var(--line)" opacity=".6"/><text x="78" y="294" font-size="10" fill="var(--mut)">Umsatz, der bleibt</text>`;
+if(p1>p0){s+=`<rect x="70" y="${Y(p1)}" width="${X(x1)-70}" height="${Y(p0)-Y(p1)}" fill="var(--em)" opacity=".55"/><rect x="${X(x1)}" y="${Y(p0)}" width="${X(x0)-X(x1)}" height="${300-Y(p0)}" fill="var(--red)" opacity=".35"/>`}
+else if(p1<p0){s+=`<rect x="70" y="${Y(p0)}" width="${X(x0)-70}" height="${Y(p1)-Y(p0)}" fill="var(--red)" opacity=".35"/><rect x="${X(x0)}" y="${Y(p1)}" width="${X(x1)-X(x0)}" height="${300-Y(p1)}" fill="var(--em)" opacity=".55"/>`}
+s+=`<line x1="${X(0)}" y1="${Y(100)}" x2="${X(1000)}" y2="${Y(50)}" stroke="var(--pkt)" stroke-width="4"/><line x1="${X(1000)}" y1="${Y(50)}" x2="${X(2000)}" y2="${Y(0)}" stroke="var(--emd)" stroke-width="4"/>`;
+s+=`<text x="${X(250)+8}" y="${Y(87)}" font-size="11" font-weight="700" fill="var(--pkt)">elastischer Bereich</text><text x="${X(1500)+10}" y="${Y(25)-6}" font-size="11" font-weight="700" fill="var(--emd)">unelastischer Bereich</text><circle cx="${X(1000)}" cy="${Y(50)}" r="4" fill="var(--ink)"/><text x="${X(1000)+8}" y="${Y(50)-6}" font-size="10" fill="var(--mut)">El = 1</text>`;
+[[x0,p0,'A'],[x1,p1,'B']].forEach(q=>s+=`<line x1="70" x2="${X(q[0])}" y1="${Y(q[1])}" y2="${Y(q[1])}" stroke="var(--ink)" stroke-dasharray="3 3"/><line x1="${X(q[0])}" x2="${X(q[0])}" y1="${Y(q[1])}" y2="300" stroke="var(--ink)" stroke-dasharray="3 3"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="2"/>`);
+s+=`<text x="${X(x0)+10}" y="${Y(p0)+16}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">vorher</text><text x="${X(x1)+10}" y="${Y(p1)-8}" font-size="12" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">nachher</text>`;
+s+=`<text x="620" y="336" text-anchor="end" font-size="11" fill="var(--mut)">Menge x →</text><text x="76" y="14" font-size="11" fill="var(--mut)">Preis p</text>`;
+if(p1!==p0)s+=`<rect x="380" y="34" width="12" height="12" fill="var(--em)" opacity=".55"/><text x="398" y="44" font-size="11" fill="var(--ink)">Umsatz gewonnen</text><rect x="510" y="34" width="12" height="12" fill="var(--red)" opacity=".35"/><text x="528" y="44" font-size="11" fill="var(--ink)">Umsatz verloren</text>`;
+$('ch').innerHTML=s;
+const typ=el>1.005?'elastisch':el<0.995?'unelastisch':'proportional';
+$('st').innerHTML=`<li>Neuer Preis: ${num(p0,2)} € · ${num(1+dp/100,2)} = ${num(p1,2)} €. Neue Menge: 2.000 − 20 · ${num(p1,2)} = ${num(x1,0)} Stück.</li><li>Δx = ${num(x1,0)} − ${num(x0,0)} = ${num(x1-x0,0)}; Δp = ${num(p1-p0,2)} €.</li><li>El<sub>dir</sub> = |${num(x1-x0,0)} ÷ ${num(p1-p0,2)} · ${num(p0,2)} ÷ ${num(x0,0)}| = ${num(el,2)} → ${typ}.</li><li>Umsatz vorher ${num(p0,2)} · ${num(x0,0)} = ${eur(u0,0)}, nachher ${num(p1,2)} · ${num(x1,0)} = ${eur(u1,0)}.</li>`;
+$('o').innerHTML=`<div class="hi"><small>Elastizität</small><b>${num(el,2)}</b></div><div><small>Einordnung</small><b>${typ}</b></div><div><small>Umsatzänderung</small><b style="color:${u1>=u0?'var(--emd)':'var(--red)'}">${u1>=u0?'+':''}${eur(u1-u0,0)}</b></div>`;
+let ok=0;Q.forEach((q,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(bt=>bt.setAttribute('aria-pressed',String(bt.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}const r=A[i]===q[1];if(r)ok++;f.innerHTML=`<b style="color:${r?'var(--emd)':'var(--red)'}">${r?'richtig':'nein'}</b> ${q[2]}`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+if(L.state.b!==lastB){lastB=L.state.b;const e=EX[lastB];['pb0','pb1','xa0','xa1'].forEach((id,i)=>$(id).value=e[i])}
+const pb0=L.val('pb0'),pb1=L.val('pb1'),xa0=L.val('xa0'),xa1=L.val('xa1'),ei=(xa1-xa0)/((pb1-pb0)||1)*pb0/(xa0||1);
+const kind=Math.abs(ei)<0.05?'unabhängige Güter':ei>0?'Substitute (Ersatzgüter)':'Komplemente (Ergänzungsgüter)';
+let g=`<text x="20" y="30" font-size="13" font-weight="700" fill="var(--ink)">Preis B</text><text x="20" y="110" font-size="13" font-weight="700" fill="var(--ink)">Menge A</text>`;
+const bar=(y,v0,v1,col)=>{const m=Math.max(v0,v1)||1,w0=v0/m*300,w1=v1/m*300;return `<rect x="110" y="${y}" width="${w0}" height="16" rx="3" fill="var(--line)"/><text x="${116+w0}" y="${y+13}" font-size="11" fill="var(--mut)">vorher ${num(v0,v0<100?2:0)}</text><rect x="110" y="${y+20}" width="${w1}" height="16" rx="3" fill="${col}"/><text x="${116+w1}" y="${y+33}" font-size="11" font-weight="700" fill="var(--ink)">nachher ${num(v1,v1<100?2:0)}</text>`};
+g+=bar(16,pb0,pb1,'var(--pkt)')+bar(96,xa0,xa1,ei>0.05?'var(--em)':ei<-0.05?'var(--red)':'var(--mut)');
+g+=`<text x="620" y="80" text-anchor="end" font-size="14" font-weight="800" fill="${ei>0.05?'var(--emd)':ei<-0.05?'var(--red)':'var(--ink)'}">${kind}</text>`;$('ix').innerHTML=g;
+$('st2').innerHTML=`<li>Δx<sub>A</sub> = ${num(xa1,0)} − ${num(xa0,0)} = ${num(xa1-xa0,0)}; Δp<sub>B</sub> = ${num(pb1,2)} − ${num(pb0,2)} = ${num(pb1-pb0,2)} €.</li><li>El<sub>ind</sub> = ${num(xa1-xa0,0)} ÷ ${num(pb1-pb0,2)} · ${num(pb0,2)} ÷ ${num(xa0,0)} = ${num(ei,2)}.</li><li>${ei>0.05?'Positiv: B wird teurer, A wird mehr gekauft. Die Kunden weichen auf A aus.':ei<-0.05?'Negativ: B wird teurer, A wird weniger gekauft. Die Güter werden zusammen genutzt.':'Etwa 0: Die Güter haben nichts miteinander zu tun.'}</li>`;
+$('o2').innerHTML=`<div class="hi"><small>indirekte Elastizität</small><b>${num(ei,2)}</b></div><div><small>Beziehung</small><b>${kind}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

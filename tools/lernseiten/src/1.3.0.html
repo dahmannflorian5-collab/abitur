@@ -1,0 +1,57 @@
+<!--lead:Der durchschnittliche Lagerbestand ist die Grundlage fast aller Lagerkennzahlen. Die Formelsammlung bietet drei Wege, ihn zu berechnen, und sie liefern unterschiedliche Ergebnisse. Hier siehst du an einem Jahresverlauf, warum, und welche Formel du wann nimmst.-->
+<!--tags:Formelsammlung S. 1|Rechnen|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Drei Formeln für dasselbe</h2>
+<div class="f">Ø Lagerbestand = <span class="frac"><span>AB + SB</span><span>2</span></span><small>Jahresinventur. Grob, nur zwei Messpunkte.</small></div>
+<div class="f">Ø Lagerbestand = <span class="frac"><span>AB + 12 Monatsschlussbestände</span><span>13</span></span><small>Monatsinventuren. Genauer, weil 13 Werte eingehen.</small></div>
+<div class="f">Ø Lagerbestand = <span class="frac"><span>Bestellmenge</span><span>2</span></span> + Mindestbestand<small>Idealisiert: gleichmäßiger Verbrauch, Lieferung genau beim Mindestbestand. Auch Bestellmenge ÷ 2 allein, wenn kein Mindestbestand vorgegeben ist.</small></div>
+<p>Alle drei stehen in der Formelsammlung auf S. 1. Nimm die, zu der die Aufgabe Daten liefert.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Jahresverlauf</h2>
+<p>Ändere die Monatsschlussbestände. Schon ein einziger hoher Wert am Jahresende verzerrt die erste Formel stark.</p>
+<div class="ctl" id="mc"></div>
+<svg id="ch" viewBox="0 0 680 280" role="img" aria-label="Monatsbestände und Durchschnitte"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> 12 Monatsschlussbestände plus Anfangsbestand sind 13 Werte. Wer durch 12 teilt, hat einen Fehler, der in jede folgende Kennzahl weiterwandert.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Idealbild: Sägezahn</h2>
+<div class="ctl">
+<div><label for="bm">Bestellmenge (Stück)</label><input type="number" id="bm" value="600" step="10"></div>
+<div><label for="mb">Mindestbestand (Stück)</label><input type="number" id="mb" value="150" step="10"></div>
+</div>
+<svg id="sz" viewBox="0 0 680 230" role="img" aria-label="Sägezahn-Lagerverlauf"></svg>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Im Sägezahn liegt der Bestand im Schnitt genau in der Mitte zwischen Mindestbestand und Mindestbestand + Bestellmenge. Daher Bestellmenge ÷ 2 + Mindestbestand.</p><p>Mit dem Ø Lagerbestand rechnest du weiter: Umschlagshäufigkeit, Lagerdauer, Lagerzinsen, Lagerkosten (Lernseite Lagerkennzahlen).</p></div>
+<div class="abi"><b>Im Abi:</b> 2020-21 B 2.2 (AZTO e.K.), 2021-22 B 2.5 (GaMöb AG) und 2016-17 B 3.5 rechnen mit dem durchschnittlichen Lagerbestand. Oft ist erst der Bestand zu bestimmen, dann die Umschlagshäufigkeit.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const M=['AB','Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],D=[400,520,380,450,610,300,420,560,350,480,390,440,900];
+$('mc').innerHTML=M.map((m,i)=>`<div><label for="m${i}">${i?m+' (Schluss)':'Anfangsbestand'}</label><input type="number" id="m${i}" value="${D[i]}" step="10"></div>`).join('');
+function render(){
+const v=M.map((_,i)=>L.val('m'+i)),a1=(v[0]+v[12])/2,a2=v.reduce((a,b)=>a+b,0)/13;
+const mx=Math.max(...v)*1.15,X=i=>50+i*42,Y=L.scale(0,mx,240,20);let s='';
+v.forEach((x,i)=>s+=`<rect x="${X(i)-16}" y="${Y(x)}" width="32" height="${240-Y(x)}" rx="4" fill="${i===0||i===12?'var(--pkt)':'var(--pk)'}"/><text x="${X(i)}" y="${Y(x)-5}" text-anchor="middle" font-size="10" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px">${num(x,0)}</text><text x="${X(i)}" y="256" text-anchor="middle" font-size="10" fill="var(--mut)">${M[i]}</text>`);
+s+=`<line x1="40" x2="${X(12)+24}" y1="${Y(a1)}" y2="${Y(a1)}" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 4"/><text x="${X(12)+28}" y="${Y(a1)+4}" font-size="11" font-weight="700" fill="var(--red)">(AB+SB)/2</text>`;
+s+=`<line x1="40" x2="${X(12)+24}" y1="${Y(a2)}" y2="${Y(a2)}" stroke="var(--em)" stroke-width="3"/><text x="${X(12)+28}" y="${Y(a2)+4}" font-size="11" font-weight="700" fill="var(--emd)">13 Werte</text>`;
+s+=`<text x="60" y="274" font-size="11" fill="var(--mut)">dunkel: die zwei Werte, die die einfache Formel nur nutzt</text>`;
+$('ch').innerHTML=s;
+$('o').innerHTML=`<div><small>(AB + SB) ÷ 2</small><b>${num(a1,2)}</b></div><div class="hi"><small>(AB + 12 Monatswerte) ÷ 13</small><b>${num(a2,2)}</b></div><div><small>Abweichung der groben Formel</small><b>${num((a1-a2)/a2*100,1)} %</b></div>`;
+const bm=L.val('bm'),mb=L.val('mb'),av=bm/2+mb,mx2=(bm+mb)*1.2,Y2=L.scale(0,mx2,200,20);let g='',d='';
+for(let k=0;k<4;k++){const x0=60+k*150;d+=(k?'L':'M')+x0+','+Y2(mb+bm)+' L'+(x0+150)+','+Y2(mb)+' L'+(x0+150)+','+Y2(mb+bm)}
+g+=`<rect x="60" y="${Y2(mb)}" width="600" height="${200-Y2(mb)}" fill="var(--red)" opacity=".08"/><path d="${d}" fill="none" stroke="var(--pkt)" stroke-width="3"/>`;
+g+=`<line x1="60" x2="660" y1="${Y2(av)}" y2="${Y2(av)}" stroke="var(--em)" stroke-width="3" stroke-dasharray="7 4"/><text x="656" y="${Y2(av)-6}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Ø ${num(av,0)}</text><text x="656" y="${Y2(mb)+16}" text-anchor="end" font-size="11" fill="var(--red)">Mindestbestand ${num(mb,0)}</text>`;
+g+=`<line x1="40" x2="40" y1="${Y2(mb)}" y2="${Y2(mb+bm)}" stroke="var(--ink)" stroke-width="2"/><text x="36" y="${(Y2(mb)+Y2(mb+bm))/2}" text-anchor="end" font-size="11" fill="var(--ink)" transform="rotate(-90 36 ${(Y2(mb)+Y2(mb+bm))/2})" dx="30">Bestellmenge</text>`;
+$('sz').innerHTML=g;
+$('o2').innerHTML=`<div class="hi"><small>Ø Lagerbestand</small><b>${num(av,0)} Stück</b></div><div><small>Höchstbestand</small><b>${num(mb+bm,0)} Stück</b></div>`;
+}
+L.init(render);
+}
+</script>
