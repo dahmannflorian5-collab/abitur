@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Liquidität · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/4">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 4 Finanzierung · Jahresabschluss und Kennzahlen</div>
+<h1>Liquidität</h1>
+<p class="lead">Liquidität heißt: Kann das Unternehmen seine Rechnungen pünktlich bezahlen? Gewinn allein reicht dafür nicht, es kommt auf das Geld an, das gerade da ist oder bald kommt. Hier rechnest du die Liquiditätsgrade und den Cashflow aus der Formelsammlung.</p>
+<div><span class="tag fs">Formelsammlung S. 2</span><span class="tag">Bilanzanalyse</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>flüssige Mittel</b>Kasse und Bankguthaben, sofort verfügbar.</div>
+<div><b>kurzfristige Forderungen</b>Geld, das Kunden bald zahlen müssen, meist innerhalb von 30 bis 60 Tagen.</div>
+<div><b>kurzfristige Verbindlichkeiten</b>Schulden, die innerhalb eines Jahres fällig werden: Lieferantenrechnungen, Kontokorrent, kurzfristige Steuer- und Sozialabgaben.</div>
+<div><b>Cashflow</b>Der Geldzufluss aus dem laufenden Geschäft in einem Jahr. Zeigt, wie viel das Unternehmen aus eigener Kraft für Investitionen, Tilgung und Dividenden erwirtschaftet.</div>
+<div><b>Insolvenz wegen Zahlungsunfähigkeit</b>Auch ein Unternehmen mit Gewinn kann pleitegehen, wenn das Geld zum Fälligkeitstermin fehlt.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Liquiditätsgrade</h2>
+<div class="f">Liquidität 1. Grades in % = <span class="frac"><span>flüssige Mittel</span><span>kurzfristige Verbindlichkeiten</span></span> · 100<small>Formelsammlung S. 2. Wie viel der kurzfristigen Schulden könnte man heute sofort bezahlen?</small></div>
+<div class="f">Liquidität 2. Grades in % = <span class="frac"><span>flüssige Mittel + kurzfristige Forderungen</span><span>kurzfristige Verbindlichkeiten</span></span> · 100<small>Formelsammlung S. 2. Nimmt das Geld dazu, das Kunden bald zahlen. Lehrbuch-Faustregel: mindestens 100 %.</small></div>
+<div class="ctl">
+<div><label for="fm">flüssige Mittel (€)</label><input type="number" id="fm" value="120000" step="10000"></div>
+<div><label for="fo">kurzfristige Forderungen (€)</label><input type="number" id="fo" value="310000" step="10000"></div>
+<div><label for="kv">kurzfristige Verbindlichkeiten (€)</label><input type="number" id="kv" value="600000" step="10000"></div>
+</div>
+<svg id="lq" viewBox="0 0 640 170" role="img" aria-label="Liquiditätsgrade als Balken"></svg>
+<div class="out" id="lo"></div>
+<div class="merk" id="lt"></div>
+<div class="warn"><b>Zu viel Liquidität ist auch nicht gut:</b> Geld auf dem Girokonto bringt kaum Zinsen. Eine sehr hohe Liquidität 1. Grades kann heißen, dass Geld ungenutzt herumliegt.</div>
+<div class="warn"><b>Stichtagsproblem:</b> Die Bilanz zeigt einen Tag. Am 31.12. kann ein Unternehmen gezielt Rechnungen bezahlt oder Kredite gezogen haben, damit die Zahlen gut aussehen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cashflow (Praktikerformel)</h2>
+<div class="f">Cashflow = Jahresüberschuss + Abschreibungen auf das AV + Einstellung in langfristige Rückstellungen − Auflösung langfristiger Rückstellungen<small>Formelsammlung S. 2. Abschreibungen und Rückstellungen sind Aufwand, aber im selben Jahr fließt dafür kein Geld ab. Darum werden sie zum Gewinn zurückaddiert.</small></div>
+<div class="ctl">
+<div><label for="ju">Jahresüberschuss (€)</label><input type="number" id="ju" value="200000" step="10000"></div>
+<div><label for="ab">Abschreibungen auf das AV (€)</label><input type="number" id="ab" value="180000" step="10000"></div>
+<div><label for="re">Einstellung langfr. Rückstellungen (€)</label><input type="number" id="re" value="30000" step="5000"></div>
+<div><label for="ra">Auflösung langfr. Rückstellungen (€)</label><input type="number" id="ra" value="10000" step="5000"></div>
+<div><label for="um">Umsatzerlöse (€)</label><input type="number" id="um" value="4200000" step="100000"></div>
+<div><label for="an">Anzahl Aktien (falls AG)</label><input type="number" id="an" value="100000" step="10000"></div>
+</div>
+<div class="f">Cashflow-Umsatzrate in % = <span class="frac"><span>Cashflow</span><span>Umsatzerlöse</span></span> · 100 &nbsp;&nbsp; Cashflow je Aktie = <span class="frac"><span>Cashflow</span><span>Aktienanzahl</span></span><small>Formelsammlung S. 2. Die Umsatzrate zeigt, wie viel Cent von jedem Umsatzeuro als Geld hängen bleiben.</small></div>
+<ol class="steps" id="cs"></ol>
+<div class="merk"><b>Merksatz:</b> Liquidität 1. Grades: flüssige Mittel durch kurzfristige Verbindlichkeiten. 2. Grades: plus kurzfristige Forderungen. Cashflow: Jahresüberschuss plus Aufwand ohne Auszahlung (Abschreibungen, Zuführung zu langfristigen Rückstellungen) minus deren Auflösung.</div>
+<div class="abi"><b>Im Abi:</b> 2019-20 B 1.5 verglich die Liquidität 2. Grades einer KG mit dem Branchenschnitt von 122,5 %. Typisch: Kennzahl berechnen, vergleichen, Maßnahmen zur Verbesserung nennen (Forderungen schneller eintreiben, kurzfristige Kredite umschulden, Factoring).</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/4">Zurück zu LB 4 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html" class="cur" aria-current="page">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val,pct}=L;
+function render(){
+const fm=val('fm'),fo=val('fo'),kv=Math.max(1,val('kv')),l1=fm/kv*100,l2=(fm+fo)/kv*100,S=560/Math.max(fm+fo,kv);
+let s=`<rect x="20" y="24" width="${kv*S}" height="34" rx="8" fill="var(--red)" opacity=".8"/><text x="26" y="16" font-size="12" font-weight="700" fill="var(--red)">kurzfristige Verbindlichkeiten ${num(kv,0)} €</text>`;
+s+=`<rect x="20" y="90" width="${fm*S}" height="34" rx="8" fill="var(--em)"/><rect x="${20+fm*S}" y="90" width="${fo*S}" height="34" rx="8" fill="var(--pk)"/><text x="26" y="82" font-size="12" font-weight="700" fill="var(--ink)">flüssige Mittel ${num(fm,0)} € + Forderungen ${num(fo,0)} €</text><line x1="${20+kv*S}" x2="${20+kv*S}" y1="20" y2="140" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${20+kv*S}" y="158" text-anchor="middle" font-size="11" fill="var(--mut)">100 %</text>`;
+$('lq').innerHTML=s;
+$('lo').innerHTML=`<div><small>Liquidität 1. Grades</small><b>${pct(l1)}</b></div><div class="hi"><small>Liquidität 2. Grades</small><b>${pct(l2)}</b></div>`;
+$('lt').innerHTML=`<p>${l2>=100?'Die kurzfristigen Schulden sind durch flüssige Mittel und bald eingehende Forderungen gedeckt.':`Es fehlen ${eur(kv-fm-fo,0)}, um alle kurzfristigen Schulden aus Geld und Forderungen zu bezahlen. Das Unternehmen braucht dafür Erlöse aus dem Verkauf von Vorräten oder neue Kredite.`}</p>`;
+const ju=val('ju'),ab=val('ab'),re=val('re'),ra=val('ra'),um=Math.max(1,val('um')),an=Math.max(1,val('an')),cf=ju+ab+re-ra;
+$('cs').innerHTML=[`<b>Cashflow</b>${num(ju,0)} + ${num(ab,0)} + ${num(re,0)} − ${num(ra,0)} = ${eur(cf,0)}`,`<b>Cashflow-Umsatzrate</b>${num(cf,0)} ÷ ${num(um,0)} · 100 = ${pct(cf/um*100)}`,`<b>Cashflow je Aktie</b>${num(cf,0)} ÷ ${num(an,0)} = ${eur(cf/an)}`,`<b>Deutung</b>Das Unternehmen hat ${eur(cf,0)} aus eigener Kraft erwirtschaftet, ${eur(cf-ju,0)} mehr als der Gewinn, weil Abschreibungen und Rückstellungen kein Geld gekostet haben.`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

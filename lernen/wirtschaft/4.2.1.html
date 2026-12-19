@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Selbstfinanzierung · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/4">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 4 Finanzierung · Eigenfinanzierung</div>
+<h1>Selbstfinanzierung</h1>
+<p class="lead">Selbstfinanzierung heißt: Das Unternehmen behält Gewinn ein, statt ihn auszuschütten. Offen sieht man das in der Bilanz als Rücklage, still versteckt es sich in niedrig bewerteten Vermögensteilen. Hier rechnest du den Selbstfinanzierungsgrad aus der Formelsammlung und siehst, wie stille Reserven entstehen.</p>
+<div><span class="tag fs">Formelsammlung S. 4</span><span class="tag">Eigenfinanzierung</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Thesaurierung</b>Gewinn wird nicht ausgeschüttet, sondern einbehalten.</div>
+<div><b>offene Selbstfinanzierung</b>In der Bilanz sichtbar. AG und GmbH: Einstellung in Gewinnrücklagen oder Gewinnvortrag. Personengesellschaften: Gewinnanteil minus Entnahmen erhöht die Kapitalkonten.</div>
+<div><b>stille Selbstfinanzierung</b>Nicht sichtbar. Entsteht durch stille Reserven: Vermögen ist in der Bilanz niedriger bewertet als es wert ist, oder Schulden höher.</div>
+<div><b>stille Reserven</b>Unterschied zwischen tatsächlichem Wert und Buchwert, etwa ein Grundstück, das seit 1990 mit den damaligen Anschaffungskosten in der Bilanz steht.</div>
+<div><b>Gewinnrücklagen</b>Gesetzliche Rücklage, satzungsmäßige Rücklagen, andere Gewinnrücklagen. Alle stammen aus einbehaltenem Gewinn.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Selbstfinanzierungsgrad</h2>
+<div class="f">Selbstfinanzierungsgrad in % = <span class="frac"><span>Gewinnrücklagen + Gewinnvortrag</span><span>gezeichnetes Kapital</span></span> · 100<small>Formelsammlung S. 4. Zeigt, wie viel Eigenkapital ein Unternehmen über die Jahre aus eigener Kraft angesammelt hat, im Verhältnis zum eingezahlten Kapital.</small></div>
+<div class="ctl">
+<div><label for="gk">gezeichnetes Kapital (€)</label><input type="number" id="gk" value="40000000" step="1000000"></div>
+<div><label for="gl">gesetzliche Rücklage (€)</label><input type="number" id="gl" value="3000000" step="100000"></div>
+<div><label for="ag">andere Gewinnrücklagen (€)</label><input type="number" id="ag" value="21000000" step="500000"></div>
+<div><label for="gv">Gewinnvortrag (€)</label><input type="number" id="gv" value="400000" step="50000"></div>
+<div><label for="kr">Kapitalrücklage (€)</label><input type="number" id="kr" value="12000000" step="500000"></div>
+</div>
+<svg id="ek" viewBox="0 0 640 120" role="img" aria-label="Zusammensetzung des Eigenkapitals"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Kapitalrücklage zählt nicht:</b> Sie stammt aus dem Agio bei der Aktienausgabe, also von außen. Im Zähler stehen nur Gewinnrücklagen und Gewinnvortrag.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wie stille Reserven entstehen</h2>
+<p>Das HGB erlaubt nicht, Vermögen über den Anschaffungskosten anzusetzen (Anschaffungskostenprinzip, § 253 Abs. 1 HGB). Steigt der Wert eines Grundstücks, steht es trotzdem mit dem alten Preis in der Bilanz. Die Differenz ist eine stille Reserve: Gewinn, der noch nicht ausgewiesen, nicht versteuert und nicht ausgeschüttet ist.</p>
+<div class="ctl"><div><label for="ak">Anschaffungskosten Grundstück (€)</label><input type="number" id="ak" value="800000" step="50000"></div><div><label for="mw">heutiger Marktwert (€)</label><input type="range" id="mw" min="400000" max="3000000" step="50000" value="1900000"></div></div>
+<svg id="sr" viewBox="0 0 640 150" role="img" aria-label="Stille Reserve beim Grundstück"></svg>
+<div class="merk" id="srt"></div>
+<p>Weitere Wege: hohe Abschreibungen (Maschine ist mehr wert als ihr Buchwert), vorsichtig bewertete Vorräte, hohe Rückstellungen. Aufgelöst werden stille Reserven, wenn der Gegenstand verkauft wird. Dann entsteht ein Gewinn.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Beurteilung</h2>
+<div class="gl">
+<div><b>unabhängig</b>Keine Bank fragen, keine neuen Eigentümer, keine Zinsen, keine Tilgung.</div>
+<div><b>stärkt die Eigenkapitalquote</b>und damit die Kreditwürdigkeit.</div>
+<div><b>setzt Gewinn voraus</b>In Verlustjahren gibt es nichts einzubehalten.</div>
+<div><b>Konflikt mit Aktionären</b>Wer Dividende will, findet hohe Rücklagen weniger gut.</div>
+<div><b>Gefahr der Fehlinvestition</b>Weil das Geld „nichts kostet“, wird es manchmal weniger sorgfältig angelegt als ein Kredit.</div>
+<div><b>stille Reserven verschleiern</b>Die Bilanz zeigt die Lage schlechter, als sie ist. Gläubiger und Aktionäre sehen das nicht.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Offene Selbstfinanzierung: Gewinnrücklagen und Gewinnvortrag, sichtbar. Stille Selbstfinanzierung: stille Reserven, unsichtbar. Selbstfinanzierungsgrad = (Gewinnrücklagen + Gewinnvortrag) ÷ gezeichnetes Kapital · 100.</div>
+<div class="abi"><b>Im Abi:</b> 2019-20 B 1.4.2: „Ermitteln Sie die Höhe der offenen Selbstfinanzierung der KG. Erklären Sie, warum die KG als Personengesellschaft keine Gewinnrücklagen wie eine Kapitalgesellschaft bildet.“ Bei der KG ist die offene Selbstfinanzierung: Gewinn minus Entnahmen.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/4">Zurück zu LB 4 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html" class="cur" aria-current="page">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val,pct}=L;
+function render(){
+const gk=val('gk'),gl=val('gl'),ag=val('ag'),gv=val('gv'),kr=val('kr'),tot=gk+gl+ag+gv+kr,sg=gk?(gl+ag+gv)/gk*100:0;
+const parts=[['gez. Kapital',gk,'var(--pk)'],['Kapitalrücklage',kr,'var(--card)'],['ges. Rücklage',gl,'var(--em)'],['andere GRL',ag,'var(--em)'],['Gewinnvortrag',gv,'var(--emd)']];
+let x=20,s='';parts.forEach(p=>{const w=p[1]/(tot||1)*600;s+=`<rect x="${x}" y="30" width="${Math.max(0,w-2)}" height="40" rx="6" fill="${p[2]}" stroke="var(--line)"/>`;if(w>70)s+=`<text x="${x+w/2}" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${p[0]}</text>`;x+=w});
+s+=`<text x="20" y="20" font-size="12" fill="var(--mut)">Eigenkapital ${num(tot/1e6,1)} Mio. €; grün = aus einbehaltenen Gewinnen</text>`;
+$('ek').innerHTML=s;
+$('o').innerHTML=`<div><small>Zähler: Gewinnrücklagen + Gewinnvortrag</small><b>${eur(gl+ag+gv,0)}</b></div><div class="hi"><small>Selbstfinanzierungsgrad</small><b>${pct(sg)}</b></div>`;
+const ak=val('ak'),mw=+$('mw').value,S=560/Math.max(ak,mw,1);
+let r=`<rect x="20" y="30" width="${ak*S}" height="36" rx="8" fill="var(--pk)"/><text x="26" y="22" font-size="12" font-weight="700" fill="var(--pkt)">Buchwert in der Bilanz ${num(ak,0)} €</text>`;
+r+=`<rect x="20" y="96" width="${mw*S}" height="36" rx="8" fill="var(--card)" stroke="var(--line)"/><rect x="${20+ak*S}" y="96" width="${Math.max(0,(mw-ak)*S)}" height="36" rx="8" fill="var(--em)"/><text x="26" y="88" font-size="12" font-weight="700" fill="var(--ink)">tatsächlicher Wert ${num(mw,0)} €</text>`;
+$('sr').innerHTML=r;
+$('srt').innerHTML=`<p>${mw>ak?`Stille Reserve: ${eur(mw-ak,0)}. So viel Eigenkapital steckt im Unternehmen, ohne in der Bilanz zu stehen.`:'Der Wert liegt unter den Anschaffungskosten. Dann muss abgeschrieben werden (Niederstwertprinzip), eine stille Reserve gibt es nicht.'}</p>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

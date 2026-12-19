@@ -1,0 +1,64 @@
+<!--lead:Rentabilität fragt: Wie viel Gewinn bringt das eingesetzte Kapital? Wirtschaftlichkeit und Produktivität fragen nach dem Verhältnis von Ergebnis zu Einsatz. Hier rechnest du alle Kennzahlen aus der Formelsammlung und lernst, warum bei der Gesamtkapitalrentabilität die Zinsen dazukommen.-->
+<!--tags:Formelsammlung S. 2|Bilanzanalyse-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Rentabilität</b>Gewinn im Verhältnis zum eingesetzten Kapital oder zum Umsatz, in Prozent. Wie eine Verzinsung.</div>
+<div><b>durchschnittlich eingesetztes Kapital</b>(Anfangsbestand + Schlussbestand) ÷ 2. Die Formelsammlung erlaubt auch den Anfangsbestand. Nimm, was die Aufgabe nennt.</div>
+<div><b>Wirtschaftlichkeit</b>Ertrag ÷ Aufwand oder Leistungen ÷ Kosten. Über 1 heißt: Es kommt mehr herein, als eingesetzt wird.</div>
+<div><b>Produktivität</b>Mengenverhältnis: Ausbringungsmenge ÷ Einsatzmenge, etwa Stück je Arbeitsstunde. Ohne Euro.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Rentabilitäten</h2>
+<div class="ctl">
+<div><label for="g">Gewinn (Jahresüberschuss) (€)</label><input type="number" id="g" value="200000" step="10000"></div>
+<div><label for="z">Fremdkapitalzinsen (€)</label><input type="number" id="z" value="60000" step="5000"></div>
+<div><label for="e0">Eigenkapital Anfang (€)</label><input type="number" id="e0" value="900000" step="50000"></div>
+<div><label for="e1">Eigenkapital Ende (€)</label><input type="number" id="e1" value="1000000" step="50000"></div>
+<div><label for="g0">Gesamtkapital Anfang (€)</label><input type="number" id="g0" value="2300000" step="50000"></div>
+<div><label for="g1">Gesamtkapital Ende (€)</label><input type="number" id="g1" value="2500000" step="50000"></div>
+<div><label for="u">Umsatzerlöse (€)</label><input type="number" id="u" value="4200000" step="100000"></div>
+</div>
+<div class="seg" data-g="b" data-d="d"><button data-v="d">Ø Kapital</button><button data-v="a">Anfangsbestand</button></div>
+<div class="f">Rentabilität des EK in % = <span class="frac"><span>Gewinn</span><span>durchschnittlich eingesetztes EK</span></span> · 100<small>Formelsammlung S. 2. Was verdienen die Eigentümer auf ihr Kapital?</small></div>
+<div class="f">Rentabilität des Gesamtkapitals in % = <span class="frac"><span>Gewinn + Fremdkapitalzinsen</span><span>durchschnittlich eingesetztes Gesamtkapital</span></span> · 100<small>Formelsammlung S. 2. Das Gesamtkapital erwirtschaftet zwei Dinge: den Gewinn für die Eigentümer und die Zinsen für die Gläubiger. Darum gehören die Zinsen in den Zähler.</small></div>
+<div class="f">Rentabilität des Umsatzes in % = <span class="frac"><span>Gewinn</span><span>Umsatzerlöse</span></span> · 100<small>Formelsammlung S. 2. Wie viel Cent Gewinn bleiben von jedem Euro Umsatz?</small></div>
+<ol class="steps" id="st"></ol>
+<div class="out" id="o"></div>
+<svg id="rb" viewBox="0 0 640 170" role="img" aria-label="Rentabilitäten im Vergleich"></svg>
+<div class="warn"><b>Zinsen nicht vergessen:</b> Der häufigste Fehler bei der Gesamtkapitalrentabilität ist, nur den Gewinn in den Zähler zu schreiben.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wirtschaftlichkeit und Produktivität</h2>
+<div class="f">Wirtschaftlichkeit = <span class="frac"><span>Ertrag</span><span>Aufwand</span></span> = <span class="frac"><span>Leistungen</span><span>Kosten</span></span> &nbsp;&nbsp; Produktivität = <span class="frac"><span>Ausbringungsmenge</span><span>Einsatzmenge</span></span><small>Formelsammlung S. 2.</small></div>
+<div class="ctl">
+<div><label for="er">Erträge (€)</label><input type="number" id="er" value="4350000" step="50000"></div>
+<div><label for="au">Aufwendungen (€)</label><input type="number" id="au" value="4150000" step="50000"></div>
+<div><label for="am">Ausbringung (Stück)</label><input type="number" id="am" value="84000" step="1000"></div>
+<div><label for="es">Einsatz (Arbeitsstunden)</label><input type="number" id="es" value="21000" step="500"></div>
+</div>
+<div class="out" id="w"></div>
+<div class="warn"><b>Produktivität ist nicht Wirtschaftlichkeit:</b> Mehr Stück pro Stunde nützt nichts, wenn die Stunden teurer werden oder die Stücke billiger verkauft werden müssen. Produktivität rechnet in Mengen, Wirtschaftlichkeit in Euro.</div>
+<div class="merk"><b>Merksatz:</b> EK-Rentabilität: Gewinn ÷ Ø EK. GK-Rentabilität: (Gewinn + FK-Zinsen) ÷ Ø GK. Umsatzrentabilität: Gewinn ÷ Umsatz. Wirtschaftlichkeit in Euro, Produktivität in Mengen.</div>
+<div class="abi"><b>Im Abi:</b> Rentabilitäten tauchen fast immer zusammen mit dem Leverage-Effekt auf: GK-Rentabilität mit dem Fremdkapitalzins vergleichen und daraus ableiten, ob sich mehr Fremdkapital lohnt.</div>
+</div></section>
+
+<script>
+{
+const {$,num,val,pct}=L;
+function render(){
+const g=val('g'),z=val('z'),d=L.state.b==='d',ek=d?(val('e0')+val('e1'))/2:val('e0'),gk=d?(val('g0')+val('g1'))/2:val('g0'),u=Math.max(1,val('u'));
+const ekr=ek?g/ek*100:0,gkr=gk?(g+z)/gk*100:0,ur=g/u*100,fz=gk-ek>0?z/(gk-ek)*100:0;
+$('st').innerHTML=[`<b>eingesetztes EK</b>${d?`(${num(val('e0'),0)} + ${num(val('e1'),0)}) ÷ 2 = `:''}${num(ek,0)} €`,`<b>eingesetztes GK</b>${d?`(${num(val('g0'),0)} + ${num(val('g1'),0)}) ÷ 2 = `:''}${num(gk,0)} €`,`<b>EK-Rentabilität</b>${num(g,0)} ÷ ${num(ek,0)} · 100 = ${pct(ekr)}`,`<b>GK-Rentabilität</b>(${num(g,0)} + ${num(z,0)}) ÷ ${num(gk,0)} · 100 = ${pct(gkr)}`,`<b>Umsatzrentabilität</b>${num(g,0)} ÷ ${num(u,0)} · 100 = ${pct(ur)}`].map(x=>`<li>${x}</li>`).join('');
+$('o').innerHTML=`<div class="hi"><small>EK-Rentabilität</small><b>${pct(ekr)}</b></div><div><small>GK-Rentabilität</small><b>${pct(gkr)}</b></div><div><small>Umsatzrentabilität</small><b>${pct(ur)}</b></div><div><small>Ø FK-Zinssatz (Zinsen ÷ FK)</small><b>${pct(fz)}</b></div>`;
+const B=[['EK-Rentabilität',ekr,'var(--em)'],['GK-Rentabilität',gkr,'var(--yel)'],['Ø FK-Zinssatz',fz,'var(--red)'],['Umsatzrentabilität',ur,'var(--pk)']],bm=Math.max(...B.map(b=>Math.abs(b[1])),1);let rb='';B.forEach((b,k)=>{const y=8+k*40,w=Math.abs(b[1])/bm*400;rb+=`<text x="10" y="${y+22}" font-size="13" font-weight="700" fill="var(--ink)">${b[0]}</text><rect x="170" y="${y+4}" width="${w}" height="26" rx="6" fill="${b[2]}"/><text x="${178+w}" y="${y+22}" font-size="12" font-weight="700" fill="var(--ink)">${pct(b[1])}</text>`});$('rb').innerHTML=rb;
+const er=val('er'),au=Math.max(1,val('au')),am=val('am'),es=Math.max(1,val('es'));
+$('w').innerHTML=`<div class="hi"><small>Wirtschaftlichkeit</small><b>${num(er/au,3)}</b></div><div><small>Produktivität</small><b>${num(am/es,2)} Stück je Stunde</b></div>`;
+}
+L.init(render);
+}
+</script>

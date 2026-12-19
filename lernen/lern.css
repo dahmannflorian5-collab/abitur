@@ -93,3 +93,7 @@ svg text{font-family:inherit}
 .pos{color:var(--emd);font-weight:700}.neg{color:var(--red);font-weight:700}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;font-weight:600;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.anim{transition:all .25s}}
+.law{border-left:4px solid var(--pkt);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.law b{display:block;font-size:13px;letter-spacing:.02em;color:var(--pkt);margin-bottom:4px}
+.law p{margin:0;font-style:italic}
+.law small{display:block;margin-top:6px;color:var(--mut);font-style:normal;font-size:13px}

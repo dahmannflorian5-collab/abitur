@@ -1,0 +1,85 @@
+<!--lead:Eine Person, ein Unternehmen, alle Entscheidungen und das ganze Risiko. Das Einzelunternehmen ist die einfachste Rechtsform und der Maßstab, an dem du alle anderen misst. Hier wiederholst du Kaufmannseigenschaft, Firma, Haftung und wie sich das Eigenkapital über das Jahr verändert.-->
+<!--tags:Rechtsformen|HGB-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Kaufmann</b>Wer ein Handelsgewerbe betreibt. Kleingewerbetreibende werden es durch freiwillige Eintragung ins Handelsregister.</div>
+<div><b>Handelsregister</b>Öffentliches Verzeichnis beim Amtsgericht. Steht drin: Firma, Sitz, Inhaber, Prokuristen. Jeder darf hineinsehen.</div>
+<div><b>Firma</b>Der Name des Kaufmanns im Geschäftsleben, nicht das Unternehmen selbst.</div>
+<div><b>e. K.</b>Pflichtzusatz für eingetragene Einzelkaufleute (auch e. Kfm. oder e. Kfr.).</div>
+<div><b>Unternehmerlohn</b>Ein Einzelunternehmer bekommt kein Gehalt. Er lebt vom Gewinn und entnimmt Geld (Privatentnahme).</div>
+</div>
+<div class="law"><b>§ 1 Abs. 1 HGB</b><p>Kaufmann im Sinne dieses Gesetzbuchs ist, wer ein Handelsgewerbe betreibt.</p></div>
+<div class="law"><b>§ 17 Abs. 1 HGB</b><p>Die Firma eines Kaufmanns ist der Name, unter dem er seine Geschäfte betreibt und die Unterschrift abgibt.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Firma: vier Arten, ein Pflichtzusatz</h2>
+<div class="seg" data-g="fa" data-d="p"><button data-v="p">Personenfirma</button><button data-v="s">Sachfirma</button><button data-v="f">Fantasiefirma</button><button data-v="g">gemischte Firma</button></div>
+<div class="box" id="fa"></div>
+<p>Firmengrundsätze, die im Abi gern abgefragt werden: Firmenwahrheit (keine Irreführung, § 18 HGB), Firmenausschließlichkeit (am selben Ort deutlich unterscheidbar, § 30 HGB), Firmenbeständigkeit (bei Inhaberwechsel darf die Firma bleiben, § 22 HGB) und Firmenöffentlichkeit (Eintragung ins Handelsregister, § 29 HGB).</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Haftung: es gibt keine Trennwand</h2>
+<p>Der Einzelunternehmer haftet unbeschränkt, unmittelbar und allein. Reicht das Betriebsvermögen nicht, greifen Gläubiger auf sein Privatvermögen zu: Konto, Auto, Haus. Schieb die Schulden hoch.</p>
+<div class="ctl">
+<div><label for="bv">Betriebsvermögen (€)</label><input type="number" id="bv" value="120000" step="10000"></div>
+<div><label for="pv">Privatvermögen (€)</label><input type="number" id="pv" value="200000" step="10000"></div>
+<div><label for="sd">Schulden des Unternehmens (€)</label><input type="range" id="sd" min="0" max="400000" step="5000" value="180000"></div>
+</div>
+<svg id="hf" viewBox="0 0 640 170" role="img" aria-label="Haftung mit Betriebs- und Privatvermögen"></svg>
+<div class="merk" id="ht"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Eigenkapital über das Jahr</h2>
+<p>Beim Einzelunternehmen gibt es nur ein variables Eigenkapitalkonto. Gewinn und Einlagen erhöhen es, Verlust und Entnahmen senken es. So kam es 2023-24 in der Aufgabe zur Bilanz eines e. K. vor.</p>
+<div class="f">Eigenkapital Ende = Eigenkapital Anfang + Gewinn − Privatentnahmen + Privateinlagen<small>Umgekehrt: Gewinn = EK Ende − EK Anfang + Entnahmen − Einlagen (Betriebsvermögensvergleich).</small></div>
+<div class="ctl">
+<div><label for="e0">EK Anfang (€)</label><input type="number" id="e0" value="150000" step="1000"></div>
+<div><label for="g">Gewinn (€)</label><input type="number" id="g" value="64000" step="1000"></div>
+<div><label for="en">Privatentnahmen (€)</label><input type="number" id="en" value="48000" step="1000"></div>
+<div><label for="ei">Privateinlagen (€)</label><input type="number" id="ei" value="10000" step="1000"></div>
+</div>
+<svg id="wf" viewBox="0 0 640 220" role="img" aria-label="Eigenkapitalentwicklung"></svg>
+<div class="warn"><b>Entnahmen sind kein Aufwand:</b> Was der Inhaber für sich entnimmt, mindert nicht den Gewinn, sondern nur das Eigenkapital.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vor- und Nachteile auf einen Blick</h2>
+<div class="scroll"><table><thead><tr><th>Merkmal</th><th>Einzelunternehmen</th><th>Folge</th></tr></thead><tbody>
+<tr><td>Gründung</td><td>formlos, kein Mindestkapital</td><td>schnell und billig</td></tr>
+<tr><td>Leitung</td><td>Inhaber allein</td><td>schnelle Entscheidungen, aber alles hängt an einer Person</td></tr>
+<tr><td>Gewinn</td><td>gehört ganz dem Inhaber</td><td>hoher Anreiz</td></tr>
+<tr><td>Haftung</td><td>unbeschränkt, auch privat</td><td>hohes Risiko</td></tr>
+<tr><td>Kapital</td><td>nur Inhaber und Kredite</td><td>Wachstum begrenzt, Kreditwürdigkeit hängt am Privatvermögen</td></tr>
+</tbody></table></div>
+<div class="merk"><b>Merksatz:</b> Einzelunternehmen: ein Inhaber, unbeschränkte Haftung, alleinige Leitung, ganzer Gewinn. Firma mit Zusatz e. K.</div>
+<div class="abi"><b>Im Abi:</b> Block Rechtsformen, 34 Teilaufgaben seit 2016-17, der größte Block in LB 4. Typisch: Rechtsform aus einem Handelsregisterauszug bestimmen, Merkmale nennen, Umwandlung in eine OHG, KG oder GmbH beurteilen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val}=L;
+const FA={p:['Personenfirma','Enthält den Namen des Inhabers: „Anna Weber e. K.“'],s:['Sachfirma','Beschreibt den Gegenstand des Unternehmens: „Dresdner Fahrradhandel e. K.“'],f:['Fantasiefirma','Ausgedachter Name: „Velocity e. K.“ Er muss trotzdem unterscheidbar sein und darf nicht täuschen.'],g:['gemischte Firma','Kombination: „Fahrradhandel Weber e. K.“']};
+function render(){
+const f=FA[L.state.fa];$('fa').innerHTML=`<h3>${f[0]}</h3><p>${f[1]}</p>`;
+const bv=val('bv'),pv=val('pv'),sd=+$('sd').value,ausB=Math.min(sd,bv),ausP=Math.min(Math.max(0,sd-bv),pv),rest=Math.max(0,sd-bv-pv);
+const S=520/Math.max(bv+pv,sd,1);let s='';
+s+=`<rect x="20" y="40" width="${bv*S}" height="44" rx="8" fill="var(--em)" opacity=".35"/><rect x="${20+bv*S}" y="40" width="${pv*S}" height="44" rx="8" fill="var(--pk)" opacity=".6"/>`;
+s+=`<rect x="20" y="40" width="${ausB*S}" height="44" rx="8" fill="var(--em)"/><rect x="${20+bv*S}" y="40" width="${ausP*S}" height="44" rx="8" fill="var(--pkt)"/>`;
+s+=`<text x="24" y="30" font-size="12" font-weight="700" fill="var(--emd)">Betriebsvermögen ${num(bv,0)}</text><text x="${24+bv*S}" y="30" font-size="12" font-weight="700" fill="var(--pkt)">Privatvermögen ${num(pv,0)}</text>`;
+s+=`<rect x="20" y="104" width="${sd*S}" height="20" rx="6" fill="var(--red)"/><text x="24" y="144" font-size="13" font-weight="700" fill="var(--ink)">Schulden ${num(sd,0)} €</text>`;
+$('hf').innerHTML=s;
+$('ht').innerHTML=`<p>${sd<=bv?'Das Betriebsvermögen reicht. Privat ist nichts weg.':rest>0?`Betriebs- und Privatvermögen sind komplett weg, und es bleiben noch ${eur(rest,0)} Schulden. Dem Inhaber droht die Privatinsolvenz.`:`${eur(ausP,0)} müssen aus dem Privatvermögen kommen. Genau das ist unbeschränkte Haftung.`}</p>`;
+const e0=val('e0'),g=val('g'),en=val('en'),ei=val('ei'),e1=e0+g-en+ei;
+const V=[['EK Anfang',e0,0,e0],['+ Gewinn',g,e0,e0+g],['− Entnahmen',-en,e0+g,e0+g-en],['+ Einlagen',ei,e0+g-en,e1],['EK Ende',e1,0,e1]];
+const mx=Math.max(...V.map(v=>Math.max(v[2],v[3])),1),Y=L.scale(0,mx*1.12,185,15);let w='';
+V.forEach((v,i)=>{const x=20+i*124,y1=Y(Math.max(v[2],v[3])),y2=Y(Math.min(v[2],v[3]));w+=`<rect x="${x}" y="${y1}" width="96" height="${Math.max(2,y2-y1)}" rx="6" fill="${i==0||i==4?'var(--em)':v[1]>=0?'var(--pk)':'var(--card)'}" stroke="var(--line)"/><text x="${x+48}" y="${y1-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(v[1],0)}</text><text x="${x+48}" y="208" text-anchor="middle" font-size="12" fill="var(--mut)">${v[0]}</text>`});
+$('wf').innerHTML=w;
+}
+L.init(render);
+}
+</script>

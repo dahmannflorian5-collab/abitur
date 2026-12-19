@@ -1,0 +1,63 @@
+<!--lead:Liquidität heißt: Kann das Unternehmen seine Rechnungen pünktlich bezahlen? Gewinn allein reicht dafür nicht, es kommt auf das Geld an, das gerade da ist oder bald kommt. Hier rechnest du die Liquiditätsgrade und den Cashflow aus der Formelsammlung.-->
+<!--tags:Formelsammlung S. 2|Bilanzanalyse-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>flüssige Mittel</b>Kasse und Bankguthaben, sofort verfügbar.</div>
+<div><b>kurzfristige Forderungen</b>Geld, das Kunden bald zahlen müssen, meist innerhalb von 30 bis 60 Tagen.</div>
+<div><b>kurzfristige Verbindlichkeiten</b>Schulden, die innerhalb eines Jahres fällig werden: Lieferantenrechnungen, Kontokorrent, kurzfristige Steuer- und Sozialabgaben.</div>
+<div><b>Cashflow</b>Der Geldzufluss aus dem laufenden Geschäft in einem Jahr. Zeigt, wie viel das Unternehmen aus eigener Kraft für Investitionen, Tilgung und Dividenden erwirtschaftet.</div>
+<div><b>Insolvenz wegen Zahlungsunfähigkeit</b>Auch ein Unternehmen mit Gewinn kann pleitegehen, wenn das Geld zum Fälligkeitstermin fehlt.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Liquiditätsgrade</h2>
+<div class="f">Liquidität 1. Grades in % = <span class="frac"><span>flüssige Mittel</span><span>kurzfristige Verbindlichkeiten</span></span> · 100<small>Formelsammlung S. 2. Wie viel der kurzfristigen Schulden könnte man heute sofort bezahlen?</small></div>
+<div class="f">Liquidität 2. Grades in % = <span class="frac"><span>flüssige Mittel + kurzfristige Forderungen</span><span>kurzfristige Verbindlichkeiten</span></span> · 100<small>Formelsammlung S. 2. Nimmt das Geld dazu, das Kunden bald zahlen. Lehrbuch-Faustregel: mindestens 100 %.</small></div>
+<div class="ctl">
+<div><label for="fm">flüssige Mittel (€)</label><input type="number" id="fm" value="120000" step="10000"></div>
+<div><label for="fo">kurzfristige Forderungen (€)</label><input type="number" id="fo" value="310000" step="10000"></div>
+<div><label for="kv">kurzfristige Verbindlichkeiten (€)</label><input type="number" id="kv" value="600000" step="10000"></div>
+</div>
+<svg id="lq" viewBox="0 0 640 170" role="img" aria-label="Liquiditätsgrade als Balken"></svg>
+<div class="out" id="lo"></div>
+<div class="merk" id="lt"></div>
+<div class="warn"><b>Zu viel Liquidität ist auch nicht gut:</b> Geld auf dem Girokonto bringt kaum Zinsen. Eine sehr hohe Liquidität 1. Grades kann heißen, dass Geld ungenutzt herumliegt.</div>
+<div class="warn"><b>Stichtagsproblem:</b> Die Bilanz zeigt einen Tag. Am 31.12. kann ein Unternehmen gezielt Rechnungen bezahlt oder Kredite gezogen haben, damit die Zahlen gut aussehen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Cashflow (Praktikerformel)</h2>
+<div class="f">Cashflow = Jahresüberschuss + Abschreibungen auf das AV + Einstellung in langfristige Rückstellungen − Auflösung langfristiger Rückstellungen<small>Formelsammlung S. 2. Abschreibungen und Rückstellungen sind Aufwand, aber im selben Jahr fließt dafür kein Geld ab. Darum werden sie zum Gewinn zurückaddiert.</small></div>
+<div class="ctl">
+<div><label for="ju">Jahresüberschuss (€)</label><input type="number" id="ju" value="200000" step="10000"></div>
+<div><label for="ab">Abschreibungen auf das AV (€)</label><input type="number" id="ab" value="180000" step="10000"></div>
+<div><label for="re">Einstellung langfr. Rückstellungen (€)</label><input type="number" id="re" value="30000" step="5000"></div>
+<div><label for="ra">Auflösung langfr. Rückstellungen (€)</label><input type="number" id="ra" value="10000" step="5000"></div>
+<div><label for="um">Umsatzerlöse (€)</label><input type="number" id="um" value="4200000" step="100000"></div>
+<div><label for="an">Anzahl Aktien (falls AG)</label><input type="number" id="an" value="100000" step="10000"></div>
+</div>
+<div class="f">Cashflow-Umsatzrate in % = <span class="frac"><span>Cashflow</span><span>Umsatzerlöse</span></span> · 100 &nbsp;&nbsp; Cashflow je Aktie = <span class="frac"><span>Cashflow</span><span>Aktienanzahl</span></span><small>Formelsammlung S. 2. Die Umsatzrate zeigt, wie viel Cent von jedem Umsatzeuro als Geld hängen bleiben.</small></div>
+<ol class="steps" id="cs"></ol>
+<div class="merk"><b>Merksatz:</b> Liquidität 1. Grades: flüssige Mittel durch kurzfristige Verbindlichkeiten. 2. Grades: plus kurzfristige Forderungen. Cashflow: Jahresüberschuss plus Aufwand ohne Auszahlung (Abschreibungen, Zuführung zu langfristigen Rückstellungen) minus deren Auflösung.</div>
+<div class="abi"><b>Im Abi:</b> 2019-20 B 1.5 verglich die Liquidität 2. Grades einer KG mit dem Branchenschnitt von 122,5 %. Typisch: Kennzahl berechnen, vergleichen, Maßnahmen zur Verbesserung nennen (Forderungen schneller eintreiben, kurzfristige Kredite umschulden, Factoring).</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val,pct}=L;
+function render(){
+const fm=val('fm'),fo=val('fo'),kv=Math.max(1,val('kv')),l1=fm/kv*100,l2=(fm+fo)/kv*100,S=560/Math.max(fm+fo,kv);
+let s=`<rect x="20" y="24" width="${kv*S}" height="34" rx="8" fill="var(--red)" opacity=".8"/><text x="26" y="16" font-size="12" font-weight="700" fill="var(--red)">kurzfristige Verbindlichkeiten ${num(kv,0)} €</text>`;
+s+=`<rect x="20" y="90" width="${fm*S}" height="34" rx="8" fill="var(--em)"/><rect x="${20+fm*S}" y="90" width="${fo*S}" height="34" rx="8" fill="var(--pk)"/><text x="26" y="82" font-size="12" font-weight="700" fill="var(--ink)">flüssige Mittel ${num(fm,0)} € + Forderungen ${num(fo,0)} €</text><line x1="${20+kv*S}" x2="${20+kv*S}" y1="20" y2="140" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${20+kv*S}" y="158" text-anchor="middle" font-size="11" fill="var(--mut)">100 %</text>`;
+$('lq').innerHTML=s;
+$('lo').innerHTML=`<div><small>Liquidität 1. Grades</small><b>${pct(l1)}</b></div><div class="hi"><small>Liquidität 2. Grades</small><b>${pct(l2)}</b></div>`;
+$('lt').innerHTML=`<p>${l2>=100?'Die kurzfristigen Schulden sind durch flüssige Mittel und bald eingehende Forderungen gedeckt.':`Es fehlen ${eur(kv-fm-fo,0)}, um alle kurzfristigen Schulden aus Geld und Forderungen zu bezahlen. Das Unternehmen braucht dafür Erlöse aus dem Verkauf von Vorräten oder neue Kredite.`}</p>`;
+const ju=val('ju'),ab=val('ab'),re=val('re'),ra=val('ra'),um=Math.max(1,val('um')),an=Math.max(1,val('an')),cf=ju+ab+re-ra;
+$('cs').innerHTML=[`<b>Cashflow</b>${num(ju,0)} + ${num(ab,0)} + ${num(re,0)} − ${num(ra,0)} = ${eur(cf,0)}`,`<b>Cashflow-Umsatzrate</b>${num(cf,0)} ÷ ${num(um,0)} · 100 = ${pct(cf/um*100)}`,`<b>Cashflow je Aktie</b>${num(cf,0)} ÷ ${num(an,0)} = ${eur(cf/an)}`,`<b>Deutung</b>Das Unternehmen hat ${eur(cf,0)} aus eigener Kraft erwirtschaftet, ${eur(cf-ju,0)} mehr als der Gewinn, weil Abschreibungen und Rückstellungen kein Geld gekostet haben.`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>

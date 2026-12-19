@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Personengesellschaften · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/4">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 4 Finanzierung · Rechtsformen</div>
+<h1>Personengesellschaften</h1>
+<p class="lead">Mehrere Menschen betreiben zusammen ein Handelsgewerbe. In der OHG haften alle voll, in der KG gibt es zusätzlich Kommanditisten, die nur mit ihrer Einlage haften und nicht mitreden. Hier stehen die Gesetzestexte, die Unterschiede und die Gewinnverteilung, die im Abi fast immer gerechnet wird.</p>
+<div><span class="tag">Rechtsformen</span><span class="tag">HGB</span><span class="tag">Gewinnverteilung</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Personengesellschaft</b>Gesellschaft, bei der die Personen im Mittelpunkt stehen. Mindestens ein Gesellschafter haftet persönlich.</div>
+<div><b>Komplementär</b>Vollhafter in der KG. Bei der OHG sind alle Gesellschafter so gestellt.</div>
+<div><b>Kommanditist</b>Teilhafter in der KG: haftet nur bis zu seiner Haftsumme, ist von der Geschäftsführung ausgeschlossen.</div>
+<div><b>Geschäftsführung</b>Entscheidungen nach innen: Was macht das Unternehmen?</div>
+<div><b>Vertretung</b>Handeln nach außen: Verträge im Namen der Gesellschaft unterschreiben.</div>
+<div><b>gesamtschuldnerisch</b>Ein Gläubiger darf sich einen Gesellschafter aussuchen und von ihm alles verlangen. Der holt sich dann seinen Anteil von den anderen zurück.</div>
+<div><b>Tätigkeitsvergütung</b>Vertraglich vereinbarter Betrag für mitarbeitende Gesellschafter. Wird in der Gewinnverteilung vorab berücksichtigt.</div>
+</div>
+<div class="warn"><b>Rechtsstand:</b> Seit 1. Januar 2024 gilt das Personengesellschaftsrechtsmodernisierungsgesetz (MoPeG). Viele Paragrafen der OHG haben neue Nummern, und die alte gesetzliche Gewinnverteilung (4 % Vorabverzinsung) gibt es nicht mehr. In Abi-Aufgaben steht die Gewinnverteilung deshalb im Gesellschaftsvertrag, und du rechnest danach.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was im Gesetz steht</h2>
+<div class="seg" data-g="g" data-d="ohg"><button data-v="ohg">OHG</button><button data-v="kg">KG</button><button data-v="gw">Gewinn</button></div>
+<div id="laws"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Gewinnverteilung nach Gesellschaftsvertrag</h2>
+<p>Die typische Abi-Tabelle: Erst bekommen die mitarbeitenden Gesellschafter ihre Tätigkeitsvergütung, dann gibt es eine Verzinsung des Kapitals, und der Rest wird nach einem festen Verhältnis verteilt. Rechne mit eigenen Zahlen.</p>
+<div class="ctl">
+<div><label for="gw">Jahresgewinn (€)</label><input type="number" id="gw" value="260000" step="5000"></div>
+<div><label for="zs">Verzinsung des Anfangskapitals (%)</label><input type="number" id="zs" value="5" step="0.5"></div>
+</div>
+<div class="scroll"><table id="in" class="stack"></table></div>
+<div class="scroll"><table id="gv" class="stack"></table></div>
+<svg id="gs" viewBox="0 0 640 170" role="img" aria-label="Gewinnanteile je Gesellschafter"></svg>
+<div class="merk" id="gt"></div>
+<div class="warn"><b>Tätigkeitsvergütung zählt in die Verteilung:</b> In vielen Aufgaben wurde sie schon als Aufwand gebucht oder entnommen. Lies genau, ob sie im Gewinn schon abgezogen ist. Steht „wird monatlich entnommen“, ist sie meist Teil der Gewinnverteilung und gleichzeitig Entnahme.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>OHG und KG im Vergleich</h2>
+<div class="scroll"><table><thead><tr><th>Merkmal</th><th>OHG</th><th>KG</th></tr></thead><tbody>
+<tr><td>Gesellschafter</td><td>mind. 2, alle Vollhafter</td><td>mind. 1 Komplementär + mind. 1 Kommanditist</td></tr>
+<tr><td>Haftung</td><td>alle unbeschränkt, unmittelbar, gesamtschuldnerisch (§ 126)</td><td>Komplementäre wie OHG; Kommanditisten bis zur Haftsumme, nach Einzahlung der Einlage nicht mehr (§ 171)</td></tr>
+<tr><td>Geschäftsführung</td><td>alle, jeder allein (§ 116)</td><td>Komplementäre; Kommanditisten ausgeschlossen (§ 164)</td></tr>
+<tr><td>Vertretung</td><td>jeder Gesellschafter (§ 124)</td><td>nur Komplementäre</td></tr>
+<tr><td>Firma</td><td>Zusatz „OHG“</td><td>Zusatz „KG“</td></tr>
+<tr><td>Kapitalbeschaffung</td><td>begrenzt, neue Gesellschafter müssen voll haften</td><td>leichter: Kommanditisten bringen Geld ohne volles Risiko</td></tr>
+</tbody></table></div>
+<div class="merk"><b>Merksatz:</b> OHG: alle haften voll, alle führen. KG: Komplementäre haften voll und führen, Kommanditisten haften nur mit der Einlage und haben nur Kontrollrechte. Gewinnverteilung zuerst nach Vertrag, ohne Vertrag nach Beteiligungsverhältnissen.</div>
+<div class="abi"><b>Im Abi:</b> Die Gewinnverteilung einer KG kam als Tabelle mehrfach dran, etwa 2016-17 und 2019-20 (Healthy Pet Food KG mit Eigenkapitalkonten). 2023-24 musste eine KG anhand von Merkmalen charakterisiert werden.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/4">Zurück zu LB 4 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html" class="cur" aria-current="page">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val}=L;
+const LW={ohg:[['§ 126 HGB, Persönliche Haftung der Gesellschafter','Die Gesellschafter haften für die Verbindlichkeiten der Gesellschaft den Gläubigern als Gesamtschuldner persönlich. Eine entgegenstehende Vereinbarung ist Dritten gegenüber unwirksam.','Interne Absprachen („du haftest nur für die Hälfte“) helfen gegenüber Gläubigern nichts.'],['§ 116 Abs. 1 und 2 HGB, Geschäftsführungsbefugnis','(1) Zur Führung der Geschäfte der Gesellschaft sind alle Gesellschafter berechtigt und verpflichtet. (2) Die Befugnis zur Geschäftsführung erstreckt sich auf alle Geschäfte, die der gewöhnliche Betrieb des Handelsgewerbes der Gesellschaft mit sich bringt; zur Vornahme von Geschäften, die darüber hinausgehen, ist ein Beschluss aller Gesellschafter erforderlich. […]','Gewöhnlich: Waren einkaufen. Außergewöhnlich: ein Grundstück kaufen oder eine Filiale eröffnen.'],['§ 124 Abs. 1 HGB, Vertretung der Gesellschaft','Zur Vertretung der Gesellschaft ist jeder Gesellschafter befugt, wenn er nicht durch den Gesellschaftsvertrag von der Vertretung ausgeschlossen ist.','Nach außen darf jeder alles unterschreiben, auch Außergewöhnliches. Beschränkungen gelten Dritten gegenüber nicht (§ 124 Abs. 4).']],kg:[['§ 161 Abs. 1 HGB','Eine Gesellschaft, deren Zweck auf den Betrieb eines Handelsgewerbes unter gemeinschaftlicher Firma gerichtet ist, ist eine Kommanditgesellschaft, wenn bei einem oder bei einigen von den Gesellschaftern die Haftung gegenüber den Gesellschaftsgläubigern auf einen bestimmten Betrag (Haftsumme) beschränkt ist (Kommanditisten), während bei dem anderen Teile der Gesellschafter eine Beschränkung der Haftung nicht stattfindet (persönlich haftende Gesellschafter).','Für alles andere gelten die OHG-Regeln entsprechend (§ 161 Abs. 2).'],['§ 171 Abs. 1 HGB','Der Kommanditist haftet den Gläubigern der Gesellschaft bis zur Höhe seiner Haftsumme unmittelbar; die Haftung ist ausgeschlossen, soweit die vereinbarte Einlage geleistet ist.','Hat er seine Einlage voll eingezahlt, kann ein Gläubiger von ihm persönlich nichts mehr verlangen. Das Geld steckt dann ja schon in der Gesellschaft.'],['§ 164 HGB, Geschäftsführungsbefugnis','Die Kommanditisten sind von der Geschäftsführungsbefugnis ausgeschlossen; § 116 Absatz 2 Satz 1 bleibt unberührt.','Bei außergewöhnlichen Geschäften müssen auch Kommanditisten zustimmen, weil dafür ein Beschluss aller Gesellschafter nötig ist.']],gw:[['§ 709 Abs. 3 BGB (auf ihn verweist § 120 Abs. 1 HGB für OHG und KG)','Die Stimmkraft und der Anteil an Gewinn und Verlust richten sich vorrangig nach den vereinbarten Beteiligungsverhältnissen. Sind keine Beteiligungsverhältnisse vereinbart worden, richten sie sich nach dem Verhältnis der vereinbarten Werte der Beiträge. Sind auch Werte der Beiträge nicht vereinbart worden, hat jeder Gesellschafter ohne Rücksicht auf den Wert seines Beitrags die gleiche Stimmkraft und einen gleichen Anteil am Gewinn und Verlust.','Reihenfolge: Vertrag, dann Wert der Beiträge, dann nach Köpfen.'],['§ 120 Abs. 2 HGB','Der einem Gesellschafter zukommende Gewinn wird dem Kapitalanteil des Gesellschafters zugeschrieben; der auf einen Gesellschafter entfallende Verlust wird davon abgeschrieben.','Darum steigt das Eigenkapitalkonto um den Gewinnanteil und sinkt um die Entnahmen.']]};
+const P=[['Komplementär A',400000,60000,2],['Komplementär B',300000,48000,2],['Kommanditist C',200000,0,1]];
+$('in').innerHTML=`<thead><tr><th>Gesellschafter</th><th class="r">Anfangskapital (€)</th><th class="r">Tätigkeitsvergütung (€)</th><th class="r">Restanteil</th></tr></thead><tbody>`+P.map((p,i)=>`<tr><td>${p[0]}</td><td class="r"><input type="number" id="k${i}" value="${p[1]}" step="10000" style="width:8em" aria-label="Kapital ${p[0]}"></td><td class="r"><input type="number" id="t${i}" value="${p[2]}" step="1000" style="width:7em" aria-label="Tätigkeitsvergütung ${p[0]}"></td><td class="r"><input type="number" id="r${i}" value="${p[3]}" step="1" min="0" style="width:4em" aria-label="Restanteil ${p[0]}"></td></tr>`).join('')+'</tbody>';
+function render(){
+$('laws').innerHTML=LW[L.state.g].map(l=>`<div class="law"><b>${l[0]}</b><p>${l[1]}</p><small>${l[2]}</small></div>`).join('');
+const G=val('gw'),z=val('zs')/100;const R=P.map((p,i)=>({n:p[0],k:val('k'+i),t:val('t'+i),r:Math.max(0,val('r'+i))}));
+R.forEach(x=>x.z=x.k*z);const st=R.reduce((s,x)=>s+x.t,0),sz=R.reduce((s,x)=>s+x.z,0),rest=G-st-sz,rs=R.reduce((s,x)=>s+x.r,0)||1;
+R.forEach(x=>{x.rest=rest*x.r/rs;x.ges=x.t+x.z+x.rest});
+$('gv').innerHTML=`<thead><tr><th>Gesellschafter</th><th class="r">Tätigkeitsvergütung</th><th class="r">Zinsen ${num(z*100,1)} %</th><th class="r">Restgewinn</th><th class="r">Gesamtanteil</th></tr></thead><tbody>`+R.map(x=>`<tr><td>${x.n}</td><td class="r">${eur(x.t,0)}</td><td class="r">${eur(x.z,0)}</td><td class="r">${eur(x.rest,0)}</td><td class="r"><b>${eur(x.ges,0)}</b></td></tr>`).join('')+`</tbody><tfoot><tr><td>Summe</td><td class="r">${eur(st,0)}</td><td class="r">${eur(sz,0)}</td><td class="r">${eur(rest,0)}</td><td class="r">${eur(G,0)}</td></tr></tfoot>`;
+const mx=Math.max(...R.map(x=>x.ges),1),W=420/mx;let g='';R.forEach((x,i)=>{const y=12+i*50;let xx=150;g+=`<text x="10" y="${y+24}" font-size="13" font-weight="700" fill="var(--ink)">${x.n}</text>`;[[x.t,'var(--yel)'],[x.z,'var(--pk)'],[x.rest,'var(--em)']].forEach(([v,c])=>{const w=Math.max(0,v)*W;g+=`<rect x="${xx}" y="${y+6}" width="${w}" height="28" fill="${c}"/>`;xx+=w});g+=`<text x="${xx+6}" y="${y+25}" font-size="12" font-weight="700" fill="var(--ink)">${num(x.ges,0)} €</text>`});g+=`<text x="150" y="166" font-size="11" fill="var(--mut)"><tspan fill="var(--yel)" font-weight="700">Tätigkeitsvergütung</tspan> · <tspan fill="var(--pkt)" font-weight="700">Zinsen</tspan> · <tspan fill="var(--emd)" font-weight="700">Restgewinn</tspan></text>`;$('gs').innerHTML=g;
+$('gt').innerHTML=`<p>Restgewinn = ${num(G,0)} − ${num(st,0)} − ${num(sz,0)} = ${eur(rest,0)}, verteilt im Verhältnis ${R.map(x=>x.r).join(' : ')}. Ein Anteil sind ${eur(rest/rs,2)}.${rest<0?' Der Rest ist negativ: Vergütung und Zinsen sind höher als der Gewinn, der Fehlbetrag wird nach dem Restverhältnis verteilt.':''}</p>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

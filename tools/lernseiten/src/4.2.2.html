@@ -1,0 +1,62 @@
+<!--lead:Abschreibungen sind Aufwand, aber kein Geldabfluss. Werden sie über die Verkaufspreise wieder verdient, fließt Geld zurück, lange bevor die Maschine ersetzt werden muss. Steckt man dieses Geld sofort in neue Maschinen, wächst die Kapazität, ohne dass frisches Kapital nötig ist: der Lohmann-Ruchti-Effekt.-->
+<!--tags:Eigenfinanzierung|Innenfinanzierung-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Abschreibung</b>Verteilt die Anschaffungskosten einer Maschine als Aufwand auf ihre Nutzungsdauer. Linear: jedes Jahr gleich viel.</div>
+<div><b>Rückfluss</b>Abschreibungen stecken als Kosten in den Preisen. Verkauft das Unternehmen seine Produkte, kommt das Geld dafür in die Kasse.</div>
+<div><b>Kapitalfreisetzungseffekt</b>Das zurückgeflossene Geld liegt bereit, bis die alte Maschine ersetzt werden muss. Bis dahin kann es anders genutzt werden.</div>
+<div><b>Kapazitätserweiterungseffekt (Lohmann-Ruchti)</b>Werden die Rückflüsse sofort in gleiche Maschinen investiert, steigt die Zahl der Maschinen, obwohl kein neues Kapital kommt.</div>
+<div><b>Periodenkapazität</b>Was der Maschinenpark in einem Jahr leisten kann: Zahl der Maschinen mal Leistung je Maschine.</div>
+<div><b>Totalkapazität</b>Was alle Maschinen über ihre ganze restliche Lebensdauer noch leisten können. Die steigt durch den Effekt nicht: Sie wird nur anders verteilt.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Effekt in der Tabelle</h2>
+<p>Am Anfang werden Maschinen gekauft. Am Ende jedes Jahres werden die Abschreibungen zurückverdient und sofort in ganze neue Maschinen gesteckt. Was nicht für eine ganze Maschine reicht, wird vorgetragen. Nach Ablauf der Nutzungsdauer scheiden Maschinen aus.</p>
+<div class="ctl">
+<div><label for="n0">Maschinen am Anfang</label><input type="number" id="n0" value="10" step="1" min="1" max="50"></div>
+<div><label for="ak">Anschaffungskosten je Maschine (€)</label><input type="number" id="ak" value="50000" step="5000" min="1000"></div>
+<div><label for="nd">Nutzungsdauer (Jahre)</label><input type="number" id="nd" value="5" step="1" min="2" max="10"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 230" role="img" aria-label="Zahl der Maschinen über die Jahre"></svg>
+<div class="scroll"><table id="tb" class="stack"></table></div>
+<div class="f">Kapazitätserweiterungsfaktor = <span class="frac"><span>2 · n</span><span>n + 1</span></span><small>Nicht in der Formelsammlung. n = Nutzungsdauer. Theoretischer Grenzwert, wenn Maschinen beliebig teilbar wären. Bei 5 Jahren: 10 ÷ 6 = 1,67.</small></div>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum das in der Praxis wackelt</h2>
+<div class="gl">
+<div><b>Abschreibungen müssen verdient werden</b>Nur wenn die Preise die Abschreibungen decken und alles verkauft wird, fließt das Geld wirklich zurück.</div>
+<div><b>Preise bleiben nicht gleich</b>Neue Maschinen werden teurer (Inflation, technischer Fortschritt).</div>
+<div><b>Maschinen sind nicht teilbar</b>Darum Restbeträge und ein kleinerer Effekt als der Grenzwert.</div>
+<div><b>mehr Kapazität braucht mehr</b>Personal, Material, Lagerfläche und vor allem Kunden für die zusätzliche Menge.</div>
+<div><b>Totalkapazität bleibt gleich</b>Die Maschinen sind im Schnitt älter, mehr Leistung pro Jahr heißt nicht mehr Leistung insgesamt.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Abschreibungen sind Aufwand ohne Auszahlung. Über die Preise verdient, fließen sie zurück (Kapitalfreisetzung). Sofort reinvestiert, steigt die Periodenkapazität (Lohmann-Ruchti), höchstens um den Faktor 2n ÷ (n + 1).</div>
+<div class="abi"><b>Im Abi:</b> Teil des Blocks Eigenfinanzierung. Typisch: Tabelle über mehrere Jahre fortführen, den Effekt erklären und seine Voraussetzungen kritisch beurteilen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val}=L;
+function render(){
+const n0=Math.max(1,Math.min(50,Math.round(val('n0')))),ak=Math.max(1000,val('ak')),nd=Math.max(2,Math.min(10,Math.round(val('nd'))));
+const T=nd*2+2;const buy=[n0];let rest=0;const rows=[];
+for(let t=1;t<=T;t++){const active=buy.reduce((s,b,i)=>s+(i>t-1-nd&&i<=t-1?b:0),0);const ab=active*ak/nd,mit=ab+rest,neu=Math.floor(mit/ak+1e-9);rest=mit-neu*ak;const abg=t-nd>=0?(buy[t-nd]||0):0;buy[t]=neu;const end=active-abg+neu;rows.push([t,active,ab,mit,neu,abg,end,rest])}
+const mx=Math.max(...rows.map(r=>r[6]),n0)*1.15,X=L.scale(0,T,50,620),Y=L.scale(0,mx,195,20);
+let s='';for(let g=0;g<=4;g++){const v=Math.round(mx/4*g);s+=`<line x1="50" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="44" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${v}</text>`}
+const pts=[[0,n0]].concat(rows.map(r=>[r[0],r[6]]));
+pts.forEach(p=>{s+=`<rect x="${X(p[0])-12}" y="${Y(p[1])}" width="24" height="${195-Y(p[1])}" rx="4" fill="${p[0]===0?'var(--pk)':'var(--em)'}"/><text x="${X(p[0])}" y="${Y(p[1])-5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${p[1]}</text><text x="${X(p[0])}" y="212" text-anchor="middle" font-size="11" fill="var(--mut)">${p[0]}</text>`});
+s+=`<line x1="50" x2="620" y1="${Y(n0*2*nd/(nd+1))}" y2="${Y(n0*2*nd/(nd+1))}" stroke="var(--pkt)" stroke-dasharray="5 4"/><text x="616" y="${Y(n0*2*nd/(nd+1))-6}" text-anchor="end" font-size="11" font-weight="700" fill="var(--pkt)">Grenzwert ${num(n0*2*nd/(nd+1),1)}</text><text x="620" y="228" text-anchor="end" font-size="11" fill="var(--mut)">Maschinen am Jahresende, Jahr</text>`;
+$('ch').innerHTML=s;
+$('tb').innerHTML=`<thead><tr><th>Jahr</th><th class="r">Maschinen im Jahr</th><th class="r">Abschreibung</th><th class="r">verfügbar (inkl. Rest)</th><th class="r">Neukauf</th><th class="r">Abgang</th><th class="r">Maschinen am Ende</th><th class="r">Rest</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${eur(r[2],0)}</td><td class="r">${eur(r[3],0)}</td><td class="r">${r[4]}</td><td class="r">${r[5]}</td><td class="r"><b>${r[6]}</b></td><td class="r">${eur(r[7],0)}</td></tr>`).join('')+'</tbody>';
+const late=rows.slice(nd).map(r=>r[1]);const avg=late.reduce((a,b)=>a+b,0)/(late.length||1);
+$('o').innerHTML=`<div><small>Maschinen am Anfang</small><b>${n0}</b></div><div class="hi"><small>Ø ab Jahr ${nd+1}</small><b>${num(avg,1)}</b></div><div><small>Grenzwert 2n ÷ (n + 1)</small><b>${num(2*nd/(nd+1),2)} · ${n0} = ${num(n0*2*nd/(nd+1),1)}</b></div>`;
+}
+L.init(render);
+}
+</script>

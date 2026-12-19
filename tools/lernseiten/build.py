@@ -14,7 +14,7 @@ def item(k):
     l = lbs[n]; blk = l['blocks'][b]; it = blk['items'][i]
     return l, blk, it
 
-avail = [k for k in RED if os.path.exists(os.path.join(SRC, k + '.html'))]
+avail = sorted((f[:-5] for f in os.listdir(SRC) if f.endswith('.html')), key=lambda k: tuple(map(int, k.split('.'))))
 
 def more(cur):
     out = []
@@ -45,10 +45,10 @@ TPL = '''<!DOCTYPE html>
 {body}
 <section class="band" id="mehr"><div class="in">
 <h2>Geschafft?</h2>
-<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<p>{ampel}</p>
 <label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
 <p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/{lb}">Zurück zu LB {lb} in der App</a></p>
-<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
 {more}
 </div></section>
 <script src="../lern.js"></script>
@@ -71,7 +71,7 @@ for k in avail:
     l, blk, it = item(k)
     t = ''.join(f'<span class="tag{" fs" if x.startswith("Formelsammlung") else ""}">{html.escape(x)}</span>' for x in tags)
     page = TPL.format(title=html.escape(it['n']), lb=l['n'], lbt=html.escape(l['title']), blk=html.escape(blk['name']),
-                      lead=lead, tags=t, body=body, more=more(k), script=script)
+                      lead=lead, tags=t, ampel=('Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.' if k in RED else 'Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.'), body=body, more=more(k), script=script)
     open(os.path.join(OUT, 'lernen', 'wirtschaft', k + '.html'), 'w', encoding='utf-8').write(page)
     index[k] = f'lernen/wirtschaft/{k}.html'
 json.dump(index, open(os.path.join(OUT, 'data', 'lernen-wirtschaft.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

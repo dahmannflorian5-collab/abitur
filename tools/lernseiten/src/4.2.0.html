@@ -1,0 +1,74 @@
+<!--lead:Eigenkapital von außen: Die Eigentümer legen Geld ein, oder neue Eigentümer kommen dazu. Je nach Rechtsform sieht das anders aus, bei der AG heißt es Aktienemission. Hier ordnest du die Finanzierungsarten ein und buchst eine Emission in die Bilanz.-->
+<!--tags:Eigenfinanzierung|Beteiligungsfinanzierung-->
+
+<section class="band"><div class="in">
+<h2>Wo die Beteiligungsfinanzierung steht</h2>
+<p>Zwei Fragen ordnen jede Finanzierung: Woher kommt das Geld (von außen oder aus dem Unternehmen)? Und wem gehört es danach (Eigentümern oder Gläubigern)? Tipp auf ein Feld.</p>
+<div class="seg" data-g="f" data-d="ae"><button data-v="ae">Außen + Eigen</button><button data-v="af">Außen + Fremd</button><button data-v="ie">Innen + Eigen</button><button data-v="if">Innen + Fremd</button></div>
+<svg id="mx" viewBox="0 0 640 250" role="img" aria-label="Matrix der Finanzierungsarten"></svg>
+<div class="box" id="mt"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Einlagen je Rechtsform</h2>
+<div class="scroll"><table><thead><tr><th>Rechtsform</th><th>Wie kommt neues Eigenkapital?</th><th>Haken</th></tr></thead><tbody>
+<tr><td>Einzelunternehmen</td><td>Privateinlage des Inhabers</td><td>begrenzt durch sein Privatvermögen</td></tr>
+<tr><td>OHG</td><td>höhere Einlagen oder neue Gesellschafter</td><td>neue Gesellschafter haften voll und reden mit</td></tr>
+<tr><td>KG</td><td>neue Kommanditisten</td><td>attraktiv für Geldgeber: begrenzte Haftung, aber keine Geschäftsführung</td></tr>
+<tr><td>GmbH</td><td>Erhöhung des Stammkapitals, neue Gesellschafter</td><td>notariell, Anteile schwer handelbar</td></tr>
+<tr><td>AG</td><td>Ausgabe junger Aktien (Kapitalerhöhung gegen Einlagen)</td><td>teuer (Bank, Prospekt), Stimmrechte verteilen sich</td></tr>
+</tbody></table></div>
+<p>Dazu kommt Beteiligungskapital von außen: Venture Capital für junge Unternehmen, Private Equity für etablierte, Business Angels als private Investoren. Sie bekommen Anteile und meist Mitspracherechte.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Aktienemission in der Bilanz</h2>
+<p>Der Nennwert jeder neuen Aktie erhöht das gezeichnete Kapital. Was über dem Nennwert bezahlt wird (Agio), kommt in die Kapitalrücklage.</p>
+<div class="law"><b>§ 272 Abs. 2 Nr. 1 HGB (sinngemäß)</b><p>Als Kapitalrücklage ist der Betrag auszuweisen, der bei der Ausgabe von Anteilen über den Nennbetrag hinaus erzielt wird.</p></div>
+<div class="ctl">
+<div><label for="j">junge Aktien (Stück)</label><input type="number" id="j" value="2000000" step="100000"></div>
+<div><label for="n">Nennwert (€)</label><input type="number" id="n" value="5" step="1"></div>
+<div><label for="k">Ausgabekurs (€)</label><input type="number" id="k" value="32" step="1"></div>
+<div><label for="ek">Emissionskosten (% vom Emissionserlös)</label><input type="number" id="ek" value="3" step="0.5"></div>
+</div>
+<svg id="bi" viewBox="0 0 640 240" role="img" aria-label="Bilanzwirkung der Aktienemission"></svg>
+<ol class="steps" id="st"></ol>
+<div class="warn"><b>Ausgabe unter Nennwert ist verboten:</b> Der Ausgabekurs muss mindestens den Nennwert erreichen (§ 9 Abs. 1 AktG, Verbot der Unterpariemission).</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vor- und Nachteile der Beteiligungsfinanzierung</h2>
+<div class="gl">
+<div><b>kein Zins, keine Tilgung</b>Eigenkapital muss nicht zurückgezahlt werden, Dividenden nur, wenn Gewinn da ist. Gut für die Liquidität.</div>
+<div><b>Eigenkapitalquote steigt</b>Das verbessert die Kreditwürdigkeit.</div>
+<div><b>Haftungskapital</b>Puffer für Verluste.</div>
+<div><b>Mitsprache wird geteilt</b>Neue Eigentümer wollen mitreden und am Gewinn beteiligt werden.</div>
+<div><b>teuer</b>Eigenkapitalgeber tragen mehr Risiko und erwarten mehr Rendite als ein Kreditgeber. Emissionskosten kommen dazu.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Beteiligungsfinanzierung ist Außenfinanzierung mit Eigenkapital. Bei der AG: Nennwert ins gezeichnete Kapital, Agio in die Kapitalrücklage.</div>
+<div class="abi"><b>Im Abi:</b> Block Eigenfinanzierung, 5 Teilaufgaben, etwa 2017-18 A 4 „externe Eigenfinanzierung“ oder 2019-20 Nachprüfung A 4 „Eigen- und Fremdfinanzierung der AG“. Meist zusammen mit Kapitalerhöhung oder Vergleich mit einem Kredit.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val}=L;
+const M={ae:['Beteiligungsfinanzierung','Eigentümer legen Geld ein oder neue Eigentümer kommen dazu: Privateinlage, neue Gesellschafter, Aktienemission.'],af:['Kreditfinanzierung','Geld von Gläubigern: Darlehen, Lieferantenkredit, Anleihe, Kontokorrent. Muss mit Zinsen zurückgezahlt werden.'],ie:['Selbstfinanzierung','Gewinne bleiben im Unternehmen (Thesaurierung), offen als Rücklage oder still durch Unterbewertung. Eigene Lernseite.'],if:['Finanzierung aus Rückstellungen','Geld für spätere Verpflichtungen, etwa Pensionen, wird als Aufwand verbucht, fließt aber erst Jahre später ab. Bis dahin arbeitet es im Unternehmen.']};
+function render(){
+const f=L.state.f;const cell=(k,x,y,t)=>`<rect x="${x}" y="${y}" width="250" height="90" rx="12" fill="${f===k?'var(--em)':'var(--card)'}" stroke="var(--line)"/><text x="${x+125}" y="${y+52}" text-anchor="middle" font-size="15" font-weight="800" fill="${f===k?'#04140d':'var(--ink)'}">${t}</text>`;
+let s=`<text x="235" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">Eigenkapital</text><text x="495" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">Fremdkapital</text><text x="40" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">außen</text><text x="40" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mut)">innen</text>`;
+s+=cell('ae',110,40,'Beteiligungsfinanzierung')+cell('af',370,40,'Kreditfinanzierung')+cell('ie',110,145,'Selbstfinanzierung')+cell('if',370,145,'Rückstellungen');
+s+=`<text x="320" y="248" text-anchor="middle" font-size="11" fill="var(--mut)">Finanzierung aus Abschreibungen und Vermögensumschichtung: innen, keine Zuordnung zu EK oder FK</text>`;
+$('mx').innerHTML=s;$('mt').innerHTML=`<h3>${M[f][0]}</h3><p>${M[f][1]}</p>`;
+const j=val('j'),n=val('n'),k=Math.max(val('k'),n),ek=val('ek')/100,er=j*k,gz=j*n,agio=j*(k-n),kost=er*ek,netto=er-kost;
+const mx=Math.max(er,1),H=L.scale(0,mx,0,170);
+let b=`<text x="150" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Aktiva (Zugang)</text><text x="470" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Passiva (Zugang)</text>`;
+b+=`<rect x="70" y="${200-H(netto)}" width="160" height="${H(netto)}" rx="8" fill="var(--em)"/><text x="150" y="${200-H(netto)/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">Bank ${num(netto/1e6,2)} Mio.</text>`;
+b+=`<rect x="390" y="${200-H(gz)}" width="160" height="${H(gz)}" rx="8" fill="var(--pk)"/><text x="470" y="${200-H(gz)/2+5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pkt)">gez. Kapital ${num(gz/1e6,2)}</text>`;
+b+=`<rect x="390" y="${200-H(gz)-H(agio)}" width="160" height="${H(agio)}" rx="8" fill="var(--yel)" opacity=".8"/><text x="470" y="${200-H(gz)-H(agio)/2+5}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Kapitalrücklage ${num(agio/1e6,2)}</text>`;
+b+=`<text x="320" y="228" text-anchor="middle" font-size="11" fill="var(--mut)">Emissionskosten ${num(kost/1e6,2)} Mio. € sind Aufwand und mindern über den Gewinn das Eigenkapital.</text>`;
+$('bi').innerHTML=b;
+$('st').innerHTML=[`<b>Emissionserlös</b>${num(j,0)} · ${eur(k)} = ${eur(er,0)}`,`<b>gezeichnetes Kapital</b>${num(j,0)} · ${eur(n)} = ${eur(gz,0)}`,`<b>Agio in die Kapitalrücklage</b>${num(j,0)} · (${num(k,2)} − ${num(n,2)}) = ${eur(agio,0)}`,`<b>Emissionskosten</b>${eur(er,0)} · ${num(ek*100,1)} % = ${eur(kost,0)}`,`<b>Mittelzufluss netto</b>${eur(netto,0)}`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>

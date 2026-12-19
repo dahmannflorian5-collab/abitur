@@ -1,0 +1,71 @@
+<!--lead:Selbstfinanzierung heißt: Das Unternehmen behält Gewinn ein, statt ihn auszuschütten. Offen sieht man das in der Bilanz als Rücklage, still versteckt es sich in niedrig bewerteten Vermögensteilen. Hier rechnest du den Selbstfinanzierungsgrad aus der Formelsammlung und siehst, wie stille Reserven entstehen.-->
+<!--tags:Formelsammlung S. 4|Eigenfinanzierung-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Thesaurierung</b>Gewinn wird nicht ausgeschüttet, sondern einbehalten.</div>
+<div><b>offene Selbstfinanzierung</b>In der Bilanz sichtbar. AG und GmbH: Einstellung in Gewinnrücklagen oder Gewinnvortrag. Personengesellschaften: Gewinnanteil minus Entnahmen erhöht die Kapitalkonten.</div>
+<div><b>stille Selbstfinanzierung</b>Nicht sichtbar. Entsteht durch stille Reserven: Vermögen ist in der Bilanz niedriger bewertet als es wert ist, oder Schulden höher.</div>
+<div><b>stille Reserven</b>Unterschied zwischen tatsächlichem Wert und Buchwert, etwa ein Grundstück, das seit 1990 mit den damaligen Anschaffungskosten in der Bilanz steht.</div>
+<div><b>Gewinnrücklagen</b>Gesetzliche Rücklage, satzungsmäßige Rücklagen, andere Gewinnrücklagen. Alle stammen aus einbehaltenem Gewinn.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Selbstfinanzierungsgrad</h2>
+<div class="f">Selbstfinanzierungsgrad in % = <span class="frac"><span>Gewinnrücklagen + Gewinnvortrag</span><span>gezeichnetes Kapital</span></span> · 100<small>Formelsammlung S. 4. Zeigt, wie viel Eigenkapital ein Unternehmen über die Jahre aus eigener Kraft angesammelt hat, im Verhältnis zum eingezahlten Kapital.</small></div>
+<div class="ctl">
+<div><label for="gk">gezeichnetes Kapital (€)</label><input type="number" id="gk" value="40000000" step="1000000"></div>
+<div><label for="gl">gesetzliche Rücklage (€)</label><input type="number" id="gl" value="3000000" step="100000"></div>
+<div><label for="ag">andere Gewinnrücklagen (€)</label><input type="number" id="ag" value="21000000" step="500000"></div>
+<div><label for="gv">Gewinnvortrag (€)</label><input type="number" id="gv" value="400000" step="50000"></div>
+<div><label for="kr">Kapitalrücklage (€)</label><input type="number" id="kr" value="12000000" step="500000"></div>
+</div>
+<svg id="ek" viewBox="0 0 640 120" role="img" aria-label="Zusammensetzung des Eigenkapitals"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Kapitalrücklage zählt nicht:</b> Sie stammt aus dem Agio bei der Aktienausgabe, also von außen. Im Zähler stehen nur Gewinnrücklagen und Gewinnvortrag.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wie stille Reserven entstehen</h2>
+<p>Das HGB erlaubt nicht, Vermögen über den Anschaffungskosten anzusetzen (Anschaffungskostenprinzip, § 253 Abs. 1 HGB). Steigt der Wert eines Grundstücks, steht es trotzdem mit dem alten Preis in der Bilanz. Die Differenz ist eine stille Reserve: Gewinn, der noch nicht ausgewiesen, nicht versteuert und nicht ausgeschüttet ist.</p>
+<div class="ctl"><div><label for="ak">Anschaffungskosten Grundstück (€)</label><input type="number" id="ak" value="800000" step="50000"></div><div><label for="mw">heutiger Marktwert (€)</label><input type="range" id="mw" min="400000" max="3000000" step="50000" value="1900000"></div></div>
+<svg id="sr" viewBox="0 0 640 150" role="img" aria-label="Stille Reserve beim Grundstück"></svg>
+<div class="merk" id="srt"></div>
+<p>Weitere Wege: hohe Abschreibungen (Maschine ist mehr wert als ihr Buchwert), vorsichtig bewertete Vorräte, hohe Rückstellungen. Aufgelöst werden stille Reserven, wenn der Gegenstand verkauft wird. Dann entsteht ein Gewinn.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Beurteilung</h2>
+<div class="gl">
+<div><b>unabhängig</b>Keine Bank fragen, keine neuen Eigentümer, keine Zinsen, keine Tilgung.</div>
+<div><b>stärkt die Eigenkapitalquote</b>und damit die Kreditwürdigkeit.</div>
+<div><b>setzt Gewinn voraus</b>In Verlustjahren gibt es nichts einzubehalten.</div>
+<div><b>Konflikt mit Aktionären</b>Wer Dividende will, findet hohe Rücklagen weniger gut.</div>
+<div><b>Gefahr der Fehlinvestition</b>Weil das Geld „nichts kostet“, wird es manchmal weniger sorgfältig angelegt als ein Kredit.</div>
+<div><b>stille Reserven verschleiern</b>Die Bilanz zeigt die Lage schlechter, als sie ist. Gläubiger und Aktionäre sehen das nicht.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Offene Selbstfinanzierung: Gewinnrücklagen und Gewinnvortrag, sichtbar. Stille Selbstfinanzierung: stille Reserven, unsichtbar. Selbstfinanzierungsgrad = (Gewinnrücklagen + Gewinnvortrag) ÷ gezeichnetes Kapital · 100.</div>
+<div class="abi"><b>Im Abi:</b> 2019-20 B 1.4.2: „Ermitteln Sie die Höhe der offenen Selbstfinanzierung der KG. Erklären Sie, warum die KG als Personengesellschaft keine Gewinnrücklagen wie eine Kapitalgesellschaft bildet.“ Bei der KG ist die offene Selbstfinanzierung: Gewinn minus Entnahmen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val,pct}=L;
+function render(){
+const gk=val('gk'),gl=val('gl'),ag=val('ag'),gv=val('gv'),kr=val('kr'),tot=gk+gl+ag+gv+kr,sg=gk?(gl+ag+gv)/gk*100:0;
+const parts=[['gez. Kapital',gk,'var(--pk)'],['Kapitalrücklage',kr,'var(--card)'],['ges. Rücklage',gl,'var(--em)'],['andere GRL',ag,'var(--em)'],['Gewinnvortrag',gv,'var(--emd)']];
+let x=20,s='';parts.forEach(p=>{const w=p[1]/(tot||1)*600;s+=`<rect x="${x}" y="30" width="${Math.max(0,w-2)}" height="40" rx="6" fill="${p[2]}" stroke="var(--line)"/>`;if(w>70)s+=`<text x="${x+w/2}" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${p[0]}</text>`;x+=w});
+s+=`<text x="20" y="20" font-size="12" fill="var(--mut)">Eigenkapital ${num(tot/1e6,1)} Mio. €; grün = aus einbehaltenen Gewinnen</text>`;
+$('ek').innerHTML=s;
+$('o').innerHTML=`<div><small>Zähler: Gewinnrücklagen + Gewinnvortrag</small><b>${eur(gl+ag+gv,0)}</b></div><div class="hi"><small>Selbstfinanzierungsgrad</small><b>${pct(sg)}</b></div>`;
+const ak=val('ak'),mw=+$('mw').value,S=560/Math.max(ak,mw,1);
+let r=`<rect x="20" y="30" width="${ak*S}" height="36" rx="8" fill="var(--pk)"/><text x="26" y="22" font-size="12" font-weight="700" fill="var(--pkt)">Buchwert in der Bilanz ${num(ak,0)} €</text>`;
+r+=`<rect x="20" y="96" width="${mw*S}" height="36" rx="8" fill="var(--card)" stroke="var(--line)"/><rect x="${20+ak*S}" y="96" width="${Math.max(0,(mw-ak)*S)}" height="36" rx="8" fill="var(--em)"/><text x="26" y="88" font-size="12" font-weight="700" fill="var(--ink)">tatsächlicher Wert ${num(mw,0)} €</text>`;
+$('sr').innerHTML=r;
+$('srt').innerHTML=`<p>${mw>ak?`Stille Reserve: ${eur(mw-ak,0)}. So viel Eigenkapital steckt im Unternehmen, ohne in der Bilanz zu stehen.`:'Der Wert liegt unter den Anschaffungskosten. Dann muss abgeschrieben werden (Niederstwertprinzip), eine stille Reserve gibt es nicht.'}</p>`;
+}
+L.init(render);
+}
+</script>

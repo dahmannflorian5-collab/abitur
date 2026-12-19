@@ -1,0 +1,53 @@
+<!--lead:Kann mehr Schulden die Rendite der Eigentümer erhöhen? Ja, solange das Unternehmen mit dem geliehenen Geld mehr verdient, als es an Zinsen zahlt. Das ist der Leverage-Effekt, eine Hebelwirkung, die in beide Richtungen funktioniert. Die Formel steht nicht in der Formelsammlung, du musst sie auswendig können.-->
+<!--tags:auswendig|Bilanzanalyse-->
+
+<section class="band"><div class="in">
+<h2>Die Idee mit einem Beispiel</h2>
+<p>Ein Projekt braucht 1 Mio. € und bringt 10 % Rendite, also 100.000 € vor Zinsen. Finanzierst du alles selbst, verdienst du 10 % auf dein Geld. Leihst du 600.000 € zu 5 %, zahlst du 30.000 € Zinsen. Es bleiben 70.000 € auf deine 400.000 €: 17,5 %. Die Differenz zwischen 10 % Rendite und 5 % Zins hebelt deine Rendite nach oben.</p>
+<div class="f">EK-Rentabilität = GK-Rentabilität + (GK-Rentabilität − FK-Zinssatz) · <span class="frac"><span>FK</span><span>EK</span></span><small>Auswendig lernen. GK-Rentabilität hier vor Zinsen: (Gewinn + FK-Zinsen) ÷ GK. FK ÷ EK ist der Verschuldungsgrad als Dezimalzahl.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Hebel zum Ausprobieren</h2>
+<div class="ctl">
+<div><label for="r">GK-Rentabilität (%)</label><input type="range" id="r" min="-4" max="16" step="0.5" value="10"></div>
+<div><label for="i">FK-Zinssatz (%)</label><input type="range" id="i" min="1" max="12" step="0.5" value="5"></div>
+<div><label for="v">Verschuldungsgrad FK ÷ EK</label><input type="range" id="v" min="0" max="5" step="0.1" value="1.5"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 300" role="img" aria-label="EK-Rentabilität in Abhängigkeit vom Verschuldungsgrad"></svg>
+<ol class="steps" id="st"></ol>
+<div class="merk" id="mt"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Chance und Risiko</h2>
+<div class="gl">
+<div><b>positiver Leverage-Effekt</b>GK-Rentabilität über dem FK-Zins: Jeder zusätzliche Euro Fremdkapital erhöht die EK-Rentabilität.</div>
+<div><b>negativer Leverage-Effekt</b>GK-Rentabilität unter dem FK-Zins: Das Fremdkapital kostet mehr, als es bringt. Je höher die Verschuldung, desto stärker sinkt die EK-Rentabilität, bis ins Minus.</div>
+<div><b>Risiko steigender Zinsen</b>Bei variablen Krediten oder Anschlussfinanzierung kann der Zins steigen. 2022 und 2023 haben viele Unternehmen das gemerkt.</div>
+<div><b>Risiko schwankender Rendite</b>In einer Krise sinkt die GK-Rentabilität, die Zinsen bleiben. Hoch verschuldete Unternehmen trifft das doppelt.</div>
+<div><b>Kreditwürdigkeit sinkt</b>Mit jedem Euro Fremdkapital fällt die EK-Quote. Banken verlangen dann höhere Zinsen, und der Effekt wird kleiner.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Mehr Fremdkapital lohnt sich nur, solange die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt. Der Hebel verstärkt Gewinne und Verluste der Eigentümer gleichermaßen.</div>
+<div class="abi"><b>Im Abi:</b> Typisch nach den Rentabilitätskennzahlen: Leverage-Effekt erklären, mit den Zahlen des Falls nachweisen und beurteilen, ob eine geplante Fremdfinanzierung sinnvoll ist.</div>
+</div></section>
+
+<script>
+{
+const {$,num,pct}=L;
+function render(){
+const r=+$('r').value,i=+$('i').value,v=+$('v').value,e=x=>r+(r-i)*x,ekr=e(v);
+const ys=[e(0),e(5),0],lo=Math.min(...ys,-5),hi=Math.max(...ys,20),X=L.scale(0,5,60,620),Y=L.scale(lo,hi,260,20);
+let s='';for(let k=Math.ceil(lo/5)*5;k<=hi;k+=5)s+=`<line x1="60" x2="620" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="54" y="${Y(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${k} %</text>`;
+for(let k=0;k<=5;k++)s+=`<text x="${X(k)}" y="278" text-anchor="middle" font-size="11" fill="var(--mut)">${k}</text>`;
+s+=`<text x="620" y="294" text-anchor="end" font-size="11" fill="var(--mut)">Verschuldungsgrad FK ÷ EK</text><line x1="60" x2="620" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/>`;
+s+=`<line x1="60" x2="620" y1="${Y(i)}" y2="${Y(i)}" stroke="var(--red)" stroke-dasharray="6 4" stroke-width="2"/><text x="616" y="${Y(i)-6}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">FK-Zins ${num(i,1)} %</text>`;
+s+=`<line x1="60" x2="620" y1="${Y(r)}" y2="${Y(r)}" stroke="var(--yel)" stroke-dasharray="3 3" stroke-width="2"/><text x="616" y="${Y(r)+(Math.abs(r-i)<2&&r<i?16:-6)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--yel)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">GK-Rentabilität ${num(r,1)} %</text>`;
+s+=`<line x1="${X(0)}" y1="${Y(e(0))}" x2="${X(5)}" y2="${Y(e(5))}" stroke="${r>=i?'var(--em)':'var(--pkt)'}" stroke-width="4"/><circle cx="${X(v)}" cy="${Y(ekr)}" r="7" fill="${r>=i?'var(--em)':'var(--pkt)'}" stroke="var(--bg)" stroke-width="2"/><text x="${X(v)+10}" y="${Y(ekr)+(r>=i?-10:18)}" font-size="13" font-weight="800" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">EK-Rentabilität ${num(ekr,1)} %</text>`;
+$('ch').innerHTML=s;
+$('st').innerHTML=[`<b>Abstand</b>${num(r,1)} % − ${num(i,1)} % = ${num(r-i,1)} Prozentpunkte`,`<b>Hebel</b>${num(r-i,1)} · ${num(v,1)} = ${num((r-i)*v,2)} Prozentpunkte`,`<b>EK-Rentabilität</b>${num(r,1)} + ${num((r-i)*v,2)} = <b>${pct(ekr)}</b>`].map(x=>`<li>${x}</li>`).join('');
+$('mt').innerHTML=`<p>${r>i?'Positiver Leverage-Effekt: Die Linie steigt. Mehr Fremdkapital erhöht die Rendite der Eigentümer.':r<i?'Negativer Leverage-Effekt: Die Linie fällt. Jeder zusätzliche Euro Fremdkapital drückt die Rendite der Eigentümer.':'Rentabilität und Zins gleich: Die Verschuldung ändert die EK-Rentabilität nicht.'} Stell die GK-Rentabilität mal unter den Zins und schieb dann den Verschuldungsgrad hoch.</p>`;
+}
+L.init(render);
+}
+</script>

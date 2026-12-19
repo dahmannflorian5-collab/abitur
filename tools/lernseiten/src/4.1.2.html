@@ -1,0 +1,43 @@
+<!--lead:Wer eine Aktie kauft, wird Miteigentümer und bekommt Rechte: mitbestimmen, Gewinn bekommen, neue Aktien zuerst kaufen dürfen, Fragen stellen. Hier stehen die Rechte mit den Paragrafen dazu, und du siehst, ab welchem Anteil ein Aktionär wirklich Macht hat.-->
+<!--tags:Aktiengesellschaft|AktG-->
+
+<section class="band"><div class="in">
+<h2>Zwei Gruppen von Rechten</h2>
+<div class="seg" data-g="r" data-d="v"><button data-v="v">Vermögensrechte</button><button data-v="w">Verwaltungsrechte</button></div>
+<div id="rl"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wie viel Macht hat ein Aktionär?</h2>
+<p>In der Hauptversammlung zählt nicht jeder Kopf, sondern jede Aktie. Viele Beschlüsse brauchen die einfache Mehrheit der abgegebenen Stimmen, wichtige (Satzungsänderung, Kapitalerhöhung) eine Mehrheit von drei Vierteln des vertretenen Grundkapitals. Schieb den Anteil.</p>
+<div class="ctl"><div><label for="a">Anteil am Grundkapital (%)</label><input type="range" id="a" min="0" max="100" step="0.5" value="26"></div><div><label for="pr">Präsenz in der Hauptversammlung (%)</label><input type="range" id="pr" min="20" max="100" step="1" value="60"></div></div>
+<svg id="mk" viewBox="0 0 640 150" role="img" aria-label="Stimmanteil und Schwellen"></svg>
+<div class="merk" id="mt"></div>
+<p class="note">Schwellen: mehr als 25 % Sperrminorität (blockiert Dreiviertelbeschlüsse), mehr als 50 % einfache Mehrheit, mindestens 75 % qualifizierte Mehrheit, mindestens 95 % kann die übrigen Aktionäre gegen Abfindung hinausdrängen (Squeeze-out, § 327a AktG).</p>
+<div class="warn"><b>Präsenz macht den Unterschied:</b> Bei vielen AGs kommen nur rund die Hälfte bis zwei Drittel des Kapitals zur Hauptversammlung. Wer 30 % hält, hat dann unter den Anwesenden schon fast die Hälfte der Stimmen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vorzugsaktie: Geld statt Stimme</h2>
+<p>Vorzugsaktien haben meist kein Stimmrecht, dafür einen Vorzug bei der Dividende (§ 139 AktG). Für die AG ist das praktisch: Sie bekommt Kapital, ohne dass sich die Machtverhältnisse ändern. Mehr dazu auf der Lernseite Aktienarten.</p>
+<div class="merk"><b>Merksatz:</b> Vermögensrechte: Dividende, Bezugsrecht, Anteil am Liquidationserlös. Verwaltungsrechte: Teilnahme, Stimmrecht, Auskunft, Anfechtung. Ab 25 % plus eine Aktie kann man wichtige Beschlüsse blockieren.</div>
+<div class="abi"><b>Im Abi:</b> Kommt mit der Aktie als Finanzierungsinstrument (2018-19 A 4 Namensaktien) und bei der Kapitalerhöhung, wo das Bezugsrecht die Altaktionäre schützt.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const R={v:[['Dividende, § 58 Abs. 4 Satz 1 AktG','Die Aktionäre haben Anspruch auf den Bilanzgewinn, soweit er nicht nach Gesetz oder Satzung, durch Hauptversammlungsbeschluß nach Absatz 3 oder als zusätzlicher Aufwand auf Grund des Gewinnverwendungsbeschlusses von der Verteilung unter die Aktionäre ausgeschlossen ist.','Einen festen Anspruch auf Dividende gibt es also nicht: Die Hauptversammlung kann Gewinn auch vortragen oder in Rücklagen stecken.'],['Bezugsrecht, § 186 Abs. 1 Satz 1 AktG','Jedem Aktionär muß auf sein Verlangen ein seinem Anteil an dem bisherigen Grundkapital entsprechender Teil der neuen Aktien zugeteilt werden.','Schützt vor Verwässerung von Stimmanteil und Vermögen. Wer nicht mitzieht, kann das Bezugsrecht verkaufen.'],['Anteil am Liquidationserlös (§ 271 AktG, sinngemäß)','Wird die AG aufgelöst, bekommt jeder Aktionär seinen Anteil an dem, was nach Begleichung aller Schulden übrig bleibt.','Als Eigentümer kommt er erst ganz zum Schluss dran.']],w:[['Stimmrecht, § 12 Abs. 1 Satz 1 AktG','Jede Aktie gewährt das Stimmrecht.','Ausnahme: Vorzugsaktien ohne Stimmrecht.'],['Teilnahme, § 118 Abs. 1 Satz 1 AktG','Die Aktionäre üben ihre Rechte in den Angelegenheiten der Gesellschaft in der Hauptversammlung aus, soweit das Gesetz nichts anderes bestimmt.','Auch virtuell möglich, wenn die Satzung es vorsieht.'],['Auskunftsrecht, § 131 Abs. 1 Satz 1 AktG','Jedem Aktionär ist auf Verlangen in der Hauptversammlung vom Vorstand Auskunft über Angelegenheiten der Gesellschaft zu geben, soweit sie zur sachgemäßen Beurteilung des Gegenstands der Tagesordnung erforderlich ist.','Nur in der Hauptversammlung und nur zu Themen der Tagesordnung.'],['Anfechtung (§ 243 AktG, sinngemäß)','Aktionäre können Beschlüsse der Hauptversammlung vor Gericht anfechten, wenn sie gegen Gesetz oder Satzung verstoßen.','Schutz von Minderheiten.']]};
+function render(){
+$('rl').innerHTML=R[L.state.r].map(l=>`<div class="law"><b>${l[0]}</b><p>${l[1]}</p><small>${l[2]}</small></div>`).join('');
+const a=+$('a').value,pr=Math.max(a,+$('pr').value),sh=pr>0?a/pr*100:0,X=L.scale(0,100,20,620);
+let s=`<rect x="20" y="40" width="600" height="34" rx="10" fill="var(--card)" stroke="var(--line)"/><rect x="20" y="40" width="${X(sh)-20}" height="34" rx="10" fill="var(--em)"/>`;
+[[25,'25 %'],[50,'50 %'],[75,'75 %'],[95,'95 %']].forEach(([v,l])=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="32" y2="82" stroke="var(--pkt)" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(v)}" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--pkt)">${l}</text>`);
+s+=`<text x="20" y="104" font-size="13" font-weight="700" fill="var(--ink)">Stimmanteil in der HV: ${num(sh,1)} % (${num(a,1)} % des Kapitals bei ${num(pr,0)} % Präsenz)</text>`;
+$('mk').innerHTML=s;
+const t=sh>=95?'Du hast fast alles. Am Grundkapital gemessen ist ein Squeeze-out ab 95 % möglich.':sh>=75?'Qualifizierte Mehrheit unter den Anwesenden: Du kannst allein die Satzung ändern oder eine Kapitalerhöhung beschließen.':sh>50?'Einfache Mehrheit: Du bestimmst die Wahl der Aufsichtsräte der Aktionärsseite und die Gewinnverwendung.':sh>25?'Sperrminorität: Du kannst Dreiviertelbeschlüsse wie Satzungsänderungen blockieren.':'Unter 25 %: Du kannst mitreden, Fragen stellen und abstimmen, aber nichts allein verhindern.';
+$('mt').innerHTML=`<p>${t}</p>`;
+}
+L.init(render);
+}
+</script>

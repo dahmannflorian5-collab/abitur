@@ -1,0 +1,51 @@
+<!--lead:Welche Rechtsform passt? Das hängt davon ab, was den Gründern wichtig ist: wenig Risiko, viel Kapital, alleine bestimmen oder wenig Aufwand. Hier gewichtest du die Kriterien selbst und siehst, wie sich die Empfehlung verschiebt.-->
+<!--tags:Rechtsformen|Entscheidung-->
+
+<section class="band"><div class="in">
+<h2>Die Kriterien</h2>
+<div class="gl">
+<div><b>Haftung</b>Wer haftet womit? Unbeschränkt bis ins Privatvermögen oder nur mit der Einlage?</div>
+<div><b>Kapitalbeschaffung</b>Wie leicht kommt man an Eigenkapital (neue Gesellschafter, Börse) und Kredite?</div>
+<div><b>Leitungsbefugnis</b>Wie viel kann der Gründer selbst entscheiden, ohne andere zu fragen?</div>
+<div><b>Gewinnverteilung</b>Wie viel vom Gewinn bleibt beim Gründer?</div>
+<div><b>Gründungsaufwand und Kosten</b>Notar, Mindestkapital, Prüfung, Publizitätspflichten.</div>
+<div><b>Kreditwürdigkeit</b>Bei Personengesellschaften zählt das Privatvermögen der Vollhafter mit. Das kann die Kreditwürdigkeit erhöhen.</div>
+<div><b>Steuern</b>Personengesellschaften: Gewinn wird bei den Gesellschaftern mit Einkommensteuer besteuert. Kapitalgesellschaften zahlen Körperschaftsteuer, Ausschüttungen werden beim Gesellschafter noch einmal besteuert.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Nutzwertanalyse zum Ausprobieren</h2>
+<p>Wie wichtig ist dir welches Kriterium (0 bis 5)? Die Punkte je Rechtsform (1 schlecht bis 5 gut) sind typische Lehrbuch-Einschätzungen, keine festen Werte. Im Abi begründest du die Punkte selbst aus dem Fall.</p>
+<div class="ctl" id="wts"></div>
+<svg id="nw" viewBox="0 0 640 250" role="img" aria-label="Nutzwerte der Rechtsformen"></svg>
+<div class="scroll"><table id="pt"></table></div>
+<div class="merk" id="nt"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Mischformen: das Beste aus beiden Welten</h2>
+<p>Die GmbH &amp; Co. KG ist eine KG, deren Komplementär keine Person, sondern eine GmbH ist. Die GmbH haftet zwar unbeschränkt, aber selbst nur mit ihrem Vermögen. So haftet am Ende kein Mensch persönlich, und trotzdem gelten die flexiblen Regeln der KG. Ähnlich funktioniert die GmbH &amp; Co. KGaA bei großen Familienunternehmen.</p>
+<div class="warn"><b>Begründen statt aufzählen:</b> Im Abi bringt die Empfehlung allein kaum Punkte. Bezieh jedes Argument auf den Fall: „Da die Gründerin 2 Mio. € Kapital braucht, aber nur 200.000 € selbst hat …“</div>
+<div class="merk"><b>Merksatz:</b> Viel Risiko und wenig Kapitalbedarf: Einzelunternehmen oder OHG. Kapital von Geldgebern ohne Mitsprache: KG. Haftung begrenzen: GmbH. Sehr hoher Kapitalbedarf über die Börse: AG.</div>
+<div class="abi"><b>Im Abi:</b> Fast jede Rechtsform-Aufgabe endet mit einer Empfehlung: Umwandlung beurteilen, Rechtsform für eine Gründung vorschlagen, Vor- und Nachteile abwägen.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const K=[['Haftungsrisiko gering','h',5],['viel Kapital beschaffbar','k',3],['allein bestimmen','l',3],['geringer Gründungsaufwand','a',2],['Gewinn bleibt beim Gründer','g',2]];
+const R=[['e. K.',{h:1,k:1,l:5,a:5,g:5}],['OHG',{h:1,k:2,l:3,a:4,g:3}],['KG',{h:2,k:3,l:4,a:4,g:3}],['GmbH',{h:5,k:3,l:4,a:3,g:3}],['AG',{h:5,k:5,l:1,a:1,g:2}]];
+$("wts").innerHTML=K.map(k=>`<div><label for="w${k[1]}">${k[0]}</label><input type="range" id="w${k[1]}" min="0" max="5" value="${k[2]}"></div>`).join('');
+function render(){
+const W={};K.forEach(k=>W[k[1]]=+$('w'+k[1]).value);const sw=Object.values(W).reduce((a,b)=>a+b,0)||1;
+const S=R.map(r=>({n:r[0],v:K.reduce((s,k)=>s+W[k[1]]*r[1][k[1]],0)}));const mx=Math.max(...S.map(x=>x.v));
+let s='';S.forEach((x,i)=>{const y=14+i*46,w=x.v/(sw*5)*460;s+=`<text x="10" y="${y+24}" font-size="14" font-weight="700" fill="var(--ink)">${x.n}</text><rect x="70" y="${y+4}" width="${Math.max(2,w)}" height="30" rx="7" fill="${x.v===mx?'var(--em)':'var(--pk)'}"/><text x="${78+w}" y="${y+24}" font-size="13" font-weight="700" fill="var(--ink)">${num(x.v,0)} von ${sw*5}</text>`});
+$('nw').innerHTML=s;
+$('pt').innerHTML=`<thead><tr><th>Kriterium (Gewicht)</th>${R.map(r=>`<th class="r">${r[0]}</th>`).join('')}</tr></thead><tbody>`+K.map(k=>`<tr><td>${k[0]} (${W[k[1]]})</td>${R.map(r=>`<td class="r">${r[1][k[1]]}</td>`).join('')}</tr>`).join('')+'</tbody>';
+const best=S.filter(x=>x.v===mx).map(x=>x.n).join(' und ');
+$('nt').innerHTML=`<p>Mit deiner Gewichtung liegt vorn: <b>${best}</b>. Rechnung: Gewicht mal Punkte, über alle Kriterien summiert. Probier aus: Haftung auf 0 und Alleinbestimmen auf 5, dann gewinnt das Einzelunternehmen.</p>`;
+}
+L.init(render);
+}
+</script>

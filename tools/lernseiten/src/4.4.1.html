@@ -1,0 +1,65 @@
+<!--lead:Kapitalstruktur heißt: Wie viel vom Kapital gehört den Eigentümern, wie viel ist geliehen, und ist das langfristige Vermögen auch langfristig finanziert? Hier rechnest du die fünf Kennzahlen aus der Formelsammlung und siehst an den Balken, was sie bedeuten.-->
+<!--tags:Formelsammlung S. 2|Bilanzanalyse-->
+
+<section class="band"><div class="in">
+<h2>Die Bilanz als Grundlage</h2>
+<div class="ctl">
+<div><label for="av">Anlagevermögen (€)</label><input type="number" id="av" value="1650000" step="50000"></div>
+<div><label for="uv">Umlaufvermögen (€)</label><input type="number" id="uv" value="850000" step="50000"></div>
+<div><label for="ek">Eigenkapital (€)</label><input type="number" id="ek" value="1000000" step="50000"></div>
+<div><label for="lf">langfristiges Fremdkapital (€)</label><input type="number" id="lf" value="900000" step="50000"></div>
+</div>
+<p class="note">Das kurzfristige Fremdkapital ergibt sich als Rest. Beispielzahlen wie auf der Lernseite Bilanz.</p>
+<svg id="bb" viewBox="0 0 640 300" role="img" aria-label="Vermögen und Kapital gegenübergestellt"></svg>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vertikal: Wem gehört das Kapital?</h2>
+<div class="f">Eigenkapitalquote in % = <span class="frac"><span>EK</span><span>Gesamtkapital</span></span> · 100 &nbsp;&nbsp; Fremdkapitalquote in % = <span class="frac"><span>FK</span><span>Gesamtkapital</span></span> · 100<small>Formelsammlung S. 2. Beide zusammen ergeben 100 %.</small></div>
+<div class="f">Verschuldungsgrad in % = <span class="frac"><span>Fremdkapital</span><span>Eigenkapital</span></span> · 100<small>Formelsammlung S. 2. 150 % heißt: Auf jeden Euro Eigenkapital kommen 1,50 € Schulden.</small></div>
+<div class="out" id="v"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Horizontal: Passt die Finanzierung zum Vermögen?</h2>
+<p>Die Idee heißt Fristenkongruenz: Was lange im Betrieb bleibt (Anlagevermögen), soll mit Geld finanziert sein, das lange zur Verfügung steht. Sonst muss das Unternehmen eine Maschine verkaufen, nur weil ein kurzfristiger Kredit fällig wird.</p>
+<div class="f">Deckungsgrad 1 in % = <span class="frac"><span>EK</span><span>AV</span></span> · 100 &nbsp;&nbsp; Deckungsgrad 2 in % = <span class="frac"><span>EK + langfristiges FK</span><span>AV</span></span> · 100<small>Formelsammlung S. 2.</small></div>
+<div class="out" id="h"></div>
+<div class="merk" id="ht"></div>
+<div class="warn"><b>Vergleichen, nicht nur ausrechnen:</b> Eine Kennzahl allein sagt wenig. Im Abi vergleichst du mit dem Vorjahr, mit der Branche oder mit einer Regel und ziehst daraus einen Schluss für den Fall.</div>
+<div class="warn"><b>Rückstellungen sind Fremdkapital:</b> Pensionsrückstellungen zählen zum langfristigen Fremdkapital, Steuerrückstellungen meist zum kurzfristigen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was eine hohe Eigenkapitalquote bringt und kostet</h2>
+<div class="gl">
+<div><b>Sicherheit</b>Verluste können länger aufgefangen werden, die Insolvenzgefahr sinkt.</div>
+<div><b>Kreditwürdigkeit</b>Banken geben leichter und günstiger Kredit.</div>
+<div><b>Unabhängigkeit</b>Weniger Mitsprache von Gläubigern, weniger feste Zins- und Tilgungslasten.</div>
+<div><b>aber</b>Eigenkapital ist teurer als Fremdkapital, und mit mehr Fremdkapital kann die Eigenkapitalrentabilität steigen (Leverage-Effekt, eigene Lernseite).</div>
+</div>
+<div class="merk"><b>Merksatz:</b> EK-Quote und FK-Quote zeigen die Kapitalstruktur, der Verschuldungsgrad setzt FK ins Verhältnis zu EK. Deckungsgrad 1 und 2 zeigen, ob das Anlagevermögen langfristig finanziert ist. Goldene Bilanzregel: Deckungsgrad 2 über 100 %.</div>
+<div class="abi"><b>Im Abi:</b> Kennzahlen aus einer gegebenen Bilanz berechnen und beurteilen, oft vor einer Finanzierungsentscheidung (2019-20 B 1.5: Branchenvergleich vor einer 80-prozentigen Fremdfinanzierung).</div>
+</div></section>
+
+<script>
+{
+const {$,num,val,pct}=L;
+function render(){
+const av=val('av'),uv=val('uv'),ek=val('ek'),lf=val('lf'),gk=av+uv,kf=gk-ek-lf,fk=gk-ek;
+const H=L.scale(0,Math.max(gk,1),0,250);let s='';
+const blk=(x,y,h,c,t,tc)=>h>0?`<rect x="${x}" y="${y}" width="230" height="${h}" rx="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>${h>18?`<text x="${x+115}" y="${y+h/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${tc}">${t}</text>`:''}`:'';
+s+=blk(60,30,H(av),'var(--pk)','AV '+num(av/1000,0)+' T€','var(--pkt)')+blk(60,30+H(av),H(uv),'var(--card)','UV '+num(uv/1000,0)+' T€','var(--ink)');
+s+=blk(330,30,H(ek),'var(--em)','EK '+num(ek/1000,0)+' T€','#04140d')+blk(330,30+H(ek),H(lf),'var(--yel)','langfr. FK '+num(lf/1000,0)+' T€','var(--ink)')+blk(330,30+H(ek)+H(lf),H(Math.max(0,kf)),'var(--card)','kurzfr. FK '+num(kf/1000,0)+' T€','var(--ink)');
+const yA=30+H(av),yE=30+H(ek),yL=30+H(ek+lf);
+s+=`<line x1="290" x2="330" y1="${yA}" y2="${yA}" stroke="var(--pkt)" stroke-width="2" stroke-dasharray="4 3"/><line x1="296" x2="296" y1="30" y2="${yA}" stroke="var(--pkt)" stroke-width="2"/><text x="296" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--pkt)">AV</text><line x1="560" x2="620" y1="${yA}" y2="${yA}" stroke="var(--pkt)" stroke-width="2" stroke-dasharray="4 3"/>`;
+s+=`<line x1="580" x2="580" y1="30" y2="${yE}" stroke="var(--emd)" stroke-width="4"/><text x="580" y="${yE+15}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--emd)">DG1</text><line x1="608" x2="608" y1="30" y2="${yL}" stroke="var(--yel)" stroke-width="4"/><text x="608" y="${yL+15}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--yel)">DG2</text>`;
+$('bb').innerHTML=s;
+$('v').innerHTML=`<div><small>Eigenkapitalquote</small><b>${pct(ek/gk*100)}</b></div><div><small>Fremdkapitalquote</small><b>${pct(fk/gk*100)}</b></div><div class="hi"><small>Verschuldungsgrad</small><b>${pct(ek?fk/ek*100:0)}</b></div>`;
+const d1=av?ek/av*100:0,d2=av?(ek+lf)/av*100:0;
+$('h').innerHTML=`<div><small>Deckungsgrad 1</small><b>${pct(d1)}</b></div><div class="hi"><small>Deckungsgrad 2</small><b>${pct(d2)}</b></div>`;
+$('ht').innerHTML=`<p>${d1>=100?'Das Anlagevermögen ist komplett mit Eigenkapital finanziert (goldene Bilanzregel im engen Sinn erfüllt).':d2>=100?`Das Anlagevermögen ist nicht ganz mit Eigenkapital, aber mit Eigen- und langfristigem Fremdkapital gedeckt. Die goldene Bilanzregel im weiteren Sinn ist erfüllt, ${num(d2-100,1)} % des AV-Werts finanzieren zusätzlich Umlaufvermögen langfristig.`:`Ein Teil des Anlagevermögens (${pct(100-d2)}) ist kurzfristig finanziert. Werden diese Kredite fällig, kann es eng werden.`} Im Bild: Der grüne Strich (DG1) und der gelbe Strich (DG2) rechts müssen bis zur gestrichelten AV-Linie reichen, damit die jeweilige Regel erfüllt ist.</p>`;
+}
+L.init(render);
+}
+</script>
