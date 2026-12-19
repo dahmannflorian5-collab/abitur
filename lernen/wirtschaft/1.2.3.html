@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Optimale Bestellmenge · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/1">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 1 Beschaffung von Produktionsfaktoren · Materialwirtschaft</div>
+<h1>Optimale Bestellmenge</h1>
+<p class="lead">Bestellt man selten, aber viel, liegt viel Ware teuer im Lager. Bestellt man oft und wenig, zahlt man ständig Bestellkosten. Irgendwo dazwischen ist die Summe am kleinsten: die optimale Bestellmenge. Hier siehst du, warum, und wie du sie mit Tabelle und Andler'scher Formel findest.</p>
+<div><span class="tag fs">Formelsammlung S. 1</span><span class="tag">Beschaffungsplanung</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Jahresbedarf</b>Wie viele Stück das Unternehmen im Jahr verbraucht. Der bleibt gleich, egal wie oft du bestellst.</div>
+<div><b>Bestellmenge</b>Wie viel Stück du pro Bestellung kaufst. Das ist die Größe, die du optimieren willst.</div>
+<div><b>Bestellhäufigkeit</b>Wie oft im Jahr bestellt wird: Jahresbedarf ÷ Bestellmenge.</div>
+<div><b>bestellfixe Kosten</b>Kosten, die bei jeder Bestellung gleich hoch anfallen, egal ob du 10 oder 10.000 Stück bestellst: Angebote einholen, Bestellung schreiben, Wareneingang prüfen, Rechnung buchen. Im Abi oft „Kosten je Bestellung“.</div>
+<div><b>Einstandspreis</b>Was ein Stück dich wirklich kostet, bis es bei dir ist: Listenpreis minus Rabatt und Skonto plus Bezugskosten.</div>
+<div><b>Lagerhaltungskostensatz</b>Wie viel Prozent vom durchschnittlichen Lagerwert das Lagern im Jahr kostet: Zinsen für das gebundene Geld, Miete, Versicherung, Schwund. Oft steht er als „Lagerkostensatz“ oder „Lagerhaltungskostensatz einschließlich Zinsen“ in der Aufgabe.</div>
+<div><b>durchschnittlicher Lagerbestand</b>Bei gleichmäßigem Verbrauch geht der Bestand von der vollen Bestellmenge auf null zurück. Im Schnitt liegt also die halbe Bestellmenge im Lager.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Idee: zwei Kosten ziehen in entgegengesetzte Richtungen</h2>
+<p>Stell dir vor, du brauchst 12.000 Schrauben im Jahr. Bestellst du alle auf einmal, zahlst du nur einmal Bestellkosten. Dafür liegen im Schnitt 6.000 Schrauben bei dir herum, und das Geld dafür steckt im Lager statt auf dem Konto. Bestellst du jeden Tag ein paar, ist das Lager fast leer, aber du zahlst 360-mal die Bestellkosten. Die eine Kostenart sinkt, wenn die Bestellmenge steigt, die andere steigt mit. Gesucht ist die Bestellmenge, bei der die Summe am niedrigsten ist.</p>
+<div class="f">Bestellkosten im Jahr = <span class="frac"><span>Jahresbedarf</span><span>Bestellmenge</span></span> · Kosten je Bestellung<small>Je größer die Bestellmenge, desto seltener bestellst du, desto kleiner dieser Betrag.</small></div>
+<div class="f">Lagerkosten im Jahr = <span class="frac"><span>Bestellmenge</span><span>2</span></span> · Einstandspreis · <span class="frac"><span>Lagerkostensatz</span><span>100</span></span><small>Halbe Bestellmenge = durchschnittlicher Bestand. Mal Preis = durchschnittlicher Lagerwert. Davon fällt der Lagerkostensatz an.</small></div>
+<div class="ctl">
+<div><label for="m">Jahresbedarf (Stück)</label><input type="number" id="m" value="12000" step="500" min="1"></div>
+<div><label for="f">Kosten je Bestellung (€)</label><input type="number" id="f" value="90" step="5" min="0"></div>
+<div><label for="e">Einstandspreis (€/Stück)</label><input type="number" id="e" value="6" step="0.5" min="0.01"></div>
+<div><label for="ls">Lagerkostensatz (%)</label><input type="number" id="ls" value="15" step="1" min="0.1"></div>
+</div>
+<p class="note">Beispielzahlen. Ändere sie und schau, wie sich der Tiefpunkt verschiebt.</p>
+<svg id="chart" viewBox="0 0 640 330" role="img" aria-label="Bestellkosten, Lagerkosten und Gesamtkosten in Abhängigkeit von der Bestellmenge"></svg>
+<div class="merk" id="kurv"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Weg 1: das Tabellenverfahren</h2>
+<p>So steht es in vielen Abi-Aufgaben: Du bekommst mögliche Bestellhäufigkeiten vor und rechnest für jede Zeile beide Kostenarten aus. Die Zeile mit den kleinsten Gesamtkosten gewinnt. Die grüne Zeile ist das Minimum.</p>
+<div class="scroll"><table id="tab" class="stack"></table></div>
+<div class="warn"><b>Durchschnittlicher Lagerwert, nicht Bestellwert:</b> Lagerkosten rechnest du auf die halbe Bestellmenge. Wer mit der ganzen Bestellmenge rechnet, verdoppelt die Lagerkosten und landet bei einer zu kleinen Bestellmenge.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Weg 2: die Andler'sche Formel</h2>
+<p>Statt zu probieren, kann man den Tiefpunkt direkt ausrechnen. Er liegt genau dort, wo Bestellkosten und Lagerkosten gleich hoch sind (im Diagramm der Schnittpunkt der beiden Linien). Setzt man beide gleich und löst nach der Bestellmenge auf, kommt diese Formel heraus:</p>
+<div class="f">optimale Bestellmenge = <span style="font-size:1.4em">√</span><span class="frac"><span>200 · bestellfixe Kosten · Jahresbedarf</span><span>Einstandspreis · Lagerhaltungskostensatz</span></span><small>Formelsammlung S. 1. Die 200 ist kein Zauber: 2 kommt vom halben Lagerbestand, 100 daher, dass der Lagerkostensatz in Prozent eingesetzt wird (15, nicht 0,15).</small></div>
+<ol class="steps" id="and"></ol>
+<div class="warn"><b>Prozent richtig einsetzen:</b> Mit der 200 in der Formel setzt du den Satz als Zahl ein (15). Setzt du 0,15 ein, musst du 2 statt 200 nehmen. Mischen ergibt Unsinn.</div>
+<div class="warn"><b>Wurzel über alles:</b> Erst den ganzen Bruch ausrechnen, dann die Wurzel ziehen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum man in der Praxis trotzdem anders bestellt</h2>
+<p>Die Formel nimmt an, dass der Verbrauch gleichmäßig ist, der Preis fest, die Lieferung sofort da und genug Lagerplatz vorhanden. Im Abi wird gern gefragt, warum die Rechnung nur ein Richtwert ist. Gute Gründe:</p>
+<div class="gl">
+<div><b>Mengenrabatte</b>Wer mehr bestellt, bekommt oft einen besseren Preis. Dann ändert sich der Einstandspreis, und die Rechnung muss neu gemacht werden.</div>
+<div><b>Lagerkapazität</b>Passt die optimale Menge nicht ins Lager, nützt sie nichts.</div>
+<div><b>Verderb und Mode</b>Lebensmittel oder Trendware darf nicht lange liegen.</div>
+<div><b>Lieferrisiko</b>Unsichere Lieferketten sprechen für größere Mengen und einen Sicherheitsbestand.</div>
+<div><b>Verpackungseinheiten</b>Der Lieferant liefert vielleicht nur volle Paletten.</div>
+<div><b>schwankender Bedarf</b>Saisonware passt nicht zu einem gleichmäßigen Verbrauch.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Die optimale Bestellmenge liegt dort, wo die Summe aus Bestellkosten und Lagerkosten am kleinsten ist. Bei der Andler-Rechnung sind beide dort gleich groß.</div>
+<div class="abi"><b>Im Abi:</b> Block Beschaffungsplanung, 6 Teilaufgaben seit 2016-17. 2017-18 A1 war komplett „Optimale Bestellmenge“. Typisch: Tabelle vervollständigen oder Formel anwenden, Ergebnis begründen und Grenzen des Modells nennen.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/1">Zurück zu LB 1 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html" class="cur" aria-current="page">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val}=L;
+function render(){
+const m=Math.max(1,val('m')),f=val('f'),e=Math.max(0.01,val('e')),ls=Math.max(0.1,val('ls'));
+const BK=x=>m/x*f,LK=x=>x/2*e*ls/100,GK=x=>BK(x)+LK(x);
+const xo=Math.sqrt(200*f*m/(e*ls));
+const xm=L.nice(xo*2.4),W=640,H=330,X=L.scale(0,xm,60,620),ym=L.nice(GK(xo)*2),Y=L.scale(0,ym,290,20);
+let s='';
+for(let i=0;i<=4;i++){const v=ym/4*i;s+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="54" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${num(v,0)}</text>`}
+for(let i=0;i<=4;i++){const v=xm/4*i;s+=`<text x="${X(v)}" y="308" text-anchor="middle" font-size="11" fill="var(--mut)">${num(v,0)}</text>`}
+s+=`<text x="620" y="324" text-anchor="end" font-size="11" fill="var(--mut)">Bestellmenge (Stück)</text><text x="60" y="12" font-size="11" fill="var(--mut)">Kosten im Jahr (€)</text>`;
+const path=fn=>{let p='';for(let i=1;i<=120;i++){const x=xm*i/120,y=fn(x);if(y>ym*1.05)continue;p+=(p?'L':'M')+X(x).toFixed(1)+','+Y(y).toFixed(1)}return p};
+s+=`<path d="${path(BK)}" fill="none" stroke="var(--yel)" stroke-width="3"/><path d="${path(LK)}" fill="none" stroke="var(--pkt)" stroke-width="3"/><path d="${path(GK)}" fill="none" stroke="var(--em)" stroke-width="4"/>`;
+s+=`<line x1="${X(xo)}" x2="${X(xo)}" y1="${Y(GK(xo))}" y2="290" stroke="var(--emd)" stroke-dasharray="5 4"/><circle cx="${X(xo)}" cy="${Y(GK(xo))}" r="6" fill="var(--em)"/><circle cx="${X(xo)}" cy="${Y(LK(xo))}" r="5" fill="var(--pkt)"/>`;
+s+=`<text x="${X(xo)+8}" y="${Y(GK(xo))-10}" font-size="13" font-weight="700" fill="var(--ink)">Minimum bei ${num(xo,0)} Stück</text>`;
+s+=`<g font-size="12" font-weight="700"><text x="${X(xm*0.82)}" y="${Y(GK(xm*0.82))-8}" fill="var(--emd)" text-anchor="middle">Gesamtkosten</text><text x="${X(xm*0.82)}" y="${Y(LK(xm*0.82))+18}" fill="var(--pkt)" text-anchor="middle">Lagerkosten</text><text x="${X(xm*0.12)+30}" y="${Math.max(30,Y(BK(xm*0.12)))}" fill="var(--yel)">Bestellkosten</text></g>`;
+$('chart').innerHTML=s;
+$('kurv').innerHTML=`<p>Gelb fällt (seltener bestellen spart Bestellkosten), pink steigt (mehr Ware liegt im Lager). Grün ist die Summe. Ihr Tiefpunkt liegt bei <b>${num(xo,0)} Stück</b>, genau über dem Schnittpunkt von Gelb und Pink: Dort kosten beide je ${eur(LK(xo))}.</p>`;
+// Tabelle mit Bestellhäufigkeiten
+const no=m/xo;const cand=[...new Set([1,2,3,4,5,6,8,10,12,15,20,24,30,40,52].concat([Math.round(no)]))].filter(n=>n>=1).sort((a,b)=>a-b);
+let best=cand[0];cand.forEach(n=>{if(GK(m/n)<GK(m/best))best=n});
+const near=cand.filter(n=>Math.abs(cand.indexOf(n)-cand.indexOf(best))<=3);
+$('tab').innerHTML=`<thead><tr><th>Bestellungen im Jahr</th><th class="r">Bestellmenge</th><th class="r">Ø Lagerbestand</th><th class="r">Ø Lagerwert</th><th class="r">Bestellkosten</th><th class="r">Lagerkosten</th><th class="r">Gesamtkosten</th></tr></thead><tbody>`+near.map(n=>{const x=m/n;return `<tr${n===best?' class="hl"':''}><td>${n}</td><td class="r">${num(x,0)}</td><td class="r">${num(x/2,0)}</td><td class="r">${eur(x/2*e)}</td><td class="r">${eur(BK(x))}</td><td class="r">${eur(LK(x))}</td><td class="r">${eur(GK(x))}</td></tr>`}).join('')+'</tbody>';
+const z=200*f*m,n2=e*ls;
+$('and').innerHTML=[`<b>Zähler</b>200 · ${num(f,2)} € · ${num(m,0)} Stück = ${num(z,0)}`,`<b>Nenner</b>${num(e,2)} € · ${num(ls,1)} = ${num(n2,2)}`,`<b>Bruch</b>${num(z,0)} ÷ ${num(n2,2)} = ${num(z/n2,2)}`,`<b>Wurzel</b>√${num(z/n2,2)} = <b>${num(xo,2)} Stück</b>, also rund ${num(Math.round(xo),0)} Stück je Bestellung`,`<b>Bestellhäufigkeit</b>${num(m,0)} ÷ ${num(xo,2)} = ${num(no,2)}-mal im Jahr`,`<b>Probe</b>Bestellkosten ${eur(BK(xo))} = Lagerkosten ${eur(LK(xo))}, zusammen ${eur(GK(xo))}`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kostenfunktionen · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/2">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 2 Leistungserstellung (Kosten- und Leistungsrechnung) · Kostenkontrolle und Kostenanalyse</div>
+<h1>Kostenfunktionen</h1>
+<p class="lead">Eine Kostenfunktion sagt, wie die Kosten mit der Menge wachsen. Im Abi ist sie immer linear: K(x) = kv · x + KF. Hier lernst du von vorn, was fixe und variable Kosten sind, wie du die Funktion aus zwei Wertepaaren bestimmst, und wie du Gewinnschwelle, Gewinnmaximum und optimalen Kostenpunkt abliest.</p>
+<div><span class="tag fs">Formelsammlung S. 3</span><span class="tag">Kostenkontrolle und Kostenanalyse</span><span class="tag">Abi 2023-24 A2 und B2</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Fixkosten (K<sub>F</sub>)</b>Kosten, die in der Periode gleich bleiben, egal wie viel produziert wird. Beispiele: Miete, Gehälter, Abschreibung, Versicherung. Sie fallen auch bei Menge 0 an.</div>
+<div><b>Variable Kosten (K<sub>v</sub>)</b>Kosten, die mit der Menge steigen. Beispiele: Fertigungsmaterial, Energie der Maschine, Akkordlohn. Bei Menge 0 sind sie 0.</div>
+<div><b>Variable Stückkosten (k<sub>v</sub>)</b>Variable Kosten für ein Stück. Bei linearen Kosten immer gleich. K<sub>v</sub> = k<sub>v</sub> · x.</div>
+<div><b>Gesamtkosten K(x)</b>Fixkosten + variable Kosten: K(x) = k<sub>v</sub> · x + K<sub>F</sub>.</div>
+<div><b>Stückkosten k(x)</b>Gesamtkosten je Stück: k(x) = K<sub>F</sub> ÷ x + k<sub>v</sub>. Sie sinken, je mehr man produziert.</div>
+<div><b>Fixkostendegression</b>Die Fixkosten verteilen sich auf mehr Stücke, der Fixkostenanteil je Stück wird kleiner. Darum sinken die Stückkosten.</div>
+<div><b>Grenzkosten K'(x)</b>Was ein zusätzliches Stück kostet. Bei linearen Kosten genau k<sub>v</sub>.</div>
+<div><b>Erlös E(x)</b>Verkaufspreis mal Menge: E(x) = e · x (e = Preis je Stück).</div>
+<div><b>Gewinnschwelle (Break-even-Point, Nutzenschwelle)</b>Menge, bei der Erlös = Kosten. Darunter Verlust, darüber Gewinn.</div>
+<div><b>Stückdeckungsbeitrag (db)</b>Preis − variable Stückkosten. So viel trägt jedes Stück zur Deckung der Fixkosten bei.</div>
+<div><b>Kapazität</b>Höchste Menge, die in der Periode möglich ist.</div>
+<div><b>Optimaler Kostenpunkt (Betriebsoptimum)</b>Menge mit den niedrigsten Stückkosten. Bei linearen Kosten: an der Kapazitätsgrenze.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Funktion aus zwei Wertepaaren bestimmen</h2>
+<p>Im Abi bekommst du meist zwei Mengen mit ihren Gesamtkosten. Daraus holst du k<sub>v</sub> und K<sub>F</sub> mit dem Differenzen-Quotienten-Verfahren.</p>
+<div class="f">k<sub>v</sub> = <span class="frac"><span>K<sub>G2</sub> − K<sub>G1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span> = <span class="frac"><span>ΔK</span><span>Δx</span></span> &nbsp;&nbsp; dann &nbsp; K<sub>F</sub> = K<sub>G</sub> − k<sub>v</sub> · x<small>Formelsammlung S. 3. Die Idee: Zwischen den beiden Mengen ändern sich nur die variablen Kosten, die Fixkosten bleiben gleich. Kostenunterschied durch Mengenunterschied ergibt also genau die Kosten pro zusätzlichem Stück.</small></div>
+<div class="ctl">
+<div><label for="f-x1">Menge 1 (Stück)</label><input type="number" id="f-x1" value="10000" step="1000" min="0"></div>
+<div><label for="f-k1">Gesamtkosten 1 (€)</label><input type="number" id="f-k1" value="38000" step="1000" min="0"></div>
+<div><label for="f-x2">Menge 2 (Stück)</label><input type="number" id="f-x2" value="50000" step="1000" min="0"></div>
+<div><label for="f-k2">Gesamtkosten 2 (€)</label><input type="number" id="f-k2" value="110000" step="1000" min="0"></div>
+<div><label for="f-e">Preis je Stück (€)</label><input type="number" id="f-e" value="3.5" step="0.1" min="0"></div>
+<div><label for="f-cap">Kapazität (Stück)</label><input type="number" id="f-cap" value="50000" step="1000" min="1"></div>
+</div>
+<p class="note">Beispielzahlen.</p>
+<ol class="steps" id="f-steps"></ol>
+<div class="out" id="f-out"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kostenkurven lesen</h2>
+<div class="seg" data-g="v" data-d="ges"><button data-v="ges">Gesamtbetrachtung</button><button data-v="st">Stückbetrachtung</button></div>
+<div class="legend" id="lg"></div>
+<svg id="kk" viewBox="0 0 640 340" role="img" aria-label="Kosten- und Erlöskurven"></svg>
+<div class="box" id="erk"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>So deutest du eine Grafik im Abi</h2>
+<ol class="steps">
+<li><b>Kurven benennen</b>Waagerechte Linie = Fixkosten. Gerade durch den Ursprung, steiler = Erlös. Gerade durch den Ursprung, flacher = variable Kosten. Gerade, die bei den Fixkosten startet = Gesamtkosten.</li>
+<li><b>Schnittpunkt E = K</b>Das ist die Gewinnschwelle. Links davon Verlustzone, rechts Gewinnzone.</li>
+<li><b>Abstände deuten</b>Senkrechter Abstand zwischen E und K = Gewinn (oder Verlust). Abstand zwischen K und K<sub>v</sub> = Fixkosten.</li>
+<li><b>Markierte Mengen</b>Meist Gewinnschwelle, aktuelle Menge und Kapazitätsgrenze. Gewinnmaximum bei linearen Kurven = Kapazitätsgrenze.</li>
+<li><b>Handlungsempfehlung</b>Menge erhöhen (Fixkostendegression nutzen), Fixkosten senken, variable Kosten senken oder Preis erhöhen. Jede dieser Maßnahmen verschiebt die Gewinnschwelle nach links.</li>
+</ol>
+<div class="warn"><b>Typischer Fehler:</b> „Die Fixkosten sinken, wenn mehr produziert wird.“ Nein, die Fixkosten bleiben gleich. Nur die fixen Kosten je Stück sinken.</div>
+<div class="warn"><b>Typischer Fehler:</b> K<sub>F</sub> mit dem falschen Wert ausrechnen. Setz nach k<sub>v</sub> ein Wertepaar ein und mach die Probe mit dem anderen.</div>
+<div class="abi"><b>Im Abi gefragt:</b> 2023-24 A2: Grafik mit Kurven a bis d und markierten Mengen interpretieren, Handlungsempfehlungen ableiten. 2023-24 B2.2: aus Kapazität und zwei Kostenangaben variable Stückkosten, Fixkosten, Gewinnschwelle, Gewinnmaximum und optimalen Kostenpunkt berechnen, Fixkosten und variable Kosten definieren mit Beispiel.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/2">Zurück zu LB 2 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html" class="cur" aria-current="page">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,eur,num,val}=L;
+function render(){
+const x1=val('f-x1'),k1=val('f-k1'),x2=val('f-x2'),k2=val('f-k2'),e=val('f-e'),cap=Math.max(1,val('f-cap'));
+const kv=x2!==x1?(k2-k1)/(x2-x1):0,kf=k1-kv*x1,db=e-kv,bep=db>0?kf/db:Infinity;
+const Gc=e*cap-(kv*cap+kf),kc=kf/cap+kv;
+$('f-steps').innerHTML=[`<b>Differenzen</b>ΔK = ${eur(k2,0)} − ${eur(k1,0)} = ${eur(k2-k1,0)}; Δx = ${num(x2,0)} − ${num(x1,0)} = ${num(x2-x1,0)} Stück`,`<b>variable Stückkosten</b>k<sub>v</sub> = ${eur(k2-k1,0)} ÷ ${num(x2-x1,0)} = <b>${eur(kv)}</b>`,`<b>Fixkosten</b>K<sub>F</sub> = ${eur(k1,0)} − ${eur(kv)} · ${num(x1,0)} = <b>${eur(kf,0)}</b>. Probe: ${eur(kv)} · ${num(x2,0)} + ${eur(kf,0)} = ${eur(kv*x2+kf,0)}`,`<b>Kostenfunktion</b>K(x) = ${num(kv,2)} · x + ${num(kf,0)}`,`<b>Gewinnschwelle</b>x = K<sub>F</sub> ÷ (e − k<sub>v</sub>) = ${eur(kf,0)} ÷ ${eur(db)} = <b>${isFinite(bep)?num(bep,0)+' Stück':'keine (Preis deckt nicht einmal k<sub>v</sub>)'}</b>`,`<b>Gewinnmaximum</b>bei der Kapazität ${num(cap,0)} Stück: G = ${eur(e*cap,0)} − ${eur(kv*cap+kf,0)} = <b>${eur(Gc,0)}</b>`,`<b>Optimaler Kostenpunkt</b>niedrigste Stückkosten an der Kapazitätsgrenze: k = ${eur(kf,0)} ÷ ${num(cap,0)} + ${eur(kv)} = <b>${eur(kc)}</b>`].map(x=>`<li>${x}</li>`).join('');
+$('f-out').innerHTML=`<div><small>k<sub>v</sub> = Grenzkosten</small><b>${eur(kv)}</b></div><div><small>Fixkosten</small><b>${eur(kf,0)}</b></div><div class="hi"><small>Gewinnschwelle</small><b>${isFinite(bep)?num(bep,0)+' Stk.':'–'}</b></div><div><small>Gewinn an Kapazität</small><b>${eur(Gc,0)}</b></div>`;
+const st=L.state.v==='st';const W=640,l=64,r=W-20,t=20,b=290,xm=cap*1.05;const X=L.scale(0,xm,l,r);
+let s='';const ax=(ym,u)=>{const Y=L.scale(0,ym,b,t);let a='';for(let i=0;i<=4;i++){const v=ym*i/4;a+=`<line x1="${l}" y1="${Y(v)}" x2="${r}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${u(v)}</text>`}return [Y,a]};
+if(!st){const ym=L.nice(Math.max(e*xm,kv*xm+kf)*1.05);const [Y,a]=ax(ym,v=>num(v/1000,0)+' T€');s+=a;
+if(isFinite(bep)&&bep<xm){s+=`<polygon points="${X(bep)},${Y(e*bep)} ${X(cap)},${Y(e*cap)} ${X(cap)},${Y(kv*cap+kf)}" fill="var(--em)" opacity=".18"/><polygon points="${X(0)},${Y(0)} ${X(bep)},${Y(e*bep)} ${X(0)},${Y(kf)}" fill="var(--red)" opacity=".12"/>`}
+s+=`<line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kf)}" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="6 4"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xm)}" y2="${Y(kv*xm)}" stroke="var(--pkt)" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kv*xm+kf)}" stroke="var(--red)" stroke-width="3"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xm)}" y2="${Y(e*xm)}" stroke="var(--emd)" stroke-width="3"/>`;
+s+=`<text x="${X(xm)-4}" y="${Y(kf)-6}" text-anchor="end" font-size="12" fill="var(--mut)">K_F</text><text x="${X(xm)+2}" y="${Y(kv*xm)+4}" font-size="12" fill="var(--pkt)">K_v</text><text x="${X(xm)+2}" y="${Y(kv*xm+kf)+4}" font-size="12" fill="var(--red)">K</text><text x="${X(xm)+2}" y="${Y(e*xm)+4}" font-size="12" fill="var(--emd)">E</text>`;
+if(isFinite(bep)&&bep<xm)s+=`<circle cx="${X(bep)}" cy="${Y(e*bep)}" r="6" fill="var(--ink)"/><line x1="${X(bep)}" y1="${Y(e*bep)}" x2="${X(bep)}" y2="${b}" stroke="var(--ink)" stroke-dasharray="3 4"/><text x="${X(bep)}" y="${b+16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(bep,0)}</text><text x="${(X(bep)+X(cap))/2}" y="${Y((e*cap+kv*cap+kf)/2)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--emd)">Gewinnzone</text><text x="${X(bep/2)}" y="${Y(kf*0.75)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">Verlust</text>`;
+$('lg').innerHTML='<span><i style="background:var(--emd)"></i>Erlös E</span><span><i style="background:var(--red)"></i>Gesamtkosten K</span><span><i style="background:var(--pkt)"></i>variable Kosten K<sub>v</sub></span><span><i style="background:var(--mut)"></i>Fixkosten K<sub>F</sub></span>';
+$('erk').innerHTML=`Gesamtbetrachtung: Die Fixkosten (${eur(kf,0)}) sind eine Waagerechte. Die Gesamtkosten starten dort und steigen mit k<sub>v</sub> = ${eur(kv)} je Stück. Der Erlös steigt steiler (${eur(e)} je Stück). Wo E und K sich schneiden, liegt die Gewinnschwelle.`;}
+else{const x0=Math.max(cap*0.05,1);const ym=L.nice(Math.max(e,kv,kc)*2);const [Y,a]=ax(ym,v=>num(v,2)+' €');s+=a;
+let p='';for(let i=0;i<=80;i++){const x=x0+(xm-x0)*i/80,y=Math.min(kf/x+kv,ym*1.5);p+=(i?'L':'M')+X(x)+' '+Math.max(Y(y),t-10)}
+s+=`<line x1="${X(0)}" y1="${Y(kv)}" x2="${X(xm)}" y2="${Y(kv)}" stroke="var(--pkt)" stroke-width="2.5"/><line x1="${X(0)}" y1="${Y(e)}" x2="${X(xm)}" y2="${Y(e)}" stroke="var(--emd)" stroke-width="3"/><path d="${p}" fill="none" stroke="var(--red)" stroke-width="3"/>`;
+s+=`<text x="${X(xm)+2}" y="${Y(kv)+4}" font-size="12" fill="var(--pkt)">k_v</text><text x="${X(xm)+2}" y="${Y(e)+4}" font-size="12" fill="var(--emd)">e</text><text x="${X(xm)+2}" y="${Y(kc)+4}" font-size="12" fill="var(--red)">k</text>`;
+if(isFinite(bep)&&bep<xm)s+=`<circle cx="${X(bep)}" cy="${Y(e)}" r="6" fill="var(--ink)"/><text x="${X(bep)}" y="${b+16}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(bep,0)}</text>`;
+s+=`<circle cx="${X(cap)}" cy="${Y(kc)}" r="6" fill="var(--red)"/><text x="${X(cap)-8}" y="${Y(kc)-10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">optimaler Kostenpunkt ${eur(kc)}</text>`;
+$('lg').innerHTML='<span><i style="background:var(--emd)"></i>Preis e</span><span><i style="background:var(--red)"></i>Stückkosten k(x)</span><span><i style="background:var(--pkt)"></i>variable Stückkosten k<sub>v</sub></span>';
+$('erk').innerHTML=`Stückbetrachtung: Die variablen Stückkosten sind eine Waagerechte. Die Stückkosten k(x) = K<sub>F</sub> ÷ x + k<sub>v</sub> fallen, weil sich die Fixkosten auf mehr Stücke verteilen (Fixkostendegression), und nähern sich k<sub>v</sub>. Wo k(x) unter den Preis fällt, beginnt die Gewinnzone. Am niedrigsten ist k(x) an der Kapazitätsgrenze.`;}
+s+=`<line x1="${l}" y1="${b}" x2="${r}" y2="${b}" stroke="var(--ink)"/><line x1="${X(cap)}" y1="${t}" x2="${X(cap)}" y2="${b}" stroke="var(--ink)" stroke-width="1.5"/><text x="${X(cap)}" y="${b+30}" text-anchor="middle" font-size="12" fill="var(--mut)">Kapazität ${num(cap,0)}</text>`;
+$('kk').innerHTML=s;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

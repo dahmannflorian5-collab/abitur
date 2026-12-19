@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Binnenwert und Kaufkraft · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/6">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 6 Geldtheorie und Geldpolitik · Preisniveau und Inflation</div>
+<h1>Binnenwert und Kaufkraft</h1>
+<p class="lead">Wenn alles teurer wird, kannst du dir für denselben Geldschein weniger kaufen. Genau das meinen Binnenwert und Kaufkraft. Und wenn dein Lohn steigt, aber die Preise noch stärker, bist du trotzdem ärmer geworden: Das zeigt der Reallohn.</p>
+<div><span class="tag fs">Formelsammlung S. 5</span><span class="tag">Geldwert</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Preisniveau</b>Der Durchschnitt aller Preise in einer Volkswirtschaft. Gemessen wird es mit einem Preisindex (siehe Lernseite Preisindex).</div>
+<div><b>Binnenwert des Geldes</b>Was Geld im eigenen Land wert ist, also wie viele Güter man im Inland dafür bekommt.</div>
+<div><b>Außenwert des Geldes</b>Was der Euro im Ausland wert ist, also der Wechselkurs. Eigene Lernseite.</div>
+<div><b>Kaufkraft</b>Die Menge an Gütern, die man für einen festen Geldbetrag kaufen kann. Steigen die Preise, sinkt die Kaufkraft.</div>
+<div><b>Nominallohn</b>Der Lohn in Euro, so wie er auf der Abrechnung steht.</div>
+<div><b>Reallohn</b>Was der Lohn tatsächlich an Gütern wert ist, also der Nominallohn bereinigt um die Preissteigerung.</div>
+<div><b>Inflation / Deflation</b>Anhaltender Anstieg / anhaltendes Sinken des Preisniveaus.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kaufkraft: wie viele Warenkörbe bekommst du für 100 €?</h2>
+<p>Ein Warenkorb ist eine feste Einkaufsliste. Steigt sein Preis, passt in denselben Geldbetrag weniger davon. Darum ist die Kaufkraft der Kehrwert des Preisniveaus.</p>
+<div class="f">Kaufkraft = <span class="frac"><span>1</span><span>Preisniveau</span></span> &nbsp;&nbsp; bzw. &nbsp;&nbsp; Kaufkraft = <span class="frac"><span>Preisindex Basisjahr</span><span>Preisindex Berichtsjahr</span></span><small>Formelsammlung S. 5. Basisjahr = das Vergleichsjahr mit Index 100. Berichtsjahr = das Jahr, das dich interessiert.</small></div>
+<div class="ctl"><div><label for="pi">Preisindex Berichtsjahr (Basisjahr = 100)</label><input type="range" id="pi" min="80" max="200" value="125"></div></div>
+<svg id="kk" viewBox="0 0 640 170" role="img" aria-label="Kaufkraft von 100 Euro"></svg>
+<ol class="steps" id="kst"></ol>
+<div class="warn"><b>Preise +25 % heißt nicht Kaufkraft −25 %:</b> 100 ÷ 125 = 0,8, also −20 %. Kaufkraftverlust und Preisanstieg sind nicht gleich groß, weil man durch eine andere Zahl teilt.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Reallohn: was ist dein Lohn wirklich wert?</h2>
+<div class="f">Reallohn = <span class="frac"><span>Nominallohn</span><span>Preisindex</span></span> · 100<small>Formelsammlung S. 5. Damit rechnest du den Lohn in Preise des Basisjahres um.</small></div>
+<div class="ctl">
+<div><label for="l0">Nominallohn Basisjahr (€)</label><input type="number" id="l0" value="2500" step="50"></div>
+<div><label for="l1">Nominallohn Berichtsjahr (€)</label><input type="number" id="l1" value="2700" step="50"></div>
+<div><label for="p0">Preisindex Basisjahr</label><input type="number" id="p0" value="100" step="0.1"></div>
+<div><label for="p1">Preisindex Berichtsjahr</label><input type="number" id="p1" value="110" step="0.1"></div>
+</div>
+<p class="note">Beispielzahlen.</p>
+<div class="out" id="ro"></div>
+<ol class="steps" id="rst"></ol>
+<div class="warn"><b>Faustregel, aber nicht exakt:</b> Reallohnänderung ≈ Nominallohnänderung − Inflationsrate. Im Abi rechnest du sauber mit der Formel, die Faustregel ist nur zur Kontrolle.</div>
+<div class="merk"><b>Merksatz:</b> Steigt das Preisniveau, sinkt die Kaufkraft. Ein Lohnplus ist nur dann ein echtes Plus, wenn es höher ist als die Inflationsrate.</div>
+<div class="abi"><b>Im Abi:</b> Block Inflation, der häufigste Block in LB 6 (13 Teilaufgaben seit 2016-17). 2023-24 A 6 war „Nominallohnanstieg“: Reallohn berechnen und beurteilen.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/6">Zurück zu LB 6 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html" class="cur" aria-current="page">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val,pct}=L;
+function render(){
+const pi=+$('pi').value,k=100/pi,n=Math.floor(k*10+1e-9);let s='';
+for(let i=0;i<12;i++){const x=20+i*50,full=i<n,part=i===n?(k*10-n):0;s+=`<rect x="${x}" y="30" width="42" height="60" rx="6" fill="var(--card)" stroke="var(--line)"/>`;if(full||part>0)s+=`<rect x="${x}" y="${30+60*(1-(full?1:part))}" width="${42}" height="${60*(full?1:part)}" rx="6" fill="var(--em)"/>`}
+s+=`<text x="20" y="20" font-size="12" fill="var(--mut)">Jedes Kästchen: ein Warenkorb, der im Basisjahr 10 € kostete</text><text x="20" y="120" font-size="14" font-weight="700" fill="var(--ink)">100 € reichen für ${num(k*10,2)} Warenkörbe (Basisjahr: 10)</text><text x="20" y="145" font-size="13" fill="var(--mut)">Ein Warenkorb kostet jetzt ${eur(10*pi/100)}</text>`;
+$('kk').innerHTML=s;
+$('kst').innerHTML=[`<b>Kaufkraft</b>100 ÷ ${pi} = ${num(k,4)}`,`<b>Bedeutung</b>1 € von heute ist nur noch ${num(k,2)} € des Basisjahres wert`,`<b>Kaufkraftänderung</b>(${num(k,4)} − 1) · 100 = ${pct((k-1)*100)}`].map(x=>`<li>${x}</li>`).join('');
+const l0=val('l0'),l1=val('l1'),p0=val('p0')||100,p1=val('p1')||100;const r0=l0/p0*100,r1=l1/p1*100,dn=(l1/l0-1)*100,di=(p1/p0-1)*100,dr=(r1/r0-1)*100;
+$('ro').innerHTML=`<div><small>Nominallohn</small><b>${dn>=0?'+':''}${pct(dn)}</b></div><div><small>Preise</small><b>${di>=0?'+':''}${pct(di)}</b></div><div class="hi"><small>Reallohn</small><b>${dr>=0?'+':''}${pct(dr)}</b></div>`;
+$('rst').innerHTML=[`<b>Reallohn Basisjahr</b>${eur(l0)} ÷ ${num(p0,1)} · 100 = ${eur(r0)}`,`<b>Reallohn Berichtsjahr</b>${eur(l1)} ÷ ${num(p1,1)} · 100 = ${eur(r1)}`,`<b>Veränderung</b>${eur(r1)} ÷ ${eur(r0)} · 100 − 100 = ${pct(dr)}`,`<b>Deutung</b>${dr>0.005?'Der Lohn ist stärker gestiegen als die Preise. Man kann sich real mehr leisten.':dr<-0.005?'Die Preise sind stärker gestiegen als der Lohn. Trotz Lohnerhöhung kann man sich weniger leisten (Reallohnverlust).':'Lohn und Preise sind gleich stark gestiegen. Real hat sich nichts geändert.'}`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

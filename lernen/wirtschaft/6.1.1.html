@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Preisindex · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/6">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 6 Geldtheorie und Geldpolitik · Preisniveau und Inflation</div>
+<h1>Preisindex</h1>
+<p class="lead">„Die Inflation liegt bei 2,5 %.“ Woher kommt diese Zahl? Das Statistische Bundesamt beobachtet jeden Monat die Preise eines festen Warenkorbs und fasst sie in einem Preisindex zusammen. Hier baust du so einen Index selbst und rechnest daraus die Inflationsrate.</p>
+<div><span class="tag fs">Formelsammlung S. 5</span><span class="tag">Inflation</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Warenkorb</b>Eine feste Liste von Gütern und Dienstleistungen, die ein typischer Haushalt kauft: Lebensmittel, Miete, Strom, Kleidung, Friseur, Handyvertrag und so weiter. Hunderte Positionen.</div>
+<div><b>Wägungsschema</b>Wie stark jede Position zählt. Miete hat ein großes Gewicht, Kaffee ein kleines, weil Haushalte unterschiedlich viel dafür ausgeben.</div>
+<div><b>Basisjahr</b>Das Vergleichsjahr. Sein Indexwert ist immer 100.</div>
+<div><b>Berichtsjahr</b>Das Jahr, das du mit dem Basisjahr vergleichst.</div>
+<div><b>Preisindex nach Laspeyres</b>Rechenweg, bei dem die Mengen des Basisjahres festgehalten werden. Man fragt: Was kostet der alte Warenkorb heute?</div>
+<div><b>Verbraucherpreisindex (VPI)</b>Der Preisindex für Deutschland vom Statistischen Bundesamt. Seine Veränderung zum Vorjahr ist die Inflationsrate, die in den Nachrichten genannt wird.</div>
+<div><b>HVPI</b>Harmonisierter Verbraucherpreisindex. Wird in allen EU-Ländern gleich berechnet, damit man vergleichen kann. Die EZB richtet sich nach dem HVPI des Euroraums.</div>
+<div><b>Prozentpunkt</b>Der Abstand zwischen zwei Prozentzahlen. Von 2 % auf 3 % sind es 1 Prozentpunkt, aber 50 % mehr.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Einen Preisindex selbst bauen</h2>
+<p>Ein Mini-Warenkorb mit drei Gütern. Die Mengen (q₀) kommen aus dem Basisjahr und bleiben fest. Nur die Preise ändern sich von p₀ (Basisjahr) auf p₁ (Berichtsjahr). Ändere die Preise.</p>
+<div class="scroll"><table id="wk" class="stack"></table></div>
+<div class="f">Preisindex (Laspeyres) = <span class="frac"><span>Σ (p₁ · q₀)</span><span>Σ (p₀ · q₀)</span></span> · 100<small>Formelsammlung S. 5. Σ heißt „Summe über alle Güter“. Oben: alter Warenkorb zu neuen Preisen. Unten: alter Warenkorb zu alten Preisen.</small></div>
+<ol class="steps" id="st"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vom Index zur Inflationsrate</h2>
+<div class="f">Inflationsrate = <span class="frac"><span>Preisindex Berichtsjahr</span><span>Preisindex Vorjahr</span></span> · 100 − 100<small>Formelsammlung S. 5. Die Inflationsrate ist die prozentuale Veränderung des Index gegenüber dem Vorjahr, nicht die Differenz der Indexpunkte.</small></div>
+<div class="ctl"><div><label for="i0">Preisindex Vorjahr</label><input type="number" id="i0" value="120" step="0.1"></div><div><label for="i1">Preisindex Berichtsjahr</label><input type="number" id="i1" value="125" step="0.1"></div></div>
+<div class="out" id="io"></div>
+<div class="warn"><b>Indexpunkte sind keine Prozent:</b> Von 120 auf 125 sind es 5 Punkte, aber 125 ÷ 120 · 100 − 100 = 4,17 %. Nur wenn das Vorjahr genau 100 ist, stimmen Punkte und Prozent überein.</div>
+<div class="warn"><b>Sinkende Inflationsrate heißt nicht sinkende Preise:</b> Fällt die Rate von 4 % auf 2 %, steigen die Preise immer noch, nur langsamer. Sinkende Preise gibt es erst bei einer negativen Rate (Deflation).</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wo der Preisindex an Grenzen stößt</h2>
+<div class="gl">
+<div><b>fester Warenkorb</b>Wird Butter teuer, kaufen Leute Margarine. Laspeyres rechnet weiter mit der alten Butter-Menge und überschätzt die Teuerung leicht.</div>
+<div><b>Qualität</b>Ein neues Handy kostet mehr, kann aber auch mehr. Wie viel davon Preissteigerung ist, muss geschätzt werden.</div>
+<div><b>neue Produkte</b>Streamingdienste oder E-Autos kommen erst mit Verzögerung in den Warenkorb. Deshalb wird der Warenkorb regelmäßig überarbeitet.</div>
+<div><b>Durchschnittshaushalt</b>Wer kein Auto hat, aber viel Miete zahlt, erlebt eine andere Teuerung als der Durchschnitt.</div>
+<div><b>gefühlte Inflation</b>Was man oft kauft (Brot, Sprit), merkt man stärker als seltene Käufe (Fernseher). Darum wirkt Inflation oft höher, als der Index zeigt.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Laspeyres: alter Warenkorb zu neuen Preisen geteilt durch alter Warenkorb zu alten Preisen, mal 100. Inflationsrate: Index geteilt durch Vorjahresindex, mal 100, minus 100.</div>
+<div class="abi"><b>Im Abi:</b> Der häufigste Block in LB 6. Fast jedes Jahr kommt eine Teilaufgabe dazu, etwa 2020-21 A 6 „Verbraucherpreisindex“ und 2021-22 A 6 „Inflationsrate Juli 2021“. Typisch: Index oder Rate berechnen, Grenzen des Warenkorbs erklären.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/6">Zurück zu LB 6 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html" class="cur" aria-current="page">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,eur,val,pct}=L;
+const G=[['Brot (kg)',4,3.2,3.5],['Strom (kWh)',3000,0.30,0.36],['Kinokarte',12,10,11]];
+$('wk').innerHTML=`<thead><tr><th>Gut</th><th class="r">Menge q₀</th><th class="r">Preis p₀</th><th class="r">Preis p₁</th><th class="r">p₀ · q₀</th><th class="r">p₁ · q₀</th></tr></thead><tbody>`+G.map((g,i)=>`<tr><td>${g[0]}</td><td class="r"><input type="number" id="q${i}" value="${g[1]}" step="1" aria-label="Menge ${g[0]}" style="width:7em"></td><td class="r"><input type="number" id="a${i}" value="${g[2]}" step="0.01" aria-label="Preis Basisjahr ${g[0]}" style="width:6em"></td><td class="r"><input type="number" id="b${i}" value="${g[3]}" step="0.01" aria-label="Preis Berichtsjahr ${g[0]}" style="width:6em"></td><td class="r" id="x${i}"></td><td class="r" id="y${i}"></td></tr>`).join('')+`</tbody><tfoot><tr><td colspan="4">Summe</td><td class="r" id="sx"></td><td class="r" id="sy"></td></tr></tfoot>`;
+function render(){
+let sx=0,sy=0;G.forEach((g,i)=>{const q=val('q'+i),a=val('a'+i),b=val('b'+i);sx+=a*q;sy+=b*q;$('x'+i).textContent=eur(a*q);$('y'+i).textContent=eur(b*q)});
+$('sx').textContent=eur(sx);$('sy').textContent=eur(sy);const pi=sx?sy/sx*100:0;
+$('st').innerHTML=[`<b>Warenkorb zu alten Preisen</b>${eur(sx)}`,`<b>derselbe Warenkorb zu neuen Preisen</b>${eur(sy)}`,`<b>Preisindex</b>${num(sy,2)} ÷ ${num(sx,2)} · 100 = <b>${num(pi,2)}</b>`,`<b>Bedeutung</b>Der Warenkorb ist ${pi>=100?'um '+pct(pi-100)+' teurer':'um '+pct(100-pi)+' billiger'} geworden als im Basisjahr.`].map(x=>`<li>${x}</li>`).join('');
+const i0=val('i0')||100,i1=val('i1'),r=i1/i0*100-100;
+$('io').innerHTML=`<div><small>Differenz in Indexpunkten</small><b>${num(i1-i0,1)}</b></div><div class="hi"><small>Inflationsrate</small><b>${pct(r)}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>
