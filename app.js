@@ -35,6 +35,42 @@ async function loadFach(id){
   d.lb=n=>d.lbs.find(l=>l.n===n);
   return D[id]=d;
 }
+/* ---------- Unterrichtsmaterial (privat im Supabase-Bucket vbwl, nur mit Login) ---------- */
+const UM={idx:undefined,p:null,url:{}};
+function loadUM(fach){
+  if(fach!=='wirtschaft')return Promise.resolve(null);
+  if(UM.idx!==undefined)return Promise.resolve(UM.idx);
+  if(!UM.p)UM.p=sb.storage.from('vbwl').download('index.json').then(async r=>{if(r.error)throw r.error;return JSON.parse(await r.data.text())})
+    .then(j=>UM.idx=j,()=>UM.idx=null).finally(()=>{UM.p=null});
+  return UM.p;
+}
+async function umUrl(f){
+  const c=UM.url[f];if(c&&c.t>Date.now())return c.u;
+  const {data,error}=await sb.storage.from('vbwl').createSignedUrl(f,3600);if(error)throw error;
+  UM.url[f]={u:data.signedUrl,t:Date.now()+50*60e3};return data.signedUrl;
+}
+const umDoc=id=>UM.idx&&UM.idx.docs&&UM.idx.docs[id];
+function umLink(r,cls){const doc=umDoc(r.d);if(!doc)return'';
+  return `<a class="${cls||'umlink'}" href="#" data-um="${esc(r.d)}" data-pg="${+r.p||1}" title="${esc(r.h||doc.inh||'')}">${esc(doc.t)}<span>S. ${+r.p||1}</span></a>`}
+function umRefsHTML(list,label){
+  if(!list||!list.length)return'';const ok=list.filter(r=>umDoc(r.d));if(!ok.length)return'';
+  const a=ok.slice(0,2),b=ok.slice(2);
+  return `<div class="umrefs"><span class="uml">${esc(label||'Im Unterricht')}:</span>${a.map(r=>umLink(r)).join('')}${b.length?`<details><summary>${b.length} weitere</summary>${b.map(r=>umLink(r)).join('')}</details>`:''}</div>`;
+}
+function umDocRow(id){const doc=umDoc(id);if(!doc)return'';
+  return `<a class="umdoc" href="#" data-um="${esc(id)}" data-pg="1"><b>${esc(doc.t)}</b><span class="pill">${esc(doc.art||'')}</span>${doc.s?`<span class="pill">${doc.s} S.</span>`:''}${doc.inh?`<small>${esc(doc.inh)}</small>`:''}</a>`}
+async function umUpload(inp){
+  const fs=[...inp.files].filter(f=>/\.(pdf|json)$/i.test(f.name));if(!fs.length)return toast('Keine PDFs gefunden.');
+  const st=$('#umst');let ok=0,bad=0;
+  for(const f of fs){
+    let rel=(f.webkitRelativePath||f.name).split('/');if(rel.length>1)rel=rel.slice(1);const key=rel.join('/');
+    if(!/^(index\.json|pdf\/[a-z0-9-]+\.pdf)$/.test(key)){bad++;continue}
+    if(st)st.textContent=`Lade ${ok+1} von ${fs.length} hoch: ${key}`;
+    const {error}=await sb.storage.from('vbwl').upload(key,f,{upsert:true,contentType:key.endsWith('.json')?'application/json':'application/pdf'});
+    if(error){bad++;toast('Fehler bei '+key+': '+error.message)}else ok++;
+  }
+  UM.idx=undefined;UM.url={};if(st)st.textContent=`${ok} Dateien hochgeladen${bad?`, ${bad} übersprungen`:''}.`;
+}
 async function loadState(fach){
   if(S&&S.fach===fach)return S;
   const q=t=>sb.from(t).select('*').eq('fach',fach);
@@ -127,6 +163,12 @@ async function viewHome(){
     <div class="ic">${esc(f.name.slice(0,2))}</div><h3>${esc(f.name)}</h3><p>${esc(f.sub)}</p>
     ${cdHTML(f.pruefung,'sm')}<div class="foot"><span>${esc(f.art)}</span></div></${f.aktiv?'a':'div'}>`).join('')}</div>`;
 }
+function umFachHTML(um){
+  const up=`<details class="umup"><summary>Unterrichtsmaterial hochladen oder aktualisieren</summary><p class="anl">Ordner VBWL_app auswählen (darin index.json und der Ordner pdf). Die Dateien landen privat in deinem Konto, nur mit Login sichtbar.</p><label class="btn">Ordner auswählen<input type="file" webkitdirectory directory multiple data-act="umupload" hidden></label><p class="anl" id="umst"></p></details>`;
+  if(!um)return `<h2>Unterrichtsmaterial</h2><div class="panel"><p style="margin:0 0 8px">Noch keine Unterlagen deines Lehrers hinterlegt.</p>${up}</div>`;
+  const n=Object.keys(um.docs||{}).length,P=(um.lbdocs||{}).P||[];
+  return `<h2>Unterrichtsmaterial</h2><div class="panel"><p style="margin:0 0 6px">${n} Unterlagen deines Lehrers, privat in deinem Konto. Du findest sie in jedem Lernbereich unter den Themen und bei den Abi-Aufgaben unter „Im Unterricht nachlesen“.</p>${P.length?`<details><summary style="cursor:pointer;font-weight:700;margin:8px 0">Prüfungen und Erwartungshorizonte (${P.length})</summary><div class="umlist">${P.map(umDocRow).join('')}</div></details>`:''}${up}</div>`;
+}
 async function viewFach(id){
   const d=await loadFach(id);await loadState(id);
   const f=FACH.find(x=>x.id===id);const all=stats(d);const eig=S.eigene.length;
@@ -140,6 +182,7 @@ async function viewFach(id){
   <div class="extras"><a href="${href('f',id,'check')}">Wissens-Check<small>Fragen je Thema, danach Selbsteinschätzung</small></a><button type="button" data-act="random">Zufallsaufgabe<small>zieht eine offene Aufgabe</small></button>
   <a href="${href('f',id,'alle')}">Alle Aufgaben<small>${d.T.length} Stück, mit Filter und Suche</small></a>
   <a href="${href('f',id,'rahmen')}">Prüfungsrahmen 2027<small>Aufbau, Hilfsmittel, Zeit</small></a></div>
+  ${id==='wirtschaft'?umFachHTML(await loadUM(id)):''}
   <h2>Dein Stand</h2>
   <div class="stand"><div class="ring" style="--p:${all.pct}"><span>${all.pct} %</span></div><div>
   <p style="margin:0 0 10px">${all.done} von ${all.n} Aufgaben gelöst${eig?`, ${eig} eigene Aufgaben`:''}. Lernampel: ${amp.gruen} sitzt, ${amp.gelb} unsicher, ${amp.rot} muss ich lernen, ${amp.neu} noch offen.</p>
@@ -173,14 +216,15 @@ function listHTML(d,L,eigene){
   return `<p style="color:var(--mut);font-size:13px">${f.length} Aufgaben${eg.length?` und ${eg.length} eigene`:''}</p><div class="tasks">${f.map(t=>taskRow(d,t)).join('')}${eg.map(e=>`<a class="task ${e.done?'done':''}" style="--c:${d.lb(e.lb)?.col||'#6a8dff'}" href="${href('f',S.fach,'e',e.id)}"><span class="ck"></span><div><div class="tt">${esc(e.titel||'Eigene Aufgabe')}</div><div class="tm"><span class="pill">eigene</span></div></div><div class="tz">${e.be?e.be+' BE<br>'+dur(e.be):''}</div></a>`).join('')}</div>`;
 }
 async function viewLB(id,n){
-  const d=await loadFach(id);await loadState(id);const l=d.lb(n);if(!l)return await viewHome();
+  const d=await loadFach(id);await loadState(id);const l=d.lb(n);if(!l)return await viewHome();const um=await loadUM(id);
   const s=stats(d,n);
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',id)}">${esc(d.name)}</a> › LB ${n}</div>
   <div class="lbhead" style="--c:${l.col}"><div class="ic">LB ${n}</div><div><h1 style="margin:0;font-size:clamp(22px,4vw,32px)">${esc(l.title)}</h1>
   <div class="row" style="margin-top:6px"><span class="pill">${s.n} Aufgaben</span><span class="pill">${s.done} gelöst</span><span class="pill">kam in ${l.b} von 30 langen Aufgaben vor</span><span class="pill">Teil A: ${esc(l.a)}</span></div></div></div>
   <h2>Themen</h2>
   ${l.blocks.map((b,bi)=>`<details class="blk" style="--c:${l.col}" ${bi===0?'open':''}><summary><span>${esc(b.name)}</span><span class="sp"></span><button class="act" data-act="blockfilter" data-k="${n}.${bi}" type="button">passt zu ${d.blkN[n+'.'+bi]||0} Aufgaben</button></summary>
-   <div class="items">${b.items.map((it,ii)=>{const k=`${n}.${bi}.${ii}`,st=S.ampel[k]||'neu';return `<div class="it"><button class="dot ${st}" data-act="ampel" data-k="${k}" title="${AMPT[st]}" aria-label="Lernampel: ${AMPT[st]}" type="button"></button><div><b>${esc(it.n)}</b>${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<small>${esc(it.t)}${it.abi.length?' · Abi: '+esc(it.abi.join(', ')):''}</small>${d.lern&&d.lern[k]?`<a class="lernlink" href="${esc(d.lern[k])}">Lernseite öffnen</a>`:''}</div></div>`}).join('')}</div></details>`).join('')}
+   <div class="items">${b.items.map((it,ii)=>{const k=`${n}.${bi}.${ii}`,st=S.ampel[k]||'neu';return `<div class="it"><button class="dot ${st}" data-act="ampel" data-k="${k}" title="${AMPT[st]}" aria-label="Lernampel: ${AMPT[st]}" type="button"></button><div><b>${esc(it.n)}</b>${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<small>${esc(it.t)}${it.abi.length?' · Abi: '+esc(it.abi.join(', ')):''}</small>${d.lern&&d.lern[k]?`<a class="lernlink" href="${esc(d.lern[k])}">Lernseite öffnen</a>`:''}${um?umRefsHTML((um.themen||{})[k]):''}</div></div>`}).join('')}</div></details>`).join('')}
+  ${um&&(um.lbdocs||{})[n]&&um.lbdocs[n].length?`<h2>Unterrichtsmaterial</h2><details class="blk" style="--c:${l.col}"><summary><span>${um.lbdocs[n].length} Unterlagen deines Lehrers zu LB ${n}</span></summary><div class="umlist">${um.lbdocs[n].map(umDocRow).join('')}</div></details>`:''}
   <h2 id="aufg">Aufgaben</h2>
   ${F.block&&F.block.startsWith(n+'.')?`<div class="chips"><button class="chip on" data-act="flt" data-k="block" data-v="" type="button">Themenblock: ${esc(l.blocks[+F.block.split('.')[1]].name)} ✕</button></div>`:''}
   ${filterBar(d,false)}
@@ -218,8 +262,17 @@ function anhangHTML(d,t){
   if(a.own)h+=`<p class="anl"><b>${a.ws?'Diese Aufgabe':'Aufgabe einzeln'}</b>: nur ${pg(a.own)} aus der Prüfung, ohne den Rest.</p><div class="row"><a class="btn pri" href="${esc(a.own.f)}" download="${esc(nm(taskLabel(t)))}">Aufgabenseite als PDF</a><a class="btn ghost" target="_blank" rel="noopener" data-pv="${esc(a.own.f)}" href="${esc(a.own.f)}">ansehen</a></div>`;
   return h+'</div>';
 }
+function umTaskHTML(d,t,um){
+  if(!um)return'';
+  let own=((um.aufgaben||{})[t.id]||[]).filter(r=>umDoc(r.d)),lab='Passt genau zu dieser Aufgabe';
+  if(!own.length&&t.main)own=((um.aufgaben||{})[t.main]||[]).filter(r=>umDoc(r.d));
+  if(!own.length){const seen=new Set();own=[];(t.blocks||[]).forEach(([l,b])=>{const B=(d.lb(l)||{}).blocks;if(!B||!B[b])return;B[b].items.forEach((_,ii)=>((um.themen||{})[`${l}.${b}.${ii}`]||[]).forEach(r=>{const k=r.d+'|'+r.p;if(!seen.has(k)&&umDoc(r.d)){seen.add(k);own.push(r)}}))});own=own.slice(0,4);lab='Zum Themenblock dieser Aufgabe'}
+  const lsg=(um.lsg||{})[t.y];
+  if(!own.length&&!lsg)return'';
+  return `<div class="panel umt"><h3>Im Unterricht nachlesen</h3><p class="anl">${own.length?lab+'. Öffnet direkt auf der passenden Seite.':''}</p>${own.map(r=>`<div class="umrow">${umLink(r,'umlink big')}${r.h?`<small>${esc(r.h)}</small>`:''}</div>`).join('')}${lsg&&umDoc(lsg)?`<div class="row" style="margin-top:10px"><a class="btn" href="#" data-um="${esc(lsg)}" data-pg="1">${esc(umDoc(lsg).t)}</a></div>`:''}</div>`;
+}
 async function viewTask(id,tid){
-  const d=await loadFach(id);await loadState(id);const t=d.byId[tid];if(!t)return await viewFach(id);
+  const d=await loadFach(id);await loadState(id);const t=d.byId[tid];if(!t)return await viewFach(id);const um=await loadUM(id);
   const m=d.byId[t.main];const p=pr(t.id);const lbs=d.lbOf(t);const c=(d.lb(lbs[0])||{}).col||'#6a8dff';
   app.innerHTML=`<div class="crumbs"><a href="#/">Fächer</a> › <a href="${href('f',id)}">${esc(d.name)}</a> › ${lbs.map(n=>`<a href="${href('f',id,'lb',n)}">LB ${n}</a>`).join(', ')} › ${esc(t.y)} ${esc(taskLabel(t))}</div>
   <h1 style="font-size:clamp(22px,4vw,32px)">${esc(t.part==='A'||!(m&&m.title)?taskTitle(d,t):taskLabel(t)+' · '+m.title)}</h1>
@@ -227,6 +280,7 @@ async function viewTask(id,tid){
   ${m&&m.text&&m.id!==t.id?`<details class="aus"${m.text.length<1100?' open':''}><summary>Ausgangslage der Gesamtaufgabe</summary><div class="ft" style="margin-top:8px">${fmtText(m.text)}</div></details>`:''}
   <div class="panel"><div class="ft">${fmtText(t.text)}</div>${d.pdfonly?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Formeln, Grafiken und Tabellen fehlen in diesem Text. Die vollständige Aufgabe steht im PDF.</p>':t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   ${anhangHTML(d,t)}
+  ${umTaskHTML(d,t,um)}
   ${nachHTML(d,t)}
   <div class="row"><a class="btn pri" target="_blank" rel="noopener" data-pv="${esc(d.pdfs[t.y])}" data-pg="${t.page}" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a>${(d.lsg||{})[t.y]?`<a class="btn" target="_blank" rel="noopener" data-pv="${esc(d.lsg[t.y])}" href="${esc(d.lsg[t.y])}">${esc(d.lsgname||'Lösung')} als PDF</a>`:''}<button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${tmin(t)*60}">${tmin(t)}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
@@ -253,9 +307,9 @@ function loadPdfjs(){
     sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';ok(pdfjsLib)};sc.onerror=()=>{pdfjsP=null;no(new Error('pdf.js'))};document.head.appendChild(sc)});
   return pdfjsP;
 }
-async function openPdf(url,page){
+async function openPdf(url,page,nm){
   document.getElementById('pvw')?.remove();
-  const name=decodeURIComponent(url.split('/').pop().split('#')[0]);
+  const name=nm||decodeURIComponent(url.split('/').pop().split('#')[0].split('?')[0]);
   const w=document.createElement('div');w.id='pvw';
   w.innerHTML=`<div class="pvb"><button type="button" class="btn" data-pv-x="prev" aria-label="Vorherige Seite">‹</button><span class="pvn" id="pvn">…</span><button type="button" class="btn" data-pv-x="next" aria-label="Nächste Seite">›</button><span class="sp"></span><button type="button" class="btn" data-pv-x="zo" aria-label="Verkleinern">−</button><button type="button" class="btn" data-pv-x="zi" aria-label="Vergrößern">+</button><a class="btn" href="${esc(url)}" download="${esc(name)}">Laden</a><button type="button" class="btn pri" data-pv-x="close">Schließen</button></div><div class="pvs" id="pvs"><div class="pvl" id="pvl">PDF wird geladen …</div><canvas id="pvc"></canvas></div>`;
   document.body.appendChild(w);document.body.style.overflow='hidden';
@@ -295,6 +349,11 @@ document.addEventListener('click',ev=>{
   if(!a||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button)return;
   ev.preventDefault();openPdf(a.dataset.pv,a.dataset.pg);
 });
+document.addEventListener('click',async ev=>{
+  const a=ev.target.closest&&ev.target.closest('[data-um]');if(!a)return;ev.preventDefault();
+  const doc=umDoc(a.dataset.um);if(!doc)return;
+  try{const u=await umUrl(doc.f);openPdf(u,a.dataset.pg,doc.t.replace(/[\\/:*?"<>|]/g,'')+'.pdf')}catch(e){toast('Unterlage lässt sich gerade nicht laden.')}
+});
 
 /* ---------- Ereignisse ---------- */
 document.addEventListener('click',async ev=>{
@@ -321,7 +380,7 @@ document.addEventListener('click',async ev=>{
   if(a==='openfile'){openFile(b.dataset.id);return}
   if(a==='delfile'){delFile(b.dataset.id);return}
 });
-document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.dataset.act==='upload')uploadFiles(i)});
+document.addEventListener('change',ev=>{const i=ev.target;if(i.dataset&&i.dataset.act==='upload')uploadFiles(i);else if(i.dataset&&i.dataset.act==='umupload')umUpload(i)});
 document.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.id==='tn')debounce('tn',()=>setProg(t.dataset.id,{note:t.value}));
