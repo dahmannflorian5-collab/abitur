@@ -26,6 +26,7 @@ async function loadFach(id){
   const d=await getJSON('data/'+id+'.json');
   try{d.att=await getJSON('data/anhang-'+id+'.json')}catch(e){d.att={}}
   try{d.ref=await getJSON('data/nachschlagen-'+id+'.json')}catch(e){d.ref=null}
+  try{d.lern=await getJSON('data/lernen-'+id+'.json')}catch(e){d.lern={}}
   d.T=d.tasks.filter(t=>t.part!=='M');
   d.byId=Object.fromEntries(d.tasks.map(t=>[t.id,t]));
   d.lbOf=t=>[...new Set((t.blocks||[]).map(b=>b[0]))];
@@ -179,7 +180,7 @@ async function viewLB(id,n){
   <div class="row" style="margin-top:6px"><span class="pill">${s.n} Aufgaben</span><span class="pill">${s.done} gelöst</span><span class="pill">kam in ${l.b} von 30 langen Aufgaben vor</span><span class="pill">Teil A: ${esc(l.a)}</span></div></div></div>
   <h2>Themen</h2>
   ${l.blocks.map((b,bi)=>`<details class="blk" style="--c:${l.col}" ${bi===0?'open':''}><summary><span>${esc(b.name)}</span><span class="sp"></span><button class="act" data-act="blockfilter" data-k="${n}.${bi}" type="button">passt zu ${d.blkN[n+'.'+bi]||0} Aufgaben</button></summary>
-   <div class="items">${b.items.map((it,ii)=>{const k=`${n}.${bi}.${ii}`,st=S.ampel[k]||'neu';return `<div class="it"><button class="dot ${st}" data-act="ampel" data-k="${k}" title="${AMPT[st]}" aria-label="Lernampel: ${AMPT[st]}" type="button"></button><div><b>${esc(it.n)}</b>${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<small>${esc(it.t)}${it.abi.length?' · Abi: '+esc(it.abi.join(', ')):''}</small></div></div>`}).join('')}</div></details>`).join('')}
+   <div class="items">${b.items.map((it,ii)=>{const k=`${n}.${bi}.${ii}`,st=S.ampel[k]||'neu';return `<div class="it"><button class="dot ${st}" data-act="ampel" data-k="${k}" title="${AMPT[st]}" aria-label="Lernampel: ${AMPT[st]}" type="button"></button><div><b>${esc(it.n)}</b>${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}<small>${esc(it.t)}${it.abi.length?' · Abi: '+esc(it.abi.join(', ')):''}</small>${d.lern&&d.lern[k]?`<a class="lernlink" href="${esc(d.lern[k])}">Lernseite öffnen</a>`:''}</div></div>`}).join('')}</div></details>`).join('')}
   <h2 id="aufg">Aufgaben</h2>
   ${F.block&&F.block.startsWith(n+'.')?`<div class="chips"><button class="chip on" data-act="flt" data-k="block" data-v="" type="button">Themenblock: ${esc(l.blocks[+F.block.split('.')[1]].name)} ✕</button></div>`:''}
   ${filterBar(d,false)}

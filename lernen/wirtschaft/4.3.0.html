@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kredite und Darlehen · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/4">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 4 Finanzierung · Fremdfinanzierung</div>
+<h1>Kredite und Darlehen</h1>
+<p class="lead">Ein Darlehen ist geliehenes Geld, das ein Unternehmen nach festem Plan zurückzahlt. Hier lernst du von vorn, was Zinsen, Tilgung und Annuität sind, und vor allem, was ein Disagio ist, warum es den Kredit teurer macht und wie du den effektiven Zins ausrechnest.</p>
+<div><span class="tag fs">Formelsammlung S. 4</span><span class="tag">Fremdfinanzierung</span><span class="tag">kam in 7 Abi-Teilaufgaben vor</span></div>
+</div></header>
+<section class="band" id="start"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<p>Stell dir vor, die CoolSit KG will eine neue Maschine für 100.000 € kaufen, hat das Geld aber nicht. Sie geht zur Bank. Ab hier fallen ständig dieselben Begriffe. Lies sie einmal in Ruhe, alles Weitere baut darauf auf.</p>
+<div class="gl">
+<div><b>Kredit</b>Geld, das man sich leiht und später zurückgibt. Oberbegriff für alle Arten.</div>
+<div><b>Darlehen</b>Ein langfristiger Kredit (mehrere Jahre). Er wird in einer Summe ausgezahlt und nach einem festen Plan zurückgezahlt.<i>Im Gegensatz dazu: Kontokorrentkredit, der kurzfristig und schwankend ist.</i></div>
+<div><b>Darlehensbetrag (Nennbetrag)</b>Die Summe, die im Vertrag steht. Auf sie beziehen sich Zinsen und Rückzahlung. Beispiel: 100.000 €.</div>
+<div><b>Zins (Nominalzins)</b>Der Preis fürs Leihen, in Prozent pro Jahr, so wie er im Vertrag steht. 5 % von 100.000 € sind 5.000 € im Jahr.</div>
+<div><b>Tilgung</b>Der Teil der Zahlung, mit dem du die Schuld wirklich zurückzahlst. Zinsen sind kein Abzahlen, sie sind nur der Preis.</div>
+<div><b>Restschuld</b>Was du der Bank noch schuldest. Sie sinkt nur durch Tilgung. Zinsen rechnet man immer auf die Restschuld am Jahresanfang.</div>
+<div><b>Annuität</b>Die jährliche Gesamtzahlung bei einem Annuitätendarlehen: Zins + Tilgung, jedes Jahr gleich hoch.</div>
+<div><b>Disagio (Damnum)</b>Ein Abschlag bei der Auszahlung. Die Bank zahlt weniger aus, als du zurückzahlen musst. Bei 4 % Disagio bekommst du von 100.000 € nur 96.000 €.<i>Gegenteil: Agio, ein Aufschlag.</i></div>
+<div><b>Auszahlungsbetrag</b>Was wirklich auf dem Konto ankommt: Darlehensbetrag minus Disagio.</div>
+<div><b>Effektiver Jahreszins</b>Was der Kredit wirklich kostet, wenn man das Disagio mitrechnet. Er ist bei Disagio immer höher als der Nominalzins.</div>
+<div><b>Liquidität</b>Ob ein Unternehmen seine Rechnungen bezahlen kann. „Aus Liquiditätssicht“ heißt: Wie viel Geld fließt in welchem Jahr ab?</div>
+<div><b>Laufzeit</b>Wie viele Jahre das Darlehen läuft, bis alles zurückgezahlt ist.</div>
+</div>
+</div></section>
+
+<section class="band" id="disagio"><div class="in">
+<h2>Das Disagio Schritt für Schritt</h2>
+<p class="lead">Das Disagio ist der Punkt, der am häufigsten verwirrt. Darum ganz langsam.</p>
+<div class="two wide">
+<div>
+<ol class="steps">
+<li><b>Der Vertrag</b>Die KG vereinbart ein Darlehen über 100.000 € zu 4 % Zinsen, Disagio 4 %.</li>
+<li><b>Die Auszahlung</b>Die Bank behält das Disagio gleich ein: 4 % von 100.000 € = 4.000 €. Auf dem Konto kommen nur 96.000 € an.</li>
+<li><b>Die Zinsen</b>Trotzdem zahlt die KG Zinsen auf die vollen 100.000 €, also 4.000 € im Jahr, nicht auf die 96.000 €.</li>
+<li><b>Die Rückzahlung</b>Zurückgezahlt (getilgt) werden auch die vollen 100.000 €.</li>
+<li><b>Das Ergebnis</b>Die KG hatte nur 96.000 € zur Verfügung, zahlt aber für 100.000 € zurück und Zinsen. Die 4.000 € Disagio sind also nichts anderes als Zinsen, die sie gleich am Anfang zahlt.</li>
+</ol>
+</div>
+<div>
+<div class="ctl">
+<div><label for="g-k">Darlehensbetrag (€)</label><input type="number" id="g-k" value="100000" step="1000" min="1000"></div>
+<div><label for="g-d">Disagio (%)</label><input type="number" id="g-d" value="4" step="0.5" min="0" max="20"></div>
+</div>
+<svg id="g-svg" viewBox="0 0 520 250" role="img" aria-label="Balken: ausgezahlt gegen zurückzuzahlen"></svg>
+<p class="note">Beispielzahlen. Ändere sie und schau, wie die Lücke wächst.</p>
+</div>
+</div>
+
+<div class="merk"><p>Merksatz: Disagio = Zinsen, die vorab abgezogen werden. Du bekommst weniger, zahlst aber auf den vollen Betrag Zinsen und tilgst den vollen Betrag.</p></div>
+
+<h3>Warum macht man so etwas überhaupt?</h3>
+<p>Für die Bank: Sie bekommt einen Teil ihres Ertrags sofort. Im Gegenzug bietet sie meist einen niedrigeren Nominalzins an. Für das Unternehmen: Der niedrige Nominalzins senkt die laufenden Zinszahlungen in den nächsten Jahren, und das Disagio darf als Aufwand über die Laufzeit verteilt werden. Ob sich das lohnt, zeigt erst der effektive Zins.</p>
+
+<h3>Wenn ein bestimmter Betrag ankommen muss</h3>
+<p>Typischer Abi-Fall: Die Maschine kostet einen festen Betrag, und genau der muss ausgezahlt werden. Dann musst du rückwärts rechnen, denn das Darlehen muss größer sein.</p>
+<div class="f">Darlehensbetrag = <span class="frac"><span>benötigter Auszahlungsbetrag</span><span>1 − Disagio in % ÷ 100</span></span><small>Weil der Auszahlungsbetrag (100 % − Disagio) des Darlehens ist. Bei 4 % Disagio: Auszahlung = 96 % des Darlehens.</small></div>
+<div class="ctl" style="max-width:520px">
+<div><label for="r-a">Benötigt (€)</label><input type="number" id="r-a" value="72000" step="100" min="100"></div>
+<div><label for="r-d">Disagio (%)</label><input type="number" id="r-d" value="4" step="0.5" min="0" max="20"></div>
+</div>
+<p class="calc" id="r-out"></p>
+<div class="warn"><b>Typischer Fehler:</b> 72.000 € + 4 % = 74.880 € rechnen. Das ist falsch, denn 4 % von 74.880 € sind 2.995,20 €, ausgezahlt würden nur 71.884,80 €. Richtig ist durch 0,96 teilen.</div>
+</div></section>
+
+<section class="band" id="effektiv"><div class="in">
+<h2>Effektiven Zins ausrechnen</h2>
+<p>Der Nominalzins sagt nur, wie viel Zinsen auf den Vertragsbetrag anfallen. Wegen des Disagios ist der echte Preis höher. Die Formelsammlung (S. 4) gibt dafür eine Näherungsformel für den anfänglichen effektiven Jahreszins:</p>
+<div class="f">effektiver Jahreszins in % = <span class="frac"><span><span style="color:var(--red)">Jahreszins<sub>nom</sub> in €</span> + <span style="color:var(--emd)">Disagio in € ÷ Laufzeit</span></span><span>Auszahlungsbetrag</span></span> · 100
+<small>Oben steht, was der Kredit pro Jahr kostet: die normalen Zinsen in Euro plus der Teil des Disagios, der auf ein Jahr fällt. Unten steht, was du wirklich bekommen hast. Kosten pro Jahr durch Geld, das man bekommen hat, mal 100, ergibt den Prozentsatz.</small></div>
+
+<div class="ctl">
+<div><label for="e-k">Darlehensbetrag (€)</label><input type="number" id="e-k" value="100000" step="1000" min="1000"></div>
+<div><label for="e-p">Nominalzins (%)</label><input type="number" id="e-p" value="4" step="0.1" min="0"></div>
+<div><label for="e-d">Disagio (%)</label><input type="number" id="e-d" value="4" step="0.5" min="0" max="20"></div>
+<div><label for="e-n">Laufzeit (Jahre)</label><input type="number" id="e-n" value="5" step="1" min="1" max="30"></div>
+</div>
+<ol class="steps" id="e-steps"></ol>
+<div class="out" id="e-out"></div>
+
+<h3>Zwei Angebote vergleichen</h3>
+<p>So kommt es im Abi: Ein Angebot hat einen höheren Nominalzins ohne Disagio, das andere einen niedrigeren mit Disagio. Welches ist günstiger? Der effektive Zins entscheidet.</p>
+<div class="two">
+<div class="box"><b>Angebot A</b>
+<div class="ctl"><div><label for="a-p">Nominalzins (%)</label><input type="number" id="a-p" value="5" step="0.1" min="0"></div><div><label for="a-d">Disagio (%)</label><input type="number" id="a-d" value="0" step="0.5" min="0" max="20"></div></div></div>
+<div class="box"><b>Angebot B</b>
+<div class="ctl"><div><label for="b-p">Nominalzins (%)</label><input type="number" id="b-p" value="4" step="0.1" min="0"></div><div><label for="b-d">Disagio (%)</label><input type="number" id="b-d" value="3" step="0.5" min="0" max="20"></div></div></div>
+</div>
+<p class="note">Darlehensbetrag und Laufzeit wie oben. Beispielzahlen.</p>
+<div id="ab-out"></div>
+
+<h3>Wo taucht das Disagio in der Rechnung auf?</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sicht</th><th>Was zählt</th><th>Disagio wird …</th></tr></thead>
+<tbody>
+<tr><td>Liquidität (Geldfluss)</td><td>Wie viel Geld fließt wann?</td><td>sofort wirksam: Es kommt bei der Auszahlung weniger Geld an. In den Folgejahren zahlst du nur Zinsen und Tilgung.</td></tr>
+<tr><td>Aufwand (Gewinn, Steuern)</td><td>Was mindert den Gewinn in welchem Jahr?</td><td>auf die Laufzeit verteilt: jedes Jahr Disagio ÷ Laufzeit als Zinsaufwand. In der Bilanz steht der Rest als aktiver Rechnungsabgrenzungsposten.</td></tr>
+<tr><td>Effektiver Zins</td><td>Was kostet der Kredit wirklich?</td><td>wie in der Formel: pro Jahr Disagio ÷ Laufzeit zu den Zinsen addiert.</td></tr>
+</tbody></table></div>
+<div class="merk"><p>Wird gefragt, welches Angebot den Gewinn (und damit die gewinnabhängigen Steuern) stärker senkt, rechnest du mit Aufwand: Zinsen + Disagio ÷ Laufzeit. Wird nach Liquidität gefragt, rechnest du mit Zahlungen: Zinsen + Tilgung je Jahr.</p></div>
+</div></section>
+
+<section class="band" id="tilgung"><div class="in">
+<h2>Drei Arten zurückzuzahlen</h2>
+<p class="lead">Die Tilgungsart legt fest, wie die 100.000 € über die Jahre zurückfließen. Insgesamt wird immer der volle Betrag getilgt, aber die Zinsen und die Belastung je Jahr sind verschieden.</p>
+<div class="seg" data-g="dt" data-d="rate"><button data-v="rate">Ratentilgung</button><button data-v="ann">Annuitätentilgung</button><button data-v="end">Endfällig</button></div>
+<div class="ctl">
+<div><label for="d-k">Darlehensbetrag (€)</label><input type="number" id="d-k" value="100000" min="1000" step="1000"></div>
+<div><label for="d-p">Nominalzins (% p. a.)</label><input type="number" id="d-p" value="5" min="0.1" step="0.1"></div>
+<div><label for="d-n">Laufzeit (Jahre)</label><input type="number" id="d-n" value="5" min="1" max="30" step="1"></div>
+</div>
+<p id="d-erk" class="box"></p>
+<div class="legend"><span><i style="background:var(--em)"></i>Tilgung</span><span><i style="background:var(--red)"></i>Zinsen</span></div>
+<svg id="d-svg" viewBox="0 0 640 250" role="img" aria-label="Zins und Tilgung je Jahr"></svg>
+<div class="scroll"><table id="d-tab"></table></div>
+<p class="note">Beispielzahlen. Zahlungen jeweils am Jahresende.</p>
+
+<h3>So rechnest du jede Zeile</h3>
+<ol class="steps">
+<li><b>Zinsen</b>Restschuld am Jahresanfang · Zinssatz ÷ 100.</li>
+<li><b>Tilgung</b>Ratentilgung: Darlehen ÷ Laufzeit (immer gleich). Annuität: Annuität − Zinsen. Endfällig: 0 bis zum letzten Jahr, dann alles.</li>
+<li><b>Zahlung</b>Zinsen + Tilgung. Das ist die Liquiditätsbelastung des Jahres.</li>
+<li><b>Neue Restschuld</b>alte Restschuld − Tilgung. Dann nächste Zeile.</li>
+</ol>
+
+<h3>Die Annuität</h3>
+<div class="f">Annuität = Darlehen · Annuitätenfaktor = Zins + Tilgung</div>
+<div class="f">Annuitätenfaktor = <span class="frac"><span>i · (1 + i)<sup>n</sup></span><span>(1 + i)<sup>n</sup> − 1</span></span> &nbsp;&nbsp; i = <span class="frac"><span>p</span><span>100</span></span>, n = Laufzeit in Jahren<small>Bei 5 % ist i = 0,05. Tipp für den ClassPad: erst (1 + i)<sup>n</sup> ausrechnen und speichern, dann einsetzen.</small></div>
+<p id="d-af" class="calc"></p>
+
+<div class="scroll"><table class="stack">
+<thead><tr><th>Art</th><th>Tilgung</th><th>Zinsen</th><th>Belastung je Jahr</th><th>Gut, wenn</th></tr></thead>
+<tbody>
+<tr><td>Ratentilgung</td><td>jedes Jahr gleich</td><td>sinken</td><td>am Anfang am höchsten, dann fallend</td><td>am Anfang genug Geld da ist; insgesamt am wenigsten Zinsen</td></tr>
+<tr><td>Annuitätentilgung</td><td>steigt jedes Jahr</td><td>sinken</td><td>immer gleich</td><td>gleichbleibende, planbare Belastung gewünscht</td></tr>
+<tr><td>Endfällig</td><td>alles im letzten Jahr</td><td>immer gleich</td><td>niedrig, am Ende sehr hoch</td><td>die Investition erst später Geld bringt; insgesamt am meisten Zinsen</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="fehler"><div class="in">
+<h2>Stolperfallen und Abi-Bezug</h2>
+<div class="warn"><b>Zinsen auf den Auszahlungsbetrag:</b> falsch. Zinsen rechnet man immer auf den Darlehensbetrag bzw. die Restschuld, nie auf die 96.000 €.</div>
+<div class="warn"><b>Prozent statt Euro in der Formel:</b> Im Zähler der Effektivzins-Formel steht der Zins in Euro (z. B. 4.000 €), nicht „4 %“.</div>
+<div class="warn"><b>Disagio nicht durch die Laufzeit teilen:</b> Im Zähler steht nur der Jahresanteil des Disagios.</div>
+<div class="warn"><b>Annuität und Tilgung verwechseln:</b> Die Annuität ist die ganze Zahlung. Die Tilgung ist nur der Teil davon, der die Schuld senkt.</div>
+<div class="abi"><b>Im Abi gefragt:</b> Annuität in 2016-17 B2, 2017-18 A4 und B1, 2018-19 B1, 2019-20 Nachprüfung B3, 2021-22 B3. Disagio in 2019-20 Nachprüfung B3, 2020-21 B2, 2021-22 B3 (Kreditangebote „aus Liquiditätssicht“ vergleichen) und 2022-23 B2 (Kredit mit Disagio gegen Leasing). Typische Operatoren: berechnen, vergleichen, begründet entscheiden.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/4">Zurück zu LB 4 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html" class="cur" aria-current="page">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,eur,num,val,pct}=L;
+const plan=(K,p,n,art)=>{const i=p/100,rows=[];let R=K;const af=i>0?i*(1+i)**n/((1+i)**n-1):1/n,an=K*af;
+for(let t=1;t<=n;t++){const z=R*i;let tg=art==='rate'?K/n:art==='ann'?an-z:0;if(t===n)tg=R;rows.push({t,R,z,tg,zahl:z+tg});R-=tg}return {rows,an,af}};
+function render(){
+// Disagio-Balken
+{const K=Math.max(val('g-k'),1),d=val('g-d'),dE=K*d/100,aus=K-dE;const W=520,top=30,bot=200,mx=K*1.15,y=v=>bot-(v/mx)*(bot-top);
+let s=`<line x1="20" y1="${bot}" x2="500" y2="${bot}" stroke="var(--mut)"/>`;
+s+=`<rect x="70" y="${y(aus)}" width="140" height="${bot-y(aus)}" rx="8" fill="var(--em)"/><text x="140" y="${y(aus)+26}" text-anchor="middle" font-size="16" font-weight="700" fill="#04140d">${eur(aus,0)}</text><text x="140" y="${bot+20}" text-anchor="middle" font-size="13" fill="var(--mut)">kommt auf dem Konto an</text>`;
+s+=`<rect x="70" y="${y(K)}" width="140" height="${y(aus)-y(K)}" rx="6" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/>`;
+s+=`<rect x="310" y="${y(K)}" width="140" height="${bot-y(K)}" rx="8" fill="var(--pk)"/><text x="380" y="${y(K)-8}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${eur(K,0)}</text><text x="380" y="${bot+20}" text-anchor="middle" font-size="13" fill="var(--mut)">wird getilgt und verzinst</text>`;
+if(dE>0)s+=`<line x1="214" y1="${(y(K)+y(aus))/2}" x2="300" y2="${(y(K)+y(aus))/2}" stroke="var(--red)" stroke-width="2"/><text x="257" y="${(y(K)+y(aus))/2-8}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">Disagio ${eur(dE,0)}</text>`;
+$('g-svg').innerHTML=s;}
+// Rückwärts
+{const a=val('r-a'),d=val('r-d'),K=a/(1-d/100);$('r-out').innerHTML=`Darlehen = ${eur(a)} ÷ ${num(1-d/100,4)} = <b>${eur(K)}</b>. Probe: ${eur(K)} − ${num(d,1)} % Disagio (${eur(K*d/100)}) = ${eur(K*(1-d/100))}.`;}
+// Effektiv
+{const K=val('e-k'),p=val('e-p'),d=val('e-d'),n=Math.max(1,Math.round(val('e-n')));const z=K*p/100,dE=K*d/100,aus=K-dE,dj=dE/n,eff=aus>0?(z+dj)/aus*100:0;
+$('e-steps').innerHTML=[`<b>Zinsen in € pro Jahr</b>${eur(K,0)} · ${num(p,2)} % = ${eur(z)}`,`<b>Disagio in €</b>${eur(K,0)} · ${num(d,2)} % = ${eur(dE)}`,`<b>Disagio pro Jahr</b>${eur(dE)} ÷ ${n} Jahre = ${eur(dj)}`,`<b>Auszahlungsbetrag</b>${eur(K,0)} − ${eur(dE)} = ${eur(aus)}`,`<b>Einsetzen</b>(${eur(z)} + ${eur(dj)}) ÷ ${eur(aus)} · 100 = <b>${num(eff,2)} %</b>`].map(x=>`<li>${x}</li>`).join('');
+$('e-out').innerHTML=`<div><small>Nominalzins</small><b>${pct(p)}</b></div><div class="hi"><small>effektiver Jahreszins</small><b>${pct(eff)}</b></div><div><small>Aufschlag durch Disagio</small><b>${num(eff-p,2)} Prozentpunkte</b></div>`;
+const ef=(pp,dd)=>{const zz=K*pp/100,de=K*dd/100,au=K-de;return au>0?(zz+de/n)/au*100:0};
+const A=ef(val('a-p'),val('a-d')),B=ef(val('b-p'),val('b-d'));
+const pa=plan(K,val('a-p'),n,'end'),pb=plan(K,val('b-p'),n,'end');
+$('ab-out').innerHTML=`<div class="out"><div class="${A<=B?'hi':''}"><small>Angebot A effektiv</small><b>${pct(A)}</b></div><div class="${B<A?'hi':''}"><small>Angebot B effektiv</small><b>${pct(B)}</b></div><div><small>Auszahlung A / B</small><b>${eur(K*(1-val('a-d')/100),0)} / ${eur(K*(1-val('b-d')/100),0)}</b></div></div><p>${Math.abs(A-B)<0.005?'Beide Angebote kosten effektiv gleich viel.':`Angebot ${A<B?'A':'B'} ist effektiv günstiger.`} Beachte: Angebot B zahlt jedes Jahr ${val('b-p')<val('a-p')?'weniger':'mehr'} Zinsen (${eur(pb.rows[0].z,0)} statt ${eur(pa.rows[0].z,0)}), dafür kommt ${val('b-d')>val('a-d')?'weniger':'mehr'} Geld an. Aus Liquiditätssicht kann deshalb auch das effektiv teurere Angebot passen, wenn die laufenden Zahlungen niedriger sein sollen.</p>`;}
+// Tilgung
+{const K=Math.max(val('d-k'),1),p=val('d-p'),n=Math.min(30,Math.max(1,Math.round(val('d-n'))));const art=L.state.dt;const P=plan(K,p,n,art);
+const E={rate:`Ratentilgung: Jedes Jahr wird derselbe Betrag getilgt (${eur(K/n,0)}). Weil die Restschuld sinkt, sinken die Zinsen, und die Gesamtzahlung wird jedes Jahr kleiner.`,ann:`Annuitätentilgung: Die Gesamtzahlung bleibt jedes Jahr gleich (${eur(P.an,2)}). Am Anfang ist ein großer Teil davon Zins, später fast nur Tilgung.`,end:`Endfällig: In den ersten Jahren zahlst du nur Zinsen (${eur(K*p/100,0)} pro Jahr). Im letzten Jahr kommt die ganze Tilgung auf einmal.`};
+$('d-erk').textContent=E[art];
+const W=640,top=26,bot=210,left=10,right=W-10,mx=Math.max(...P.rows.map(r=>r.zahl))*1.12||1,y=v=>bot-(v/mx)*(bot-top),step=(right-left)/n,bw=Math.min(70,step*0.7);
+let s=`<line x1="${left}" y1="${bot}" x2="${right}" y2="${bot}" stroke="var(--mut)"/>`;
+P.rows.forEach((r,k)=>{const x=left+k*step+(step-bw)/2,yt=y(r.tg),yz=y(r.tg+r.z);s+=`<rect x="${x}" y="${yt}" width="${bw}" height="${bot-yt}" fill="var(--em)"/><rect x="${x}" y="${yz}" width="${bw}" height="${yt-yz}" fill="var(--red)"/>`;
+if(n<=10)s+=`<text x="${x+bw/2}" y="${yz-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(r.zahl,0)}</text>`;if(n<=15||k%2==0)s+=`<text x="${x+bw/2}" y="${bot+16}" text-anchor="middle" font-size="12" fill="var(--mut)">J${r.t}</text>`});
+$('d-svg').innerHTML=s;
+const sz=P.rows.reduce((a,r)=>a+r.z,0);
+$('d-tab').innerHTML=`<thead><tr><th>Jahr</th><th class="r">Restschuld Anfang</th><th class="r">Zinsen</th><th class="r">Tilgung</th><th class="r">Zahlung</th></tr></thead><tbody>${P.rows.map(r=>`<tr><td>${r.t}</td><td class="r">${num(r.R)}</td><td class="r">${num(r.z)}</td><td class="r">${num(r.tg)}</td><td class="r">${num(r.zahl)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Summe</td><td></td><td class="r">${num(sz)}</td><td class="r">${num(K)}</td><td class="r">${num(sz+K)}</td></tr></tfoot>`;
+const i=p/100;$('d-af').innerHTML=`Mit deinen Zahlen: i = ${num(i,4)}, (1 + i)<sup>${n}</sup> = ${num((1+i)**n,6)}, Annuitätenfaktor = ${num(P.af,6)}, Annuität = ${eur(K,0)} · ${num(P.af,6)} = <b>${eur(P.an)}</b>.`;}
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

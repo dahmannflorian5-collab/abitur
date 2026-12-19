@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aktienarten · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/4">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 4 Finanzierung · Aktiengesellschaft</div>
+<h1>Aktienarten</h1>
+<p class="lead">Jede Aktie lässt sich nach drei Fragen einordnen: Wie wird der Anteil am Grundkapital ausgedrückt, wie wird der Aktionär erfasst, und welche Rechte hat er? Hier lernst du von vorn, was eine Aktie ist, und baust dir die Arten selbst zusammen.</p>
+<div><span class="tag">auswendig</span><span class="tag">Aktiengesellschaft</span><span class="tag">Stückaktie fast in jeder AG-Aufgabe</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Von vorn: Was ist eine Aktie?</h2>
+<div class="two">
+<div>
+<p>Eine Aktiengesellschaft (AG) braucht Eigenkapital. Dafür teilt sie ihr Grundkapital in viele kleine, gleich große Stücke auf: die Aktien. Wer eine Aktie kauft, gibt der AG Geld und wird dafür Miteigentümer. Er ist kein Gläubiger, er bekommt also keinen festen Zins und auch kein Geld zurück. Er verdient über Dividenden und darüber, dass der Kurs steigt.</p>
+<p>Schieb unten an der Zahl der Aktien. Du siehst, wie groß ein Stück vom Grundkapital ist und welchen Anteil du mit deinen Aktien hast.</p>
+<div class="ctl">
+<div><label for="p-gk">Grundkapital (€)</label><input type="number" id="p-gk" value="1000000" step="100000" min="50000"></div>
+<div><label for="p-a">Anzahl Aktien</label><input type="number" id="p-a" value="200000" step="10000" min="1"></div>
+<div><label for="p-m">Deine Aktien</label><input type="number" id="p-m" value="20000" step="1000" min="0"></div>
+</div>
+<p class="calc" id="p-out"></p>
+</div>
+<svg id="p-svg" viewBox="0 0 300 300" role="img" aria-label="Kreis: dein Anteil am Grundkapital"></svg>
+</div>
+<div class="gl">
+<div><b>Aktiengesellschaft (AG)</b>Kapitalgesellschaft, deren Grundkapital in Aktien zerlegt ist. Mindestens 50.000 € Grundkapital. Die Aktionäre haften nur mit ihrer Einlage.</div>
+<div><b>Grundkapital = gezeichnetes Kapital</b>Die feste Summe in der Satzung. Steht in der Bilanz im Eigenkapital.</div>
+<div><b>Aktionär</b>Besitzer einer Aktie, also Miteigentümer der AG.</div>
+<div><b>Dividende</b>Gewinnanteil, den die AG je Aktie ausschüttet. Die Hauptversammlung beschließt sie.</div>
+<div><b>Kurs</b>Preis der Aktie an der Börse. Er hängt von Angebot und Nachfrage ab und hat mit dem Nennwert nichts zu tun.</div>
+<div><b>Hauptversammlung</b>Treffen der Aktionäre. Dort wird abgestimmt, z. B. über Gewinnverwendung, Entlastung von Vorstand und Aufsichtsrat, Kapitalerhöhung.</div>
+<div><b>Aktienregister</b>Liste, in der die AG bei Namensaktien Name, Anschrift und Stückzahl ihrer Aktionäre führt.</div>
+<div><b>Vinkulierung</b>Die Übertragung der Aktie braucht die Zustimmung der AG. Kommt von lateinisch vinculum, Fessel.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Bau dir eine Aktie zusammen</h2>
+<p class="lead">Die drei Merkmale sind voneinander unabhängig. Eine Aktie hat immer genau eine Antwort auf jede Frage, zum Beispiel „Stückaktie, Namensaktie, Stammaktie“.</p>
+<div class="two">
+<div>
+<h3>1. Wie wird der Anteil am Grundkapital ausgedrückt?</h3>
+<div class="seg" data-g="a1" data-d="stueck"><button data-v="nenn">Nennwertaktie</button><button data-v="stueck">Stückaktie</button></div>
+<h3>2. Wie wird der Aktionär erfasst?</h3>
+<div class="seg" data-g="a2" data-d="nam"><button data-v="inh">Inhaberaktie</button><button data-v="nam">Namensaktie</button><button data-v="vink">vinkulierte Namensaktie</button></div>
+<h3>3. Welche Rechte hat er?</h3>
+<div class="seg" data-g="a3" data-d="stamm"><button data-v="stamm">Stammaktie</button><button data-v="vorz">Vorzugsaktie</button></div>
+</div>
+<div class="box" id="card" aria-live="polite" style="border:2px solid var(--ink)"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die drei Merkmale genauer</h2>
+<h3>Nennwertaktie oder Stückaktie</h3>
+<p>Bei der Nennwertaktie steht ein Betrag drauf, z. B. 5 €. Mindestens 1 €. Deinen Anteil rechnest du so: Nennwert ÷ Grundkapital. Bei der Stückaktie steht kein Betrag drauf. Alle Stückaktien sind gleich groß beteiligt. Für Rechnungen brauchst du dann den fiktiven (rechnerischen) Nennwert:</p>
+<div class="f">fiktiver Nennwert = <span class="frac"><span>Grundkapital</span><span>Aktienanzahl</span></span><small>Steht so in der Formelsammlung (S. 4). Auch er muss mindestens 1 € betragen. In Deutschland sind heute fast alle Aktien Stückaktien.</small></div>
+<h3>Inhaberaktie oder Namensaktie</h3>
+<p>Die Inhaberaktie gehört dem, der sie hat. Übertragen wird sie durch Einigung und Übergabe, wie ein Buch. Die AG weiß nicht, wer ihre Aktionäre sind. Seit 2016 sind Inhaberaktien nur noch erlaubt, wenn die AG börsennotiert ist oder die Aktien in einer Sammelurkunde verwahrt werden.</p>
+<p>Bei der Namensaktie steht der Aktionär im Aktienregister. Beim Verkauf wird umgeschrieben. Bei der vinkulierten Namensaktie muss die AG dem Verkauf zustimmen.</p>
+<div class="merk"><p>Warum geben immer mehr Unternehmen Namensaktien aus? Die AG kennt ihre Aktionäre und kann sie direkt ansprechen (Einladung zur Hauptversammlung, Informationen). Sie merkt früh, wenn jemand größere Pakete kauft und eine Übernahme vorbereitet. Mit Vinkulierung kann sie sogar steuern, wer Aktionär wird, etwa bei Familienunternehmen oder Versicherungen.</p></div>
+<h3>Stammaktie oder Vorzugsaktie</h3>
+<p>Die Stammaktie hat alle Rechte. Die Vorzugsaktie hat einen Vorteil bei der Dividende, meist eine Vorabdividende oder einen festen Mehrbetrag. Dafür hat sie in der Regel kein Stimmrecht. Vorzugsaktien ohne Stimmrecht dürfen höchstens die Hälfte des Grundkapitals ausmachen.</p>
+<p>Fällt der Vorzug aus und wird er (bei nachzahlbarem Vorzug) auch im Folgejahr nicht nachgeholt, bekommen die Vorzugsaktionäre ihr Stimmrecht zurück, bis nachgezahlt ist (§ 140 AktG).</p>
+<h3>Rechte eines Stammaktionärs</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Recht</th><th>Was es heißt</th></tr></thead>
+<tbody>
+<tr><td>Stimmrecht</td><td>In der Hauptversammlung abstimmen, je Aktie eine Stimme.</td></tr>
+<tr><td>Dividendenrecht</td><td>Anteil am ausgeschütteten Bilanzgewinn.</td></tr>
+<tr><td>Bezugsrecht</td><td>Bei einer Kapitalerhöhung junge Aktien im alten Verhältnis kaufen dürfen.</td></tr>
+<tr><td>Auskunftsrecht</td><td>In der Hauptversammlung Fragen an den Vorstand stellen.</td></tr>
+<tr><td>Recht auf Liquidationserlös</td><td>Wird die AG aufgelöst, bekommt man seinen Anteil am Restvermögen.</td></tr>
+<tr><td>Teilnahmerecht</td><td>An der Hauptversammlung teilnehmen.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Aktie als Finanzierungsinstrument</h2>
+<p>Gibt die AG neue Aktien aus, ist das Beteiligungsfinanzierung, also externe Eigenfinanzierung: Das Geld kommt von außen, ist aber Eigenkapital.</p>
+<div class="two">
+<div class="box"><b>Vorteile für die AG</b><ul><li>Geld steht unbefristet zur Verfügung, keine Rückzahlung.</li><li>Keine festen Zinsen, Dividende nur bei Gewinn.</li><li>Eigenkapitalquote steigt, das verbessert die Kreditwürdigkeit.</li><li>Große Summen über die Börse möglich.</li></ul></div>
+<div class="box"><b>Nachteile</b><ul><li>Stimmrechte und Gewinn werden auf mehr Aktionäre verteilt.</li><li>Kosten für Börsengang und Ausgabe.</li><li>Kursentwicklung beeinflusst das Ansehen, Übernahmegefahr.</li><li>Dividende ist steuerlich kein Aufwand (anders als Zinsen).</li></ul></div>
+</div>
+<div class="warn"><b>Typischer Fehler:</b> Nennwert und Kurs verwechseln. Der Nennwert ist ein Anteil am Grundkapital (Bilanz), der Kurs ist der Marktpreis (Börse). Eine Aktie mit 5 € Nennwert kann 120 € kosten.</div>
+<div class="warn"><b>Typischer Fehler:</b> Vorzugsaktie heißt nicht „mehr Rechte“. Sie hat einen Dividendenvorteil, verliert dafür meist das Stimmrecht.</div>
+<div class="abi"><b>Im Abi gefragt:</b> 2018-19 A4: „Charakterisieren Sie die Aktie als Beteiligungs- und Finanzierungsinstrument und erläutern Sie die Rechte der Aktionäre. Erklären Sie, warum immer mehr Unternehmen die Ausgabe von Namensaktien bevorzugen.“ Stückaktien stehen in fast jeder AG-Aufgabe (2018-19, 2019-20, 2020-21, 2022-23, 2023-24), dort brauchst du den fiktiven Nennwert für Kapitalerhöhung oder Bilanz.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Wenn du das Thema jemandem erklären könntest, stell die Lernampel in der App von Rot auf Gelb. Grün wird es, sobald du eine passende Abi-Aufgabe sauber gelöst hast.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/4">Zurück zu LB 4 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten zu deinen roten Themen</h2>
+<h3>LB 4 Finanzierung</h3><div class="more"><a href="4.1.1.html" class="cur" aria-current="page">Aktienarten</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,eur,num,val}=L;
+const A={nenn:['Nennwertaktie','Auf der Aktie steht ein Betrag (mind. 1 €). Anteil = Nennwert ÷ Grundkapital.'],stueck:['Stückaktie','Kein Betrag. Fiktiver Nennwert = Grundkapital ÷ Aktienanzahl (mind. 1 €).'],
+inh:['Inhaberaktie','Wer sie hat, ist Aktionär. Übertragung durch Einigung und Übergabe. AG kennt dich nicht.'],nam:['Namensaktie','Du stehst im Aktienregister. Die AG kennt dich und lädt dich direkt ein.'],vink:['vinkulierte Namensaktie','Namensaktie, deren Verkauf die AG genehmigen muss.'],
+stamm:['Stammaktie','Alle Rechte: Stimmrecht, Dividende, Bezugsrecht, Auskunft, Liquidationserlös.'],vorz:['Vorzugsaktie','Vorteil bei der Dividende, dafür meist kein Stimmrecht.']};
+function render(){
+const gk=Math.max(val('p-gk'),1),a=Math.max(Math.round(val('p-a')),1),m=Math.min(Math.max(Math.round(val('p-m')),0),a);const nw=gk/a,sh=m/a;
+$('p-out').innerHTML=`Fiktiver Nennwert: ${eur(gk,0)} ÷ ${num(a,0)} = <b>${eur(nw)}</b> je Aktie${nw<1?' <span class="neg">(unter 1 €: nicht erlaubt)</span>':''}. Dein Anteil: ${num(m,0)} ÷ ${num(a,0)} = <b>${num(sh*100,2)} %</b> am Grundkapital, also auch ${num(sh*100,2)} % der Stimmen (bei Stammaktien) und der Dividende.`;
+const ang=sh*2*Math.PI,x=150+120*Math.sin(ang),y=150-120*Math.cos(ang);
+$('p-svg').innerHTML=`<circle cx="150" cy="150" r="120" fill="var(--pk)"/>${sh>=0.9999?'<circle cx="150" cy="150" r="120" fill="var(--em)"/>':sh>0?`<path d="M150 150 L150 30 A120 120 0 ${ang>Math.PI?1:0} 1 ${x} ${y} Z" fill="var(--em)"/>`:''}<circle cx="150" cy="150" r="56" fill="var(--bg)"/><text x="150" y="146" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">${num(sh*100,1)} %</text><text x="150" y="170" text-anchor="middle" font-size="13" fill="var(--mut)">dein Anteil</text>`;
+const p=[A[L.state.a1],A[L.state.a2],A[L.state.a3]];
+$('card').innerHTML=`<div class="note">Deine Aktie</div><h3 style="margin:2px 0 6px">${p.map(x=>x[0]).join(', ')}</h3><div class="note">${L.state.a3==='stamm'?'mit Stimmrecht':'in der Regel ohne Stimmrecht'}${L.state.a2==='inh'?' · nur bei börsennotierter AG oder Sammelverwahrung zulässig':''}</div><ul>${p.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ul>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

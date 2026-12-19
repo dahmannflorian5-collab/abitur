@@ -156,3 +156,7 @@ label.f{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 4px}
 .ckq{margin:8px 0;border:1px solid var(--line,rgba(128,128,128,.3));border-radius:10px;padding:8px 12px;background:rgba(128,128,128,.06)}
 .ckq summary{cursor:pointer;font-weight:600;line-height:1.45}
 .ckq p{margin:8px 0 2px;line-height:1.55}
+
+.lernlink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 12px;border-radius:999px;background:#00a86b;color:#04140d;font-weight:700;font-size:13px;text-decoration:none}
+.lernlink::after{content:"›"}
+.lernlink:hover{filter:brightness(1.1)}
