@@ -1,0 +1,87 @@
+<!--lead:Wer eine Rechnung nicht sofort bezahlt, bekommt vom Lieferanten einen Kredit, und der ist extrem teuer, weil man auf Skonto verzichtet. Hier lernst du von vorn, wie Skonto funktioniert, warum der Lieferantenkredit über 30 % Zinsen kosten kann und wann sich der Kontokorrentkredit der Bank lohnt.-->
+<!--tags:Zinsformel: Formelsammlung S. 4|Skonto-Jahreszins: auswendig|Fremdfinanzierung, kurzfristig-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Zahlungsziel</b>Bis wann die Rechnung spätestens bezahlt sein muss. „Zahlbar innerhalb von 30 Tagen netto“ heißt: nach 30 Tagen der volle Betrag.</div>
+<div><b>Skonto</b>Preisnachlass für schnelles Bezahlen, in Prozent vom Rechnungsbetrag. „2 % Skonto bei Zahlung innerhalb von 10 Tagen.“</div>
+<div><b>Skontofrist</b>Die Tage, in denen man Skonto abziehen darf (hier 10 Tage).</div>
+<div><b>Überweisungsbetrag</b>Was man bei Skontoabzug zahlt: Rechnungsbetrag − Skonto.</div>
+<div><b>Lieferantenkredit</b>Der Lieferant lässt dich später zahlen, als du müsstest, um Skonto zu bekommen. Dein Kredit sind die Tage zwischen Skontofrist und Zahlungsziel. Der Preis dafür ist das Skonto, auf das du verzichtest.</div>
+<div><b>Kontokorrentkredit</b>Kreditlinie der Bank auf dem Geschäftskonto. Das Konto darf bis zu einem Limit ins Minus gehen. Zinsen zahlt man nur auf das, was man gerade nutzt, und nur für die Tage.<i>„Kontokorrent“ kommt von italienisch conto corrente, laufende Rechnung.</i></div>
+<div><b>Kreditlinie (Limit)</b>Wie weit das Konto höchstens ins Minus darf. Darüber hinaus ist es eine Überziehung mit höherem Zins.</div>
+<div><b>Eigentumsvorbehalt</b>Die Ware gehört dem Lieferanten, bis sie bezahlt ist. Das ist seine Sicherheit beim Lieferantenkredit.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Zeitstrahl: wo genau der Kredit steckt</h2>
+<div class="ctl">
+<div><label for="s-r">Rechnungsbetrag (€)</label><input type="number" id="s-r" value="20000" min="100" step="100"></div>
+<div><label for="s-sk">Skonto (%)</label><input type="number" id="s-sk" value="2" min="0.5" max="10" step="0.5"></div>
+<div><label for="s-sf">Skontofrist (Tage)</label><input type="number" id="s-sf" value="10" min="0" step="1"></div>
+<div><label for="s-zz">Zahlungsziel (Tage)</label><input type="number" id="s-zz" value="30" min="1" step="1"></div>
+<div><label for="s-kk">Kontokorrentzins (% p. a.)</label><input type="number" id="s-kk" value="10" min="0" step="0.5"></div>
+</div>
+<p class="note">Beispielzahlen.</p>
+<svg id="s-svg" viewBox="0 0 640 170" role="img" aria-label="Zeitstrahl Skontofrist und Zahlungsziel"></svg>
+<p>Du kannst an Tag <span id="t1"></span> den kleineren Betrag zahlen oder bis Tag <span id="t2"></span> warten und den vollen Betrag zahlen. Wer wartet, nutzt also <span id="t3"></span> Tage lang Geld des Lieferanten und zahlt dafür das Skonto als Preis. Genau das ist der Lieferantenkredit.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wie teuer ist der Lieferantenkredit?</h2>
+<p>Das Skonto wirkt klein, aber es ist der Preis für nur wenige Tage. Rechnet man ihn auf ein ganzes Jahr hoch (360 Tage), sieht man den echten Zins.</p>
+<div class="f">Jahreszins ≈ <span class="frac"><span>Skontosatz · 360</span><span>Zahlungsziel − Skontofrist</span></span><small>Faustformel, steht nicht in der Formelsammlung. Logik: 2 % für 20 Tage. Ein Jahr hat 18 solcher 20-Tage-Abschnitte. 18 · 2 % = 36 %.</small></div>
+<div class="f">genauer: Jahreszins = <span class="frac"><span>Skonto in €</span><span>Überweisungsbetrag</span></span> · <span class="frac"><span>360</span><span>Kredittage</span></span> · 100<small>Genauer, weil man eigentlich nur den Überweisungsbetrag „leiht“.</small></div>
+<ol class="steps" id="s-steps"></ol>
+<div class="out" id="s-out"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Skonto ziehen mit dem Kontokorrentkredit</h2>
+<p>Was, wenn das Geld an Tag 10 nicht auf dem Konto ist? Dann nimmt man den Kontokorrentkredit der Bank für genau die Tage bis zum Zahlungsziel. Man braucht ihn ja nur so lange, bis man ohnehin hätte zahlen müssen.</p>
+<div class="f">Zinsen = <span class="frac"><span>Kapital · Zinssatz · Tage</span><span>360 · 100</span></span><small>Aus der Formelsammlung (S. 4). Kapital = Überweisungsbetrag, Tage = Zahlungsziel − Skontofrist.</small></div>
+<ol class="steps" id="k-steps"></ol>
+<div id="k-txt" class="merk"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Beide Kredite im Vergleich</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Merkmal</th><th>Lieferantenkredit</th><th>Kontokorrentkredit</th></tr></thead>
+<tbody>
+<tr><td>Wer gibt ihn?</td><td>Lieferant</td><td>Bank</td></tr>
+<tr><td>Form</td><td>Zahlungsziel auf der Rechnung</td><td>Kreditlinie auf dem Geschäftskonto</td></tr>
+<tr><td>Kosten</td><td>versteckt im entgangenen Skonto, auf das Jahr gerechnet oft über 30 %</td><td>Zinsen nur auf den genutzten Betrag und nur für die Tage; teurer als ein Darlehen</td></tr>
+<tr><td>Sicherheit</td><td>Eigentumsvorbehalt</td><td>Kreditwürdigkeit, ggf. Sicherheiten</td></tr>
+<tr><td>Vorteile</td><td>formlos, schnell, ohne Prüfung durch eine Bank</td><td>flexibel für schwankenden Bedarf, sichert die Zahlungsbereitschaft</td></tr>
+<tr><td>Nachteile</td><td>sehr teuer, Abhängigkeit vom Lieferanten</td><td>nur für kurze Zeit gedacht, über dem Limit noch teurer</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Typischer Fehler:</b> Kontokorrentzinsen für 30 Tage rechnen. Den Bankkredit brauchst du nur für die Tage zwischen Skontofrist und Zahlungsziel.</div>
+<div class="warn"><b>Typischer Fehler:</b> Zinsen auf den Rechnungsbetrag statt auf den Überweisungsbetrag rechnen.</div>
+<div class="warn"><b>Skonto in der Kalkulation:</b> In LB 1 (Bezugskalkulation) zieht man Skonto vom Zieleinkaufspreis ab, um den Bareinkaufspreis zu bekommen. Das ist dieselbe Idee von der anderen Seite.</div>
+<div class="abi"><b>Im Abi gefragt:</b> Skonto kommt in 13 Teilaufgaben vor, meist in Bezugskalkulation und Angebotsvergleich. 2016-17 B3: Maschine mit 2 % Skonto innerhalb von 30 Tagen, Zahlung nach 21 Tagen über den Kontokorrentkredit mit 6,5 % Zinsen; gefragt waren die Anschaffungskosten. Operatoren: berechnen, beurteilen („Lohnt sich die Skontoausnutzung?“).</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val,pct}=L;
+function render(){
+const R=val('s-r'),sk=val('s-sk'),sf=Math.max(0,Math.round(val('s-sf'))),zz=Math.max(sf+1,Math.round(val('s-zz'))),kk=val('s-kk');
+const tage=zz-sf,skE=R*sk/100,ueb=R-skE,fz=sk*360/tage,gz=skE/ueb*360/tage*100,zins=ueb*kk*tage/36000,spar=skE-zins;
+$('t1').textContent=sf;$('t2').textContent=zz;$('t3').textContent=tage;
+const W=640,x0=30,x1=W-30,X=d=>x0+(d/zz)*(x1-x0);
+let s=`<line x1="${x0}" y1="80" x2="${x1}" y2="80" stroke="var(--ink)" stroke-width="2"/><rect x="${X(0)}" y="60" width="${X(sf)-X(0)}" height="40" fill="var(--em)"/><rect x="${X(sf)}" y="60" width="${X(zz)-X(sf)}" height="40" fill="var(--pk)"/>`;
+s+=`<text x="${(X(0)+X(sf))/2}" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">${sf>3?'Skontofrist':''}</text><text x="${(X(sf)+X(zz))/2}" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pkt)">${tage} Tage Kredit vom Lieferanten</text>`;
+[[0,'Rechnung'],[sf,'Tag '+sf+': '+eur(ueb,0)],[zz,'Tag '+zz+': '+eur(R,0)]].forEach(([d,t],k)=>{s+=`<line x1="${X(d)}" y1="52" x2="${X(d)}" y2="108" stroke="var(--ink)" stroke-width="2"/><text x="${X(d)}" y="${k==1?40:130}" text-anchor="${k==0?'start':k==2?'end':'middle'}" font-size="13" fill="var(--ink)">${t}</text>`});
+s+=`<text x="${(X(sf)+X(zz))/2}" y="154" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">Preis: ${eur(skE)} entgangenes Skonto</text>`;
+$('s-svg').innerHTML=s;
+$('s-steps').innerHTML=[`<b>Skonto in €</b>${eur(R,0)} · ${num(sk,1)} % = ${eur(skE)}`,`<b>Überweisungsbetrag</b>${eur(R,0)} − ${eur(skE)} = ${eur(ueb)}`,`<b>Kredittage</b>${zz} − ${sf} = ${tage} Tage`,`<b>Faustformel</b>${num(sk,1)} · 360 ÷ ${tage} = <b>${num(fz,2)} %</b>`,`<b>Genauer</b>${eur(skE)} ÷ ${eur(ueb)} · 360 ÷ ${tage} · 100 = <b>${num(gz,2)} %</b>`].map(x=>`<li>${x}</li>`).join('');
+$('s-out').innerHTML=`<div class="hi"><small>Lieferantenkredit, Jahreszins</small><b>${pct(fz)}</b></div><div><small>zum Vergleich: Kontokorrent</small><b>${pct(kk)}</b></div>`;
+$('k-steps').innerHTML=[`<b>Kapital</b>Überweisungsbetrag ${eur(ueb)}`,`<b>Tage</b>${tage} (von Tag ${sf} bis Tag ${zz})`,`<b>Zinsen</b>${eur(ueb)} · ${num(kk,1)} · ${tage} ÷ (360 · 100) = <b>${eur(zins)}</b>`,`<b>Vergleich</b>Skonto ${eur(skE)} − Zinsen ${eur(zins)} = <b class="${spar>=0?'pos':'neg'}">${eur(spar)}</b>`].map(x=>`<li>${x}</li>`).join('');
+$('k-txt').innerHTML=`<p>${spar>=0?`Skonto ziehen lohnt sich, auch mit dem Kontokorrentkredit. Ersparnis: ${eur(spar)}.`:`Hier wäre der Bankkredit teurer als das Skonto. Dann lieber bis zum Zahlungsziel warten.`}</p><p>Merksatz: Skonto ziehen lohnt sich fast immer, solange der Kontokorrentzins unter dem Jahreszins des Lieferantenkredits liegt.</p>`;
+}
+L.init(render);
+}
+</script>

@@ -1,0 +1,46 @@
+<!--lead:Ändert sich der Wechselkurs, ändern sich die Preise deutscher Waren im Ausland und ausländischer Waren bei uns, ohne dass ein Unternehmen seine Preise anfasst. Hier siehst du an zwei Beispielprodukten, wie Auf- und Abwertung Export, Import und Inflation beeinflussen.-->
+<!--tags:Außenwert des Geldes|Außenhandel-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Export</b>Inländische Unternehmen verkaufen ins Ausland.</div>
+<div><b>Import</b>Wir kaufen Waren aus dem Ausland.</div>
+<div><b>Außenbeitrag</b>Exporte minus Importe. Positiv: Exportüberschuss.</div>
+<div><b>internationale Wettbewerbsfähigkeit</b>Ob deutsche Waren im Ausland preislich und qualitativ mithalten können.</div>
+<div><b>Importpreise</b>Was Importgüter in Euro kosten. Steigen sie, steigt oft auch die Inflation im Inland (importierte Inflation).</div>
+<div><b>Aufwertung / Abwertung</b>Der Euro wird mehr / weniger wert (Mengennotierung: mehr / weniger Dollar je Euro).</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Zwei Produkte, ein Wechselkurs</h2>
+<p>Eine Maschine aus Sachsen kostet 100.000 €. Ein Smartphone aus den USA kostet 800 USD. Beide Hersteller lassen ihren Preis gleich. Verschiebe nur den Wechselkurs.</p>
+<div class="ctl"><div><label for="k">Kurs: 1 € = … USD</label><input type="range" id="k" min="0.80" max="1.50" step="0.01" value="1.10"></div></div>
+<svg id="pp" viewBox="0 0 640 220" role="img" aria-label="Preise der Produkte im jeweils anderen Land"></svg>
+<ol class="steps" id="st"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Wirkungen auf einen Blick</h2>
+<div class="seg" data-g="r" data-d="auf"><button data-v="auf">Aufwertung des Euro</button><button data-v="ab">Abwertung des Euro</button></div>
+<div class="scroll"><table id="wt"></table></div>
+<div class="warn"><b>Nicht alles wird teurer oder billiger:</b> Viele Exporteure kaufen Vorprodukte und Energie im Ausland. Bei einer Aufwertung werden die zwar teurer im Verkauf, aber billiger im Einkauf. Und Qualität zählt oft mehr als ein paar Prozent beim Preis.</div>
+<div class="merk"><b>Merksatz:</b> Aufwertung: Export wird teurer und schwieriger, Import billiger, Inflation sinkt eher. Abwertung: Export wird billiger und leichter, Import teurer, Inflation steigt eher.</div>
+<div class="abi"><b>Im Abi:</b> 2020-21 B 2.5 fragte nach Wechselkurswirkungen. Typisch: Preis eines Produkts im Ausland umrechnen und Folgen für ein Exportunternehmen beurteilen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,val,pct}=L;
+const W={auf:[['Exportpreise im Ausland','steigen','Die Maschine kostet in Dollar mehr.'],['Exportmenge','sinkt eher','Ausländische Kunden weichen auf Konkurrenz aus.'],['Importpreise in Euro','sinken','Öl, Rohstoffe, Smartphones werden billiger.'],['Importmenge','steigt eher','Ausländische Waren sind günstig.'],['Inflation im Inland','sinkt eher','Importierte Waren und Energie drücken die Preise.'],['Arbeitsplätze in der Exportindustrie','gefährdet','weniger Aufträge'],['Urlaub im Ausland','billiger','Für deinen Euro bekommst du mehr.']],ab:[['Exportpreise im Ausland','sinken','Die Maschine kostet in Dollar weniger.'],['Exportmenge','steigt eher','Deutsche Waren werden attraktiver.'],['Importpreise in Euro','steigen','Öl und Vorprodukte werden teurer.'],['Importmenge','sinkt eher','Ausländische Waren sind teuer.'],['Inflation im Inland','steigt eher','importierte Inflation'],['Arbeitsplätze in der Exportindustrie','sicherer','mehr Aufträge'],['Urlaub im Ausland','teurer','Für deinen Euro bekommst du weniger.']]};
+function render(){
+const k=+$('k').value,m=100000*k,s=800/k,m0=110000,s0=800/1.10;
+const bar=(y,lab,v,v0,u,c)=>{const w=Math.min(420,v/v0*260);return `<text x="20" y="${y-8}" font-size="13" font-weight="700" fill="var(--ink)">${lab}</text><rect x="20" y="${y}" width="${w}" height="34" rx="8" fill="${c}"/><line x1="${20+260}" x2="${20+260}" y1="${y-4}" y2="${y+38}" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="${28+w}" y="${y+23}" font-size="14" font-weight="800" fill="var(--ink)">${num(v,u==='USD'?0:2)} ${u}</text>`};
+$('pp').innerHTML=bar(40,'Maschine (100.000 €) in den USA',m,m0,'USD','var(--em)')+bar(140,'Smartphone (800 USD) in Deutschland',s,s0,'€','var(--pk)')+`<text x="284" y="210" font-size="11" fill="var(--mut)">gestrichelt: Preis bei 1,10</text>`;
+$('st').innerHTML=[`<b>Maschine in Dollar</b>100.000 € · ${num(k,2)} = ${num(m,0)} USD (${m>=m0?'+':''}${pct((m/m0-1)*100)} gegenüber 1,10)`,`<b>Smartphone in Euro</b>800 USD ÷ ${num(k,2)} = ${num(s,2)} € (${s>=s0?'+':''}${pct((s/s0-1)*100)} gegenüber 1,10)`,`<b>Deutung</b>${k>1.1?'Der Euro hat aufgewertet. Deutsche Maschinen werden für Amerikaner teurer, amerikanische Smartphones für uns billiger.':k<1.1?'Der Euro hat abgewertet. Deutsche Maschinen werden für Amerikaner billiger, amerikanische Smartphones für uns teurer.':'Ausgangslage.'}`].map(x=>`<li>${x}</li>`).join('');
+$('wt').innerHTML=`<thead><tr><th>Was</th><th>Wirkung</th><th>Warum</th></tr></thead><tbody>`+W[L.state.r].map(w=>`<tr><td>${w[0]}</td><td><b>${w[1]}</b></td><td>${w[2]}</td></tr>`).join('')+'</tbody>';
+}
+L.init(render);
+}
+</script>

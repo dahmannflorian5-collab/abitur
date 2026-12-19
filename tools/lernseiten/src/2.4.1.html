@@ -1,0 +1,87 @@
+<!--lead:In stark automatisierten Betrieben macht die Maschine die Arbeit, nicht der Mensch. Dann ist es ungenau, die Fertigungsgemeinkosten nach dem Fertigungslohn zu verteilen. Der Maschinenstundensatz sagt, was eine Stunde Maschinenlaufzeit kostet. Hier lernst du von vorn, woraus er besteht und wie du damit kalkulierst.-->
+<!--tags:Formelsammlung S. 3|Kostenträgerrechnung-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: warum überhaupt?</h2>
+<div class="two">
+<div>
+<p>In der normalen Zuschlagskalkulation werden die Fertigungsgemeinkosten (FGK) als Prozentsatz auf den Fertigungslohn (FL) aufgeschlagen. Das passt, solange Menschen die Arbeit machen. In einer modernen Fertigung läuft aber eine teure CNC-Maschine, und ein Mitarbeiter überwacht nur. Der Lohn ist klein, die Maschinenkosten sind riesig. Ein Zuschlag von z. B. 600 % auf den Lohn wäre dann reiner Zufall.</p>
+<p>Deshalb trennt man: Die Kosten, die durch die Maschine entstehen, werden über die Maschinenlaufzeit verrechnet. Nur der Rest bleibt als Zuschlag auf den Lohn.</p>
+</div>
+<svg id="split" viewBox="0 0 480 240" role="img" aria-label="Aufteilung der Fertigungsgemeinkosten"></svg>
+</div>
+<div class="gl">
+<div><b>Fertigungsgemeinkosten (FGK)</b>Kosten der Fertigung, die man keinem einzelnen Produkt direkt zuordnen kann, z. B. Abschreibung der Maschine, Strom, Miete der Halle.</div>
+<div><b>Maschinenabhängige FGK</b>Der Teil der FGK, den die Maschine verursacht: Abschreibung, Zinsen, Energie, Instandhaltung, Raumkosten, Werkzeuge.</div>
+<div><b>Restfertigungsgemeinkosten</b>Die übrigen FGK, die nicht von der Maschine abhängen (z. B. Meistergehalt, Hilfslöhne). Sie werden weiter als Zuschlag auf den Fertigungslohn verrechnet.</div>
+<div><b>Maschinenlaufstunden</b>Die Stunden, in denen die Maschine wirklich läuft: gesamte Betriebszeit minus Stillstand (Wartung, Rüsten, Reparatur).</div>
+<div><b>Kalkulatorische Abschreibung</b>Wertverlust der Maschine pro Jahr, meist vom Wiederbeschaffungswert gerechnet: Wiederbeschaffungswert ÷ Nutzungsdauer.</div>
+<div><b>Kalkulatorische Zinsen</b>Das in der Maschine gebundene Kapital könnte woanders Zinsen bringen. Man rechnet meist mit dem halben Anschaffungswert (durchschnittlich gebundenes Kapital) mal Zinssatz.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Den Maschinenstundensatz aufbauen</h2>
+<div class="f">Maschinenstundensatz = <span class="frac"><span>maschinenabhängige FGK</span><span>Maschinenlaufstunden</span></span><small>Formelsammlung S. 3. Meist auf ein Jahr bezogen: alle maschinenabhängigen Kosten eines Jahres durch die Laufstunden eines Jahres.</small></div>
+<div class="two">
+<div>
+<div class="ctl">
+<div><label for="m-aw">Anschaffungswert (€)</label><input type="number" id="m-aw" value="480000" step="10000" min="0"></div>
+<div><label for="m-wb">Wiederbeschaffungswert (€)</label><input type="number" id="m-wb" value="540000" step="10000" min="0"></div>
+<div><label for="m-nd">Nutzungsdauer (Jahre)</label><input type="number" id="m-nd" value="10" step="1" min="1"></div>
+<div><label for="m-z">kalk. Zinssatz (%)</label><input type="number" id="m-z" value="6" step="0.5" min="0"></div>
+<div><label for="m-kw">Leistung (kW)</label><input type="number" id="m-kw" value="40" step="1" min="0"></div>
+<div><label for="m-sp">Strompreis (€/kWh)</label><input type="number" id="m-sp" value="0.25" step="0.01" min="0"></div>
+<div><label for="m-qm">Fläche (m²)</label><input type="number" id="m-qm" value="50" step="5" min="0"></div>
+<div><label for="m-mi">Raumkosten (€/m² und Jahr)</label><input type="number" id="m-mi" value="120" step="10" min="0"></div>
+<div><label for="m-ih">Instandhaltung (€/Jahr)</label><input type="number" id="m-ih" value="18000" step="1000" min="0"></div>
+<div><label for="m-wz">Werkzeuge (€/Jahr)</label><input type="number" id="m-wz" value="7000" step="500" min="0"></div>
+<div><label for="m-h">Laufstunden pro Jahr</label><input type="number" id="m-h" value="2000" step="50" min="1"></div>
+</div>
+<p class="note">Beispielzahlen.</p>
+</div>
+<div>
+<div class="scroll"><table id="m-tab"></table></div>
+<div class="out" id="m-out"></div>
+</div>
+</div>
+<div class="warn"><b>Fixe und variable Teile:</b> Abschreibung, Zinsen, Raumkosten und meist Instandhaltung fallen pro Jahr an, egal wie viel die Maschine läuft (fix). Energie und Werkzeuge hängen von der Laufzeit ab (variabel). Manche Aufgaben geben deshalb Energie je Stunde an, dann rechnest du sie mit den Laufstunden aufs Jahr hoch.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kalkulieren mit dem Maschinenstundensatz</h2>
+<div class="f">Fertigungskosten Maschinenplatz = FL + Restfertigungsgemeinkosten + maschinenabhängige FGK<small>Formelsammlung S. 3. Für ein Produkt: Maschinenkosten = Maschinenzeit in Stunden × Maschinenstundensatz.</small></div>
+<div class="ctl">
+<div><label for="k-min">Maschinenzeit je Stück (min)</label><input type="number" id="k-min" value="18" step="1" min="0"></div>
+<div><label for="k-fl">Fertigungslohn je Stück (€)</label><input type="number" id="k-fl" value="12" step="0.5" min="0"></div>
+<div><label for="k-rf">Rest-FGK (% auf FL)</label><input type="number" id="k-rf" value="80" step="5" min="0"></div>
+<div><label for="k-fm">Fertigungsmaterial (€)</label><input type="number" id="k-fm" value="40" step="1" min="0"></div>
+<div><label for="k-mg">MGK (%)</label><input type="number" id="k-mg" value="10" step="1" min="0"></div>
+</div>
+<ol class="steps" id="k-steps"></ol>
+<div class="warn"><b>Typischer Fehler:</b> Minuten nicht in Stunden umrechnen. 18 Minuten sind 18 ÷ 60 = 0,3 Stunden.</div>
+<div class="warn"><b>Typischer Fehler:</b> Die Maschinenkosten zusätzlich noch einmal im FGK-Zuschlag verrechnen. Was über den Maschinenstundensatz läuft, gehört nicht mehr in den Zuschlag.</div>
+<div class="merk"><p>Merksatz: Maschine über Stunden, Mensch über Lohn. Die maschinenabhängigen FGK laufen über den Maschinenstundensatz, die Rest-FGK als Prozent auf den Fertigungslohn.</p></div>
+<div class="abi"><b>Im Abi:</b> Der Maschinenstundensatz steht in der Formelsammlung und gehört zur Kostenträgerrechnung (LB 2, Block Kostenträgerrechnung, passt zu 5 Abi-Teilaufgaben). Typisch: aus Kostenangaben den Satz berechnen und dann die Herstell- oder Selbstkosten eines Auftrags kalkulieren.</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val}=L;
+function render(){
+$('split').innerHTML=`<rect x="20" y="20" width="440" height="56" rx="10" fill="var(--pk)"/><text x="240" y="54" text-anchor="middle" font-size="16" font-weight="700" fill="var(--pkt)">Fertigungsgemeinkosten (FGK)</text>
+<path d="M140 80 L110 130 M340 80 L370 130" stroke="var(--ink)" stroke-width="2"/>
+<rect x="10" y="132" width="210" height="70" rx="10" fill="var(--em)"/><text x="115" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#04140d">maschinenabhängig</text><text x="115" y="182" text-anchor="middle" font-size="13" fill="#04140d">→ ÷ Laufstunden</text>
+<rect x="260" y="132" width="210" height="70" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="365" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">Rest-FGK</text><text x="365" y="182" text-anchor="middle" font-size="13" fill="var(--mut)">→ % auf Fertigungslohn</text>`;
+const aw=val('m-aw'),wb=val('m-wb'),nd=Math.max(1,val('m-nd')),z=val('m-z'),kw=val('m-kw'),sp=val('m-sp'),qm=val('m-qm'),mi=val('m-mi'),ih=val('m-ih'),wz=val('m-wz'),h=Math.max(1,val('m-h'));
+const rows=[['kalk. Abschreibung',wb/nd,`${eur(wb,0)} ÷ ${num(nd,0)}`],['kalk. Zinsen',aw/2*z/100,`${eur(aw,0)} ÷ 2 · ${num(z,1)} %`],['Energie',kw*h*sp,`${num(kw,0)} kW · ${num(h,0)} h · ${num(sp,2)} €`],['Raumkosten',qm*mi,`${num(qm,0)} m² · ${num(mi,0)} €`],['Instandhaltung',ih,'gegeben'],['Werkzeuge',wz,'gegeben']];
+const sum=rows.reduce((a,r)=>a+r[1],0),mss=sum/h;
+$('m-tab').innerHTML=`<thead><tr><th>Kostenart</th><th>Rechnung</th><th class="r">€ pro Jahr</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[2]}</td><td class="r">${num(r[1])}</td></tr>`).join('')}</tbody><tfoot><tr><td>maschinenabh. FGK</td><td></td><td class="r">${num(sum)}</td></tr></tfoot>`;
+$('m-out').innerHTML=`<div><small>Laufstunden</small><b>${num(h,0)} h</b></div><div class="hi"><small>Maschinenstundensatz</small><b>${eur(mss)}</b></div>`;
+const mn=val('k-min'),fl=val('k-fl'),rf=val('k-rf'),fm=val('k-fm'),mg=val('k-mg');
+const mk=mn/60*mss,rk=fl*rf/100,fk=fl+rk+mk,mat=fm*(1+mg/100),hk=mat+fk;
+$('k-steps').innerHTML=[`<b>Materialkosten</b>${eur(fm)} + ${num(mg,0)} % MGK = ${eur(mat)}`,`<b>Maschinenkosten</b>${num(mn,0)} min ÷ 60 = ${num(mn/60,4)} h · ${eur(mss)} = ${eur(mk)}`,`<b>Rest-FGK</b>${num(rf,0)} % von ${eur(fl)} FL = ${eur(rk)}`,`<b>Fertigungskosten</b>FL ${eur(fl)} + Rest-FGK ${eur(rk)} + Maschinenkosten ${eur(mk)} = ${eur(fk)}`,`<b>Herstellkosten je Stück</b>${eur(mat)} + ${eur(fk)} = <b>${eur(hk)}</b>. Danach geht es wie gewohnt weiter mit VwGK und VtGK zu den Selbstkosten.`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>

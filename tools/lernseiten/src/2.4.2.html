@@ -1,0 +1,98 @@
+<!--lead:Die Kostenträgerzeitrechnung fragt nicht, was ein Stück kostet, sondern was in einem ganzen Monat oder Jahr für jede Produktgruppe herauskam. Am Ende steht das Betriebsergebnis: Umsatzerlöse minus Selbstkosten des Umsatzes. Hier lernst du das Schema von vorn, mit Bestandsveränderungen und Kostenüber- und -unterdeckung.-->
+<!--tags:Schema: Formelsammlung S. 3|Kostenträgerrechnung-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: Stück oder Zeitraum?</h2>
+<div class="two">
+<div>
+<p>Die Kostenträgerrechnung verteilt die Kosten auf die Produkte (Kostenträger). Es gibt sie in zwei Formen:</p>
+<ul>
+<li>Kostenträgerstückrechnung (Kalkulation): Was kostet ein Stück? Daraus folgt der Angebotspreis.</li>
+<li>Kostenträgerzeitrechnung: Was hat jede Produktgruppe in einem Zeitraum gekostet und eingebracht? Daraus folgt das Betriebsergebnis je Gruppe und gesamt.</li>
+</ul>
+<p>Beide nutzen dasselbe Kalkulationsschema und dieselben Zuschlagssätze aus dem Betriebsabrechnungsbogen (BAB). Der Unterschied: Bei der Zeitrechnung setzt du die Werte des ganzen Monats ein, nicht die eines Stücks.</p>
+</div>
+<div class="gl" style="grid-template-columns:minmax(0,1fr)">
+<div><b>Kostenträger</b>Die Produkte oder Aufträge, die die Kosten „tragen“ sollen.</div>
+<div><b>Herstellkosten der Erzeugung (HKE)</b>Kosten aller Stücke, die im Zeitraum hergestellt wurden.</div>
+<div><b>Herstellkosten des Umsatzes (HKU)</b>Herstellkosten der Stücke, die im Zeitraum verkauft wurden.</div>
+<div><b>Bestandsveränderung</b>Mehrbestand: mehr hergestellt als verkauft, Stücke gehen ins Lager. Minderbestand: mehr verkauft als hergestellt, Stücke kommen aus dem Lager.</div>
+<div><b>Betriebsergebnis</b>Umsatzerlöse − Selbstkosten des Umsatzes. Positiv: Betriebsgewinn.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum Mehrbestand abgezogen wird</h2>
+<p>Ein Mehrbestand heißt: Ein Teil der hergestellten Ware liegt noch im Lager. Diese Herstellkosten gehören noch nicht zum verkauften Umsatz, also zieht man sie von den HKE ab. Bei einem Minderbestand wurde zusätzlich Lagerware verkauft. Deren Herstellkosten kommen dazu.</p>
+<svg id="best" viewBox="0 0 640 180" role="img" aria-label="Hergestellt, Lager und verkauft"></svg>
+<div class="seg" data-g="bv" data-d="mehr"><button data-v="mehr">Mehrbestand</button><button data-v="minder">Minderbestand</button></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Das Schema zum Mitrechnen</h2>
+<p>Zwei Produktgruppen, Monatswerte, Normalzuschlagssätze aus dem BAB. Ändere die Zahlen und verfolge, wie sich jede Zeile ergibt.</p>
+<div class="two">
+<div>
+<h3>Zuschlagssätze (Normal)</h3>
+<div class="ctl">
+<div><label for="z-mg">MGK (% auf FM)</label><input type="number" id="z-mg" value="10" step="1" min="0"></div>
+<div><label for="z-fg">FGK (% auf FL)</label><input type="number" id="z-fg" value="150" step="5" min="0"></div>
+<div><label for="z-vw">VwGK (% auf HKE)</label><input type="number" id="z-vw" value="12" step="1" min="0"></div>
+<div><label for="z-vt">VtGK (% auf HKU)</label><input type="number" id="z-vt" value="8" step="1" min="0"></div>
+</div>
+</div>
+<div>
+<h3>Monatswerte (€)</h3>
+<div class="ctl">
+<div><label for="a-fm">FM Gruppe A</label><input type="number" id="a-fm" value="80000" step="1000" min="0"></div>
+<div><label for="b-fm">FM Gruppe B</label><input type="number" id="b-fm" value="50000" step="1000" min="0"></div>
+<div><label for="a-fl">FL Gruppe A</label><input type="number" id="a-fl" value="30000" step="1000" min="0"></div>
+<div><label for="b-fl">FL Gruppe B</label><input type="number" id="b-fl" value="20000" step="1000" min="0"></div>
+<div><label for="a-bv">Bestandsveränderung A (+ Mehr / − Minder)</label><input type="number" id="a-bv" value="6000" step="1000"></div>
+<div><label for="b-bv">Bestandsveränderung B (+ Mehr / − Minder)</label><input type="number" id="b-bv" value="-4000" step="1000"></div>
+<div><label for="a-ue">Umsatzerlöse A</label><input type="number" id="a-ue" value="240000" step="5000" min="0"></div>
+<div><label for="b-ue">Umsatzerlöse B</label><input type="number" id="b-ue" value="140000" step="5000" min="0"></div>
+</div>
+</div>
+</div>
+<p class="note">Beispielzahlen.</p>
+<div class="scroll"><table id="t"></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Normalkosten, Istkosten und das echte Ergebnis</h2>
+<p>Die Zeilen oben sind mit Normalzuschlägen gerechnet, also mit Durchschnittswerten aus der Vergangenheit. Die tatsächlichen Gemeinkosten des Monats (Istkosten) stehen im BAB und weichen meist ab.</p>
+<div class="f">Kostenüber-/-unterdeckung = Normalkosten − Istkosten<small>Formelsammlung S. 3. Positiv = Überdeckung: Es wurden mehr Kosten verrechnet, als wirklich angefallen sind. Negativ = Unterdeckung.</small></div>
+<div class="ctl">
+<div><label for="i-mg">Ist-MGK (€)</label><input type="number" id="i-mg" value="12500" step="500" min="0"></div>
+<div><label for="i-fg">Ist-FGK (€)</label><input type="number" id="i-fg" value="78000" step="500" min="0"></div>
+<div><label for="i-vw">Ist-VwGK (€)</label><input type="number" id="i-vw" value="34000" step="500" min="0"></div>
+<div><label for="i-vt">Ist-VtGK (€)</label><input type="number" id="i-vt" value="21000" step="500" min="0"></div>
+</div>
+<div class="scroll"><table id="t2"></table></div>
+<div class="merk" id="erg"></div>
+<div class="warn"><b>Vorzeichen-Falle:</b> Bei einer Kostenunterdeckung waren die Istkosten höher als verrechnet. Das echte Betriebsergebnis ist dann schlechter als das Umsatzergebnis, du ziehst die Unterdeckung ab.</div>
+<div class="warn"><b>Bezugsgrößen:</b> VwGK auf die HKE, VtGK auf die HKU. So steht es in der Formelsammlung. Viele verrechnen beides auf HKU, das gibt falsche Werte, sobald es Bestandsveränderungen gibt.</div>
+<div class="abi"><b>Im Abi:</b> Gehört zum Block Kostenträgerrechnung (passt zu 5 Abi-Teilaufgaben). Häufig verbunden mit dem BAB: erst Zuschlagssätze und Über-/Unterdeckung ermitteln, dann das Betriebsergebnis je Produktgruppe. Operatoren: ermitteln, beurteilen („Beurteilen Sie die Kostensituation“).</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val}=L;
+function render(){
+{const mehr=L.state.bv==='mehr';const box=(x,w,t,f,tc,s)=>`<rect x="${x}" y="40" width="${w}" height="70" rx="10" fill="${f}"/><text x="${x+w/2}" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="${tc}">${t}</text><text x="${x+w/2}" y="92" text-anchor="middle" font-size="13" fill="${tc}">${s}</text>`;
+$('best').innerHTML=box(10,180,'hergestellt','var(--em)','#04140d','HKE: 1.000 Stück')+box(230,180,mehr?'ins Lager':'aus dem Lager','var(--pk)','var(--pkt)',mehr?'Mehrbestand: 200 Stück':'Minderbestand: 200 Stück')+box(450,180,'verkauft','var(--card)','var(--ink)',mehr?'HKU: 800 Stück':'HKU: 1.200 Stück')+`<text x="320" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">HKU = HKE ${mehr?'− Mehrbestand':'+ Minderbestand'}</text>`;}
+const z={mg:val('z-mg'),fg:val('z-fg'),vw:val('z-vw'),vt:val('z-vt')};
+const g=p=>{const fm=val(p+'-fm'),fl=val(p+'-fl'),bv=val(p+'-bv'),ue=val(p+'-ue');const mgk=fm*z.mg/100,fgk=fl*z.fg/100,hke=fm+mgk+fl+fgk,hku=hke-bv,vw=hke*z.vw/100,vt=hku*z.vt/100,sk=hku+vw+vt;return {fm,mgk,fl,fgk,hke,bv,hku,vw,vt,sk,ue,er:ue-sk}};
+const A=g('a'),B=g('b');const S={};for(const k in A)S[k]=A[k]+B[k];
+const r=(t,k,c='',f=x=>num(x))=>`<tr class="${c}"><td>${t}</td><td class="r">${f(A[k])}</td><td class="r">${f(B[k])}</td><td class="r">${f(S[k])}</td></tr>`;
+$('t').innerHTML=`<thead><tr><th>Zeile</th><th class="r">Gruppe A</th><th class="r">Gruppe B</th><th class="r">Gesamt</th></tr></thead><tbody>${r('Fertigungsmaterial (FM)','fm')}${r(`+ MGK (${num(z.mg,0)} %)`,'mgk')}${r('+ Fertigungslohn (FL)','fl')}${r(`+ FGK (${num(z.fg,0)} %)`,'fgk')}${r('= Herstellkosten der Erzeugung','hke','hl')}${`<tr><td>− Mehrbestand / + Minderbestand</td><td class="r">${A.bv>=0?'− ':'+ '}${num(Math.abs(A.bv))}</td><td class="r">${B.bv>=0?'− ':'+ '}${num(Math.abs(B.bv))}</td><td class="r">${S.bv>=0?'− ':'+ '}${num(Math.abs(S.bv))}</td></tr>`}${r('= Herstellkosten des Umsatzes','hku','hl')}${r(`+ VwGK (${num(z.vw,0)} % auf HKE)`,'vw')}${r(`+ VtGK (${num(z.vt,0)} % auf HKU)`,'vt')}${r('= Selbstkosten des Umsatzes','sk','hl')}${r('Umsatzerlöse','ue')}</tbody><tfoot>${r('Umsatzergebnis (Normalkosten)','er')}</tfoot>`;
+const I={mg:val('i-mg'),fg:val('i-fg'),vw:val('i-vw'),vt:val('i-vt')},N={mg:S.mgk,fg:S.fgk,vw:S.vw,vt:S.vt};
+const nm={mg:'Material (MGK)',fg:'Fertigung (FGK)',vw:'Verwaltung (VwGK)',vt:'Vertrieb (VtGK)'};let sd=0;
+$('t2').innerHTML=`<thead><tr><th>Kostenstelle</th><th class="r">Normalkosten</th><th class="r">Istkosten</th><th class="r">Über-/Unterdeckung</th></tr></thead><tbody>${Object.keys(nm).map(k=>{const d=N[k]-I[k];sd+=d;return `<tr><td>${nm[k]}</td><td class="r">${num(N[k])}</td><td class="r">${num(I[k])}</td><td class="r ${d>=0?'pos':'neg'}">${d>=0?'+':'−'} ${num(Math.abs(d))}</td></tr>`}).join('')}</tbody><tfoot><tr><td>Summe</td><td></td><td></td><td class="r ${sd>=0?'pos':'neg'}">${sd>=0?'+':'−'} ${num(Math.abs(sd))}</td></tr></tfoot>`;
+$('erg').innerHTML=`<p>Umsatzergebnis ${eur(S.er)} ${sd>=0?'+ Kostenüberdeckung':'− Kostenunterdeckung'} ${eur(Math.abs(sd))} = Betriebsergebnis (Istkosten) <b>${eur(S.er+sd)}</b></p><p>${sd>=0?'Überdeckung: Die Kalkulation war vorsichtig, es wurde mehr verrechnet, als angefallen ist. Das echte Ergebnis ist besser.':'Unterdeckung: Die Gemeinkosten waren höher als geplant. Die Preise decken die Kosten nicht so gut wie gedacht, Ursachen suchen (Kostenkontrolle) oder Zuschlagssätze anpassen.'}</p>`;
+}
+L.init(render);
+}
+</script>

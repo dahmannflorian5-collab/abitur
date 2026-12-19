@@ -1,0 +1,88 @@
+<!--lead:Eine Kostenstelle meldet: „1.500 € unter Plan.“ Hat sie gut gewirtschaftet? Nicht unbedingt, denn vielleicht wurde einfach weniger produziert. Die flexible Plankostenrechnung passt den Maßstab an die tatsächliche Beschäftigung an und trennt die Abweichung in Ursachen. Hier lernst du sie von vorn, mit Diagramm zum Verschieben.-->
+<!--tags:auswendig|Kostenkontrolle und Kostenanalyse|Block passt zu 12 Abi-Teilaufgaben-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Istkosten (K<sub>i</sub>)</b>Was tatsächlich angefallen ist. Vergangenheit.</div>
+<div><b>Normalkosten</b>Durchschnitt der Istkosten früherer Perioden. Glättet Schwankungen.</div>
+<div><b>Plankosten (K<sub>p</sub>)</b>Was bei der geplanten Beschäftigung anfallen soll. Zukunft, sorgfältig geplant.</div>
+<div><b>Beschäftigung (x)</b>Wie stark die Kostenstelle ausgelastet ist, gemessen z. B. in Fertigungsstunden, Maschinenstunden oder Stück.</div>
+<div><b>Planbeschäftigung (x<sub>p</sub>) / Istbeschäftigung (x<sub>i</sub>)</b>Geplante und tatsächlich erreichte Beschäftigung.</div>
+<div><b>Fixkosten (K<sub>f</sub>) und variable Kosten</b>Fixe Kosten bleiben gleich, egal wie viel gearbeitet wird (Miete, Gehälter). Variable steigen mit der Beschäftigung (Material, Energie).</div>
+<div><b>Sollkosten (K<sub>soll</sub>)</b>Die Kosten, die bei der Istbeschäftigung hätten anfallen dürfen: K<sub>f</sub> + k<sub>v</sub> · x<sub>i</sub>. Der faire Maßstab.</div>
+<div><b>Verrechnete Plankosten (K<sub>verr</sub>)</b>Was über den Plankostensatz auf die Produkte verrechnet wurde: k<sub>p</sub> · x<sub>i</sub>. Tut so, als wären alle Kosten variabel.</div>
+<div><b>Starre vs. flexible Plankostenrechnung</b>Starr: vergleicht Istkosten nur mit den verrechneten Plankosten, Ursache bleibt unklar. Flexibel: trennt fixe und variable Kosten und zerlegt die Abweichung.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Fünf Größen genügen</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Größe</th><th>Formel</th><th>Bedeutung</th></tr></thead>
+<tbody>
+<tr><td>Plankostenverrechnungssatz</td><td>k<sub>p</sub> = K<sub>p</sub> ÷ x<sub>p</sub></td><td>Plankosten je Stunde, enthält einen Fixkostenanteil</td></tr>
+<tr><td>variabler Plansatz</td><td>k<sub>v</sub> = (K<sub>p</sub> − K<sub>f</sub>) ÷ x<sub>p</sub></td><td>nur die variablen Plankosten je Stunde</td></tr>
+<tr><td>Sollkosten</td><td>K<sub>soll</sub> = K<sub>f</sub> + k<sub>v</sub> · x<sub>i</sub></td><td>erlaubte Kosten bei Istbeschäftigung</td></tr>
+<tr><td>verrechnete Plankosten</td><td>K<sub>verr</sub> = k<sub>p</sub> · x<sub>i</sub></td><td>auf die Leistungen verrechnet</td></tr>
+<tr><td>Istkosten</td><td>K<sub>i</sub></td><td>tatsächliche Kosten, zu Planpreisen bewertet</td></tr>
+</tbody></table></div>
+<div class="f">Gesamtabweichung = K<sub>i</sub> − K<sub>verr</sub> &nbsp;=&nbsp; Verbrauchsabweichung (K<sub>i</sub> − K<sub>soll</sub>) &nbsp;+&nbsp; Beschäftigungsabweichung (K<sub>soll</sub> − K<sub>verr</sub>)<small>Steht nicht in der Formelsammlung. Bezeichnungen wie in deinem Unterrichtsmaterial „Kostenrechnung als Kontrollinstrument“.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Das Diagramm: drei Linien, zwei Abweichungen</h2>
+<div class="ctl">
+<div><label for="p-kf">Fixkosten K<sub>f</sub> (€)</label><input type="number" id="p-kf" value="16000" step="500" min="0"></div>
+<div><label for="p-kv">variable Kosten k<sub>v</sub> (€/h)</label><input type="number" id="p-kv" value="40" step="1" min="0"></div>
+<div><label for="p-xp">Planbeschäftigung x<sub>p</sub> (h)</label><input type="number" id="p-xp" value="800" step="10" min="1"></div>
+<div><label for="p-xi">Istbeschäftigung x<sub>i</sub> (h)</label><input type="number" id="p-xi" value="700" step="10" min="0"></div>
+<div><label for="p-ki">Istkosten K<sub>i</sub> (€)</label><input type="number" id="p-ki" value="46500" step="500" min="0"></div>
+</div>
+<p class="note">Zahlen aus dem Musterbeispiel „Lackiererei“ deines Unterrichtsmaterials.</p>
+<div class="legend"><span><i style="background:var(--emd)"></i>Sollkosten</span><span><i style="background:var(--pkt)"></i>verrechnete Plankosten</span><span><i style="background:var(--red)"></i>Istkosten</span></div>
+<svg id="pk" viewBox="0 0 640 340" role="img" aria-label="Kosten-Beschäftigungs-Diagramm"></svg>
+<ol class="steps" id="p-steps"></ol>
+<div class="merk" id="p-deu"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was die Abweichungen bedeuten</h2>
+<div class="two">
+<div class="box"><b>Verbrauchsabweichung (VA = K<sub>i</sub> − K<sub>soll</sub>)</b><p>Senkrechter Abstand zwischen Istkosten und Sollkostenlinie bei x<sub>i</sub>. Sie misst die Wirtschaftlichkeit der Kostenstelle. Positiv: Es wurde mehr verbraucht als erlaubt (Ausschuss, Verschwendung, schlechte Organisation). Verantwortlich: Kostenstellenleiter.</p></div>
+<div class="box"><b>Beschäftigungsabweichung (BA = K<sub>soll</sub> − K<sub>verr</sub>)</b><p>Abstand zwischen Sollkosten- und Verrechnungslinie. Entsteht nur durch die Fixkosten: Bei Unterbeschäftigung werden zu wenig Fixkosten verrechnet (Leerkosten). Positiv bei x<sub>i</sub> &lt; x<sub>p</sub>. Verantwortlich: Vertrieb oder Geschäftsleitung, nicht die Kostenstelle.</p></div>
+</div>
+<h3>Und die Preisabweichung?</h3>
+<p>Istkosten können auch steigen, weil Material oder Strom teurer geworden sind. Dafür kann die Kostenstelle nichts. Deshalb bewertet man die Istmengen zuerst zu Planpreisen. Der Unterschied zu den Istkosten mit echten Preisen ist die Preisabweichung:</p>
+<div class="f">Preisabweichung = Istkosten zu Istpreisen − Istkosten zu Planpreisen = (Istpreis − Planpreis) · Istmenge</div>
+<div class="ctl" style="max-width:520px"><div><label for="p-kip">Istkosten zu Istpreisen (€)</label><input type="number" id="p-kip" value="47300" step="100" min="0"></div></div>
+<p class="calc" id="p-pa"></p>
+<div class="warn"><b>Typischer Fehler:</b> Istkosten direkt mit den Plankosten K<sub>p</sub> vergleichen. Bei anderer Beschäftigung ist das unfair. Immer erst die Sollkosten bei x<sub>i</sub> bilden.</div>
+<div class="warn"><b>Typischer Fehler:</b> Die Beschäftigungsabweichung der Kostenstelle anlasten. Sie entsteht durch Auslastung, nicht durch Verschwendung.</div>
+<div class="abi"><b>Im Abi:</b> Der Block Kostenkontrolle und Kostenanalyse passt zu 12 Abi-Teilaufgaben. Laut deinem Unterrichtsmaterial ist die Plankostenrechnung im Lehrplan nicht ausdrücklich genannt (Vertiefung), Normal- und Istkosten mit Über- und Unterdeckung dagegen schon. Lerne deshalb vor allem die Idee der Sollkosten und die Deutung der beiden Abweichungen.</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val}=L;
+function render(){
+const kf=val('p-kf'),kv=val('p-kv'),xp=Math.max(1,val('p-xp')),xi=val('p-xi'),ki=val('p-ki');
+const Kp=kf+kv*xp,kp=Kp/xp,ks=kf+kv*xi,kvr=kp*xi,GA=ki-kvr,VA=ki-ks,BA=ks-kvr;
+const W=640,H=340,l=64,r=W-20,t=20,b=290,xm=Math.max(xp,xi)*1.25,ym=L.nice(Math.max(Kp*1.25,ki*1.1,ks*1.1)),X=L.scale(0,xm,l,r),Y=L.scale(0,ym,b,t);
+let s='';for(let i=0;i<=4;i++){const v=ym*i/4;s+=`<line x1="${l}" y1="${Y(v)}" x2="${r}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${num(v/1000,0)} T€</text>`}
+s+=`<line x1="${l}" y1="${b}" x2="${r}" y2="${b}" stroke="var(--ink)"/><text x="${r}" y="${b+30}" text-anchor="end" font-size="12" fill="var(--mut)">Beschäftigung (h)</text>`;
+s+=`<line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kf+kv*xm)}" stroke="var(--emd)" stroke-width="3"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(xm)}" y2="${Y(kp*xm)}" stroke="var(--pkt)" stroke-width="3"/>`;
+s+=`<line x1="${X(0)}" y1="${Y(kf)}" x2="${X(xm)}" y2="${Y(kf)}" stroke="var(--mut)" stroke-dasharray="4 4"/><text x="${X(0)+4}" y="${Y(kf)-5}" font-size="11" fill="var(--mut)">Fixkosten</text>`;
+[[xp,'x_p'],[xi,'x_i']].forEach(([x,n])=>{s+=`<line x1="${X(x)}" y1="${b}" x2="${X(x)}" y2="${t}" stroke="var(--mut)" stroke-dasharray="3 5"/><text x="${X(x)}" y="${b+16}" text-anchor="middle" font-size="12" fill="var(--ink)">${n==='x_p'?'Plan':'Ist'} ${num(x,0)} h</text>`});
+s+=`<circle cx="${X(xp)}" cy="${Y(Kp)}" r="5" fill="var(--ink)"/><text x="${X(xp)+8}" y="${Y(Kp)+4}" font-size="12" fill="var(--ink)">K<tspan dy="3" font-size="9">p</tspan></text>`;
+s+=`<circle cx="${X(xi)}" cy="${Y(ki)}" r="6" fill="var(--red)"/><circle cx="${X(xi)}" cy="${Y(ks)}" r="4" fill="var(--emd)"/><circle cx="${X(xi)}" cy="${Y(kvr)}" r="4" fill="var(--pkt)"/>`;
+const bx=X(xi)-14;const br=(y1,y2,c,tx)=>Math.abs(Y(y1)-Y(y2))<2?'':`<path d="M${bx} ${Y(y1)} h-6 V${Y(y2)} h6" fill="none" stroke="${c}" stroke-width="2"/><text x="${bx-10}" y="${(Y(y1)+Y(y2))/2+4}" text-anchor="end" font-size="12" font-weight="700" fill="${c}">${tx}</text>`;
+s+=br(ki,ks,'var(--red)','VA '+num(VA,0)+' €')+br(ks,kvr,'var(--emd)','BA '+num(BA,0)+' €');
+$('pk').innerHTML=s;
+$('p-steps').innerHTML=[`<b>Plankosten</b>K<sub>p</sub> = ${eur(kf,0)} + ${eur(kv,0)} · ${num(xp,0)} h = ${eur(Kp,0)}`,`<b>Verrechnungssatz</b>k<sub>p</sub> = ${eur(Kp,0)} ÷ ${num(xp,0)} h = ${eur(kp)}/h (davon fix ${eur(kf/xp)}/h)`,`<b>Sollkosten bei ${num(xi,0)} h</b>${eur(kf,0)} + ${eur(kv,0)} · ${num(xi,0)} = ${eur(ks,0)}`,`<b>Verrechnete Plankosten</b>${eur(kp)} · ${num(xi,0)} = ${eur(kvr,0)}`,`<b>Abweichungen</b>GA = ${eur(ki,0)} − ${eur(kvr,0)} = ${eur(GA,0)} · VA = ${eur(ki,0)} − ${eur(ks,0)} = ${eur(VA,0)} · BA = ${eur(ks,0)} − ${eur(kvr,0)} = ${eur(BA,0)}. Probe: VA + BA = ${eur(VA+BA,0)}`].map(x=>`<li>${x}</li>`).join('');
+$('p-deu').innerHTML=`<p>Laut starrer Rechnung wirkt es ${ki<Kp?`wie eine Ersparnis von ${eur(Kp-ki,0)} (${eur(ki,0)} statt ${eur(Kp,0)})`:'wie ein Mehrverbrauch'}. Richtig gedeutet: Verbrauchsabweichung ${eur(VA,0)} → die Kostenstelle hat ${VA>0?'unwirtschaftlich gearbeitet':VA<0?'sparsam gearbeitet':'genau nach Plan gearbeitet'}. Beschäftigungsabweichung ${eur(BA,0)} → ${BA>0?'Leerkosten durch Unterbeschäftigung, Sache von Vertrieb und Geschäftsleitung':BA<0?'Überbeschäftigung, es wurden mehr Fixkosten verrechnet als angefallen':'Plan erreicht'}.</p><p>Wirtschaftlichkeit = Sollkosten ÷ Istkosten = ${num(ki?ks/ki:0,3)} ${ks/ki<1?'(unter 1: unwirtschaftlich)':'(ab 1: wirtschaftlich)'}.</p>`;
+const kip=val('p-kip');$('p-pa').innerHTML=`Preisabweichung = ${eur(kip,0)} − ${eur(ki,0)} = <b>${eur(kip-ki,0)}</b>. Diese ${kip>=ki?'Mehrkosten':'Minderkosten'} kommen von Preisänderungen am Markt, nicht aus der Kostenstelle. Deshalb rechnet man VA und BA mit den Istkosten zu Planpreisen.`;
+}
+L.init(render);
+}
+</script>

@@ -1,0 +1,98 @@
+<!--lead:Lagerkennzahlen beantworten einfache Fragen: Wie viel liegt im Schnitt im Lager? Wie oft wird es im Jahr komplett geleert und wieder gefüllt? Wie lange bleibt ein Stück liegen, und was kostet das an Zinsen? Hier baust du die Kennzahlen Schritt für Schritt aufeinander auf.-->
+<!--tags:Formelsammlung S. 1|Lagerhaltung-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Anfangsbestand (AB)</b>Was am 1. Januar im Lager liegt (oft aus der Inventur).</div>
+<div><b>Schlussbestand (SB)</b>Was am 31. Dezember noch da ist.</div>
+<div><b>Zugänge</b>Was im Jahr ins Lager kommt (Einkäufe, Lieferungen).</div>
+<div><b>Verbrauch (Lagerabgang)</b>Was im Jahr aus dem Lager genommen wurde, zum Beispiel für die Produktion. Bewertet in Euro heißt er auch Wareneinsatz.</div>
+<div><b>durchschnittlicher Lagerbestand</b>Wie viel im Schnitt des Jahres im Lager lag. Der Bestand schwankt ja ständig.</div>
+<div><b>Umschlagshäufigkeit</b>Wie oft der durchschnittliche Bestand im Jahr verbraucht und ersetzt wurde. Hoch ist meist gut: Ware liegt kurz.</div>
+<div><b>durchschnittliche Lagerdauer</b>Wie viele Tage ein Stück im Schnitt im Lager liegt.</div>
+<div><b>Lagerzinssatz</b>Welcher Teil des Marktzinses auf das im Lager gebundene Geld entfällt. Das Geld für die Ware könnte ja auch auf der Bank Zinsen bringen oder einen Kredit ersparen.</div>
+<div><b>Kapitalbindung</b>Geld, das in Ware steckt, steht für nichts anderes zur Verfügung.</div>
+</div>
+<div class="merk"><b>Kaufmännisches Jahr:</b> In Wirtschaft rechnest du mit 360 Tagen, nicht mit 365.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt 1: durchschnittlicher Lagerbestand</h2>
+<p>Die Formelsammlung kennt drei Wege. Welchen du nimmst, hängt nur davon ab, welche Zahlen in der Aufgabe stehen.</p>
+<div class="seg" data-g="db" data-d="ab"><button data-v="ab">aus AB und SB</button><button data-v="mon">aus 12 Monatswerten</button><button data-v="bm">aus Bestellmenge</button></div>
+<div id="db-ab">
+<div class="f">Ø Lagerbestand = <span class="frac"><span>Anfangsbestand + Schlussbestand</span><span>2</span></span><small>Grob, weil nur zwei Zeitpunkte zählen.</small></div>
+<div class="ctl"><div><label for="ab">Anfangsbestand (€)</label><input type="number" id="ab" value="38000" step="1000"></div><div><label for="sb">Schlussbestand (€)</label><input type="number" id="sb" value="42000" step="1000"></div></div>
+</div>
+<div id="db-mon">
+<div class="f">Ø Lagerbestand = <span class="frac"><span>Jahresanfangsbestand + 12 Monatsschlussbestände</span><span>13</span></span><small>Genauer. 13, weil der Anfangsbestand dazukommt: 1 + 12 Werte.</small></div>
+<div class="ctl" id="mon"></div>
+</div>
+<div id="db-bm">
+<div class="f">Ø Lagerbestand = <span class="frac"><span>Bestellmenge</span><span>2</span></span> + Mindestbestand<small>Bei gleichmäßigem Verbrauch sinkt der Bestand von „Bestellmenge + Mindestbestand“ auf den Mindestbestand. Im Schnitt liegt die halbe Bestellmenge plus der eiserne Bestand.</small></div>
+<div class="ctl"><div><label for="bm">Bestellmenge (€)</label><input type="number" id="bm" value="60000" step="1000"></div><div><label for="mb">Mindestbestand (€)</label><input type="number" id="mb" value="10000" step="1000"></div></div>
+<svg id="saw" viewBox="0 0 600 200" role="img" aria-label="Sägezahnkurve des Lagerbestands"></svg>
+</div>
+<div class="out"><div class="hi"><small>Ø Lagerbestand</small><b id="dbo"></b></div></div>
+<p class="note">Beispielwerte, alle in Euro bewertet. Mit Stückzahlen geht es genauso.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt 2: Verbrauch</h2>
+<div class="f">Verbrauch = Anfangsbestand + Zugänge − Schlussbestand<small>Formelsammlung S. 1. Logik einer Badewanne: Was am Anfang drin war plus was reingelaufen ist minus was am Ende noch drin ist, muss rausgeflossen sein.</small></div>
+<div class="ctl"><div><label for="zu">Zugänge im Jahr (€)</label><input type="number" id="zu" value="324000" step="1000"></div></div>
+<div class="out"><div class="hi"><small>Verbrauch</small><b id="vo"></b></div></div>
+<p class="note">Anfangs- und Schlussbestand kommen aus Schritt 1 (Variante „aus AB und SB“).</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt 3 bis 5: Umschlag, Dauer, Zinsen</h2>
+<div class="f">Umschlagshäufigkeit = <span class="frac"><span>Verbrauch</span><span>Ø Lagerbestand</span></span><small>Formelsammlung S. 1. Wie oft passt der Ø Bestand in den Jahresverbrauch?</small></div>
+<div class="f">Ø Lagerdauer = <span class="frac"><span>360</span><span>Umschlagshäufigkeit</span></span><small>Das Jahr geteilt durch die Zahl der Umschläge ergibt die Tage je Umschlag.</small></div>
+<div class="f">Lagerzinssatz = <span class="frac"><span>Marktzinssatz · Ø Lagerdauer</span><span>360</span></span><small>Der Jahreszins nur für die Tage, die die Ware liegt. Die drei hängen aneinander: Du brauchst immer das Ergebnis davor.</small></div>
+<div class="ctl"><div><label for="mz">Marktzinssatz (% p. a.)</label><input type="number" id="mz" value="6" step="0.5"></div><div><label for="lk">Lagerkosten im Jahr (€)</label><input type="number" id="lk" value="7200" step="100"></div></div>
+<ol class="steps" id="st"></ol>
+<svg id="cyc" viewBox="0 0 600 110" role="img" aria-label="Jahr aufgeteilt in Lagerumschläge"></svg>
+<div class="f">Lagerkostensatz = <span class="frac"><span>Lagerkosten</span><span>Ø Lagerwert</span></span> · 100<small>Formelsammlung S. 1. Wie viel Prozent vom gebundenen Wert das Lagern pro Jahr kostet.</small></div>
+<div class="warn"><b>Lagerzinssatz ist kein Jahreszins:</b> Er gilt nur für die Zeit, die die Ware liegt. Bei 40 Tagen und 6 % Marktzins sind das 6 · 40 ÷ 360 = 0,67 %.</div>
+<div class="warn"><b>Euro oder Stück, nicht mischen:</b> Verbrauch und Ø Bestand müssen dieselbe Einheit haben.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was die Zahlen sagen</h2>
+<p>Steigt die Umschlagshäufigkeit, sinkt die Lagerdauer. Die Ware liegt kürzer, weniger Geld ist gebunden, Zins- und Lagerkosten sinken, das Risiko von Schwund und Veralten auch. Umgekehrt ist eine sehr hohe Umschlagshäufigkeit nicht automatisch perfekt: Ist der Bestand sehr knapp, droht ein Engpass, wenn eine Lieferung ausbleibt.</p>
+<div class="gl">
+<div><b>Umschlag erhöhen</b>kleinere Bestellmengen, Just-in-time-Lieferung, Sortiment bereinigen (Ladenhüter raus), bessere Bedarfsplanung, Mindestbestand prüfen.</div>
+<div><b>Gefahr dabei</b>mehr Bestellungen (Bestellkosten steigen), Abhängigkeit vom Lieferanten, Lieferausfall stoppt die Produktion.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> Erst Ø Bestand, dann Verbrauch, dann Umschlagshäufigkeit, dann Lagerdauer, dann Lagerzinssatz. Jede Kennzahl braucht die davor.</div>
+<div class="abi"><b>Im Abi:</b> Block Lagerhaltung, 6 Teilaufgaben seit 2016-17, zuletzt 2024-25 B 3.2 zusammen mit der Bestellmenge. Typisch: Kennzahlen berechnen, mit dem Vorjahr oder der Branche vergleichen und Maßnahmen zur Verbesserung nennen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val}=L;
+const mv=[44000,47000,40000,36000,39000,45000,43000,37000,35000,41000,44000,42000];
+$('mon').innerHTML=mv.map((v,i)=>`<div><label for="m${i}">Ende ${['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][i]} (€)</label><input type="number" id="m${i}" value="${v}" step="1000"></div>`).join('');
+function render(){
+const v=L.state.db;['ab','mon','bm'].forEach(k=>$('db-'+k).hidden=v!==k);
+const ab=val('ab'),sb=val('sb');let db;
+if(v==='ab')db=(ab+sb)/2;
+else if(v==='mon'){let s=ab;for(let i=0;i<12;i++)s+=val('m'+i);db=s/13}
+else{const bm=val('bm'),mb=val('mb');db=bm/2+mb;
+let p='',x0=20,w=140;for(let i=0;i<4;i++){const x=x0+i*w;p+=(i?'L':'M')+x+',30L'+(x+w)+',150'}
+const Yb=L.scale(0,bm+mb,170,30),ym=Yb(mb),yd=Yb(db);
+$('saw').innerHTML=`<line x1="20" x2="580" y1="170" y2="170" stroke="var(--mut)"/><path d="${(()=>{let q='';for(let i=0;i<4;i++){const x=20+i*140;q+=(i?'L':'M')+x+','+Yb(bm+mb)+'L'+(x+140)+','+ym}return q})()}" fill="none" stroke="var(--em)" stroke-width="3"/><line x1="20" x2="580" y1="${ym}" y2="${ym}" stroke="var(--red)" stroke-dasharray="5 4"/><text x="576" y="${ym+16}" text-anchor="end" font-size="12" fill="var(--red)" font-weight="700" stroke="var(--card)" stroke-width="5" paint-order="stroke">Mindestbestand ${num(mb,0)}</text><line x1="20" x2="580" y1="${yd}" y2="${yd}" stroke="var(--pkt)" stroke-dasharray="2 3" stroke-width="2"/><text x="576" y="${yd-6}" text-anchor="end" font-size="12" fill="var(--pkt)" font-weight="700" stroke="var(--card)" stroke-width="5" paint-order="stroke">Ø Bestand ${num(db,0)}</text><text x="24" y="${Yb(bm+mb)-6}" font-size="12" fill="var(--mut)">nach Lieferung ${num(bm+mb,0)}</text>`}
+$('dbo').textContent=eur(db,0);
+const zu=val('zu'),vb=ab+zu-sb;$('vo').textContent=`${num(ab,0)} + ${num(zu,0)} − ${num(sb,0)} = ${eur(vb,0)}`;
+const uh=db>0?vb/db:0,ld=uh>0?360/uh:0,mz=val('mz'),lz=mz*ld/360,lk=val('lk');
+$('st').innerHTML=[`<b>Umschlagshäufigkeit</b>${num(vb,0)} ÷ ${num(db,0)} = ${num(uh,2)}. Der Ø Bestand wird im Jahr ${num(uh,1)}-mal verbraucht und ersetzt.`,`<b>Ø Lagerdauer</b>360 ÷ ${num(uh,2)} = ${num(ld,1)} Tage`,`<b>Lagerzinssatz</b>${num(mz,1)} % · ${num(ld,1)} ÷ 360 = ${num(lz,2)} %`,`<b>Lagerzinsen</b>Auf den Verbrauch bezogen: ${num(vb,0)} € · ${num(lz,2)} % = ${eur(vb*lz/100)}. Auf den Ø Bestand fürs ganze Jahr: ${num(db,0)} € · ${num(mz,1)} % = ${eur(db*mz/100)}. Beides ist dasselbe Geld.`,`<b>Lagerkostensatz</b>${num(lk,0)} ÷ ${num(db,0)} · 100 = ${num(db>0?lk/db*100:0,2)} %`].map(x=>`<li>${x}</li>`).join('');
+const n=Math.min(40,Math.max(1,uh));let c='';const w=560/n;
+for(let i=0;i<Math.ceil(n);i++){const ww=Math.min(w,580-(20+i*w));if(ww<=0)break;c+=`<rect x="${20+i*w}" y="30" width="${Math.max(1,ww-3)}" height="36" rx="4" fill="${i%2?'var(--pk)':'var(--em)'}"/>`}
+c+=`<text x="20" y="20" font-size="12" fill="var(--mut)">ein Jahr = 360 Tage</text><text x="20" y="90" font-size="13" font-weight="700" fill="var(--ink)">${num(uh,1)} Umschläge, jeder dauert ${num(ld,1)} Tage</text>`;
+$('cyc').innerHTML=c;
+}
+L.init(render);
+}
+</script>

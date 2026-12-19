@@ -1,0 +1,61 @@
+<!--lead:Den größten Teil des Geldes druckt nicht die Zentralbank, sondern ihn schaffen Geschäftsbanken, wenn sie Kredite vergeben. Wie das geht und warum es eine Grenze gibt, siehst du hier Schritt für Schritt.-->
+<!--tags:Geld|Geldschöpfung-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Geschäftsbank</b>Eine normale Bank wie Sparkasse, Volksbank oder Deutsche Bank. Sie nimmt Einlagen an und vergibt Kredite.</div>
+<div><b>Einlage</b>Geld, das jemand auf sein Konto bei der Bank einzahlt oder überwiesen bekommt.</div>
+<div><b>Geldschöpfung</b>Entstehung von neuem Geld. Die Zentralbank schafft Zentralbankgeld, Geschäftsbanken schaffen Buchgeld.</div>
+<div><b>Mindestreserve</b>Ein Pflichtanteil der Einlagen, den jede Bank als Guthaben bei der Zentralbank halten muss. Im Euroraum derzeit 1 %.</div>
+<div><b>Barreserve</b>Bargeld, das die Bank freiwillig zurückhält, weil Kunden abheben wollen.</div>
+<div><b>Reservesatz</b>Mindestreservesatz plus Barreservesatz zusammen: der Teil jeder Einlage, den die Bank nicht verleihen kann.</div>
+<div><b>Überschussreserve</b>Was die Bank darüber hinaus übrig hat und als Kredit vergeben kann.</div>
+<div><b>Geldschöpfungsmultiplikator</b>Faktor, der angibt, wie viel Buchgeld aus einer Einlage im ganzen Bankensystem höchstens entstehen kann: 1 ÷ Reservesatz.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Kette: aus einer Einlage werden viele</h2>
+<p>Anna zahlt Bargeld bei Bank A ein. Bank A behält den Reserveanteil und verleiht den Rest an Ben. Ben bezahlt damit einen Händler, der das Geld auf sein Konto bei Bank B bekommt. Für Bank B ist das eine neue Einlage. Sie behält wieder ihren Anteil und verleiht den Rest, und so weiter. Jede Runde wird kleiner, aber zusammen kommt viel zusammen.</p>
+<div class="ctl">
+<div><label for="e">Ersteinlage (€)</label><input type="number" id="e" value="10000" step="1000" min="0"></div>
+<div><label for="mr">Mindestreservesatz (%)</label><input type="number" id="mr" value="1" step="0.5" min="0"></div>
+<div><label for="br">Barreservesatz (%)</label><input type="number" id="br" value="9" step="1" min="0"></div>
+</div>
+<p class="note">Schulbücher rechnen meist mit einem Reservesatz von 10 % oder 20 %, damit die Zahlen übersichtlich bleiben. Die echte Mindestreserve im Euroraum ist 1 %.</p>
+<svg id="bars" viewBox="0 0 640 260" role="img" aria-label="Einlagen und Kredite in den einzelnen Runden"></svg>
+<div class="scroll"><table id="tab" class="stack"></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Abkürzung: der Multiplikator</h2>
+<div class="f">Geldschöpfungsmultiplikator = <span class="frac"><span>1</span><span>Reservesatz</span></span><small>Reservesatz als Dezimalzahl: 10 % = 0,1. Ergebnis: 1 ÷ 0,1 = 10.</small></div>
+<div class="f">maximale Geldschöpfung (Kreditschöpfung) = Überschussreserve der ersten Bank · Multiplikator<small>Die Überschussreserve der ersten Bank ist Ersteinlage · (1 − Reservesatz). Die gesamte Buchgeldmenge (alle Einlagen) ist Ersteinlage · Multiplikator.</small></div>
+<ol class="steps" id="st"></ol>
+<div class="warn"><b>Die Ersteinlage ist kein neues Geld:</b> Anna hatte das Bargeld ja schon. Neu geschaffen sind nur die Kredite. Darum ist die Kreditschöpfung um die Ersteinlage kleiner als die gesamten Einlagen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum es in der Wirklichkeit weniger ist</h2>
+<p>Das Modell zeigt die Obergrenze. Tatsächlich entsteht weniger, weil Menschen einen Teil als Bargeld behalten (es kommt nicht als Einlage zur nächsten Bank zurück), weil nicht jeder einen Kredit will oder bekommt und weil Banken für Kredite Eigenkapital brauchen. In der Praxis läuft es oft umgekehrt: Die Bank gibt einen Kredit und schreibt dem Kunden den Betrag aufs Konto. In dem Moment entsteht die Einlage. Die Reserve besorgt sie sich danach bei der Zentralbank. Im Abi wird trotzdem das Multiplikatormodell gerechnet.</p>
+<div class="merk"><b>Merksatz:</b> Geschäftsbanken schaffen Buchgeld durch Kredite. Begrenzt wird das durch den Reservesatz: Je höher er ist, desto kleiner der Multiplikator 1 ÷ Reservesatz.</div>
+<div class="abi"><b>Im Abi:</b> Gehört zu Geld und zur Mindestreserve der EZB. Typisch: Kreditschöpfung über mehrere Banken berechnen und erklären, wie eine Änderung des Mindestreservesatzes wirkt.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val}=L;
+function render(){
+const E=val('e'),r=Math.min(100,Math.max(0.1,val('mr')+val('br')))/100;
+const rows=[];let ein=E;for(let i=0;i<8;i++){const res=ein*r,kr=ein-res;rows.push([String.fromCharCode(65+i),ein,ein*val('mr')/100,ein*val('br')/100,kr]);ein=kr}
+const mult=1/r,tot=E*mult,ks=E*(1-r)*mult;
+$('tab').innerHTML=`<thead><tr><th>Bank</th><th class="r">Einlage</th><th class="r">Mindestreserve</th><th class="r">Barreserve</th><th class="r">Kredit (Überschussreserve)</th></tr></thead><tbody>`+rows.map(x=>`<tr><td>${x[0]}</td><td class="r">${eur(x[1])}</td><td class="r">${eur(x[2])}</td><td class="r">${eur(x[3])}</td><td class="r">${eur(x[4])}</td></tr>`).join('')+`<tr><td>…</td><td class="r">…</td><td class="r">…</td><td class="r">…</td><td class="r">…</td></tr></tbody><tfoot><tr><td>Summe (unendlich viele Runden)</td><td class="r">${eur(tot)}</td><td class="r" colspan="2">${eur(tot*r)}</td><td class="r">${eur(ks)}</td></tr></tfoot>`;
+const Y=L.scale(0,E||1,220,20);let s='';rows.forEach((x,i)=>{const X=20+i*76,yk=Y(x[4]),ye=Y(x[1]);s+=`<rect x="${X}" y="${ye}" width="60" height="${220-ye}" rx="5" fill="var(--pk)"/><rect x="${X}" y="${yk}" width="60" height="${220-yk}" rx="5" fill="var(--em)"/><text x="${X+30}" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Bank ${x[0]}</text>`});
+s+=`<rect x="440" y="8" width="14" height="14" rx="3" fill="var(--em)"/><text x="460" y="20" font-size="12" fill="var(--ink)">verliehen</text><rect x="530" y="8" width="14" height="14" rx="3" fill="var(--pk)"/><text x="550" y="20" font-size="12" fill="var(--ink)">Reserve</text>`;
+$('bars').innerHTML=s;
+$('st').innerHTML=[`<b>Reservesatz</b>${num(val('mr'),1)} % + ${num(val('br'),1)} % = ${num(r*100,1)} % = ${num(r,3)}`,`<b>Multiplikator</b>1 ÷ ${num(r,3)} = ${num(mult,2)}`,`<b>Überschussreserve Bank A</b>${eur(E)} · (1 − ${num(r,3)}) = ${eur(E*(1-r))}`,`<b>maximale Kreditschöpfung</b>${eur(E*(1-r))} · ${num(mult,2)} = <b>${eur(ks)}</b>`,`<b>gesamte Einlagen (Buchgeld)</b>${eur(E)} · ${num(mult,2)} = ${eur(tot)}`].map(x=>`<li>${x}</li>`).join('');
+}
+L.init(render);
+}
+</script>

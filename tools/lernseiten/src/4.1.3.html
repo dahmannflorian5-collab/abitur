@@ -1,0 +1,123 @@
+<!--lead:Eine AG holt sich neues Eigenkapital, indem sie zusätzliche Aktien verkauft. Danach sinkt der Börsenkurs etwas, und das Bezugsrecht gleicht den Verlust der bisherigen Aktionäre aus. Hier lernst du von vorn, warum das so ist und wie du Bezugsverhältnis, Mittelkurs und Bezugsrecht ausrechnest.-->
+<!--tags:Formelsammlung S. 4|Aktiengesellschaft|kam in 4 Abi-Teilaufgaben vor-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Grundkapital (gezeichnetes Kapital)</b>Das in der Satzung festgelegte Kapital der AG. Es ist in Aktien aufgeteilt und steht in der Bilanz ganz oben im Eigenkapital.</div>
+<div><b>Kapitalerhöhung</b>Das Grundkapital wird vergrößert, indem die AG neue Aktien ausgibt. Die Käufer zahlen dafür Geld ein: externe Eigenfinanzierung.</div>
+<div><b>Alte Aktien / junge Aktien</b>Alte Aktien gibt es schon. Junge Aktien sind die, die bei der Kapitalerhöhung neu ausgegeben werden.</div>
+<div><b>Börsenkurs (K<sub>a</sub>)</b>Der Preis, zu dem die alte Aktie gerade an der Börse gehandelt wird.</div>
+<div><b>Bezugskurs (K<sub>j</sub>)</b>Der Preis, zu dem die AG die jungen Aktien verkauft. Er liegt unter dem Börsenkurs, damit jemand kauft.</div>
+<div><b>Nennwert</b>Der Anteil einer Aktie am Grundkapital. Bei Stückaktien: Grundkapital ÷ Anzahl Aktien (fiktiver Nennwert).</div>
+<div><b>Agio</b>Aufgeld: der Teil des Bezugskurses, der über dem Nennwert liegt. Bezugskurs 30 €, Nennwert 5 € → Agio 25 € je Aktie.</div>
+<div><b>Kapitalrücklage</b>Eigenkapitalposten in der Bilanz, in den das Agio gebucht wird.</div>
+<div><b>Bezugsverhältnis</b>Wie viele alte Aktien du brauchst, um eine junge kaufen zu dürfen. 4 : 1 heißt: für 4 alte Aktien darfst du 1 junge kaufen.</div>
+<div><b>Bezugsrecht</b>Das Recht jedes Altaktionärs, junge Aktien im Bezugsverhältnis zu kaufen. Jede alte Aktie bringt ein Bezugsrecht. Es kann an der Börse verkauft werden und hat einen Wert in €.</div>
+<div><b>Mittelkurs</b>Der Kurs, der sich nach der Kapitalerhöhung rechnerisch einstellt: der Durchschnitt aus alten und jungen Aktien.</div>
+<div><b>Verwässerung</b>Wenn neue Aktionäre dazukommen, sinkt der Anteil der alten an Stimmen und Gewinn. Das Bezugsrecht schützt davor.</div>
+<div><b>Unter pari</b>Ausgabe unter dem Nennwert. Bei Aktien verboten: Der Bezugskurs muss mindestens dem Nennwert entsprechen.</div>
+<div><b>Hauptversammlung</b>Versammlung der Aktionäre. Sie muss die Kapitalerhöhung mit mindestens 3/4 des vertretenen Grundkapitals beschließen.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum der Kurs sinkt: ein Bild mit Äpfeln</h2>
+<div class="two">
+<div>
+<p>Stell dir eine Kiste mit 4 Äpfeln vor, jeder ist 42 € wert. Jetzt legt jemand einen fünften Apfel dazu, der nur 30 € gekostet hat, aber genauso gut ist. Was ist jetzt ein Apfel wert?</p>
+<p>Alle zusammen: 4 · 42 € + 1 · 30 € = 198 €. Durch 5 Äpfel geteilt: 39,60 € pro Apfel. Das ist der Mittelkurs.</p>
+<p>Wer vorher einen Apfel für 42 € hatte, hat jetzt nur noch 39,60 €. Die 2,40 € Unterschied bekommt er als Bezugsrecht. Er kann es verkaufen oder nutzen, um selbst billig nachzukaufen. Dadurch verliert er nichts.</p>
+</div>
+<div>
+<svg id="apf" viewBox="0 0 520 220" role="img" aria-label="Vier teure und ein günstiger Apfel ergeben den Mittelkurs"></svg>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die drei Formeln</h2>
+<p>Alle stehen in der Formelsammlung auf Seite 4 unter „Aktiengesellschaft“. a = Anzahl alter Aktien, j = Anzahl junger Aktien.</p>
+<div class="f">Bezugsverhältnis = <span class="frac"><span>altes Grundkapital</span><span>Grundkapitalerhöhung</span></span> = <span class="frac"><span>Anzahl alte Aktien</span><span>Anzahl junge Aktien</span></span> = <span class="frac"><span>a</span><span>j</span></span><small>Immer alt oben, jung unten. Kürzen auf die kleinsten ganzen Zahlen, z. B. 50 Mio. : 12,5 Mio. = 4 : 1.</small></div>
+<div class="f">Mittelkurs = <span class="frac"><span>a · K<sub>a</sub> + j · K<sub>j</sub></span><span>a + j</span></span> = K<sub>a</sub> − Bezugsrecht<small>Gewichteter Durchschnitt wie bei den Äpfeln. Du kannst die gekürzten Zahlen aus dem Bezugsverhältnis einsetzen.</small></div>
+<div class="f">Wert des Bezugsrechts = K<sub>a</sub> − Mittelkurs = <span class="frac"><span>K<sub>a</sub> − K<sub>j</sub></span><span><span class="frac"><span>a</span><span>j</span></span> + 1</span></span><small>Zwei Wege zum selben Ergebnis. Der rechte Weg geht ohne Mittelkurs.</small></div>
+
+<h3>Rechner</h3>
+<div class="ctl">
+<div><label for="k-gk">Altes Grundkapital (Mio. €)</label><input type="number" id="k-gk" value="50" min="1" step="1"></div>
+<div><label for="k-erh">Erhöhung (Mio. €)</label><input type="number" id="k-erh" value="12.5" min="0.1" step="0.5"></div>
+<div><label for="k-nw">(Fiktiver) Nennwert (€)</label><input type="number" id="k-nw" value="5" min="1" step="1"></div>
+<div><label for="k-ka">Börsenkurs alt K<sub>a</sub> (€)</label><input type="number" id="k-ka" value="42" min="1" step="0.5"></div>
+<div><label for="k-kj">Bezugskurs K<sub>j</sub> (€)</label><input type="number" id="k-kj" value="30" min="1" step="0.5"></div>
+</div>
+<p class="note">Beispielzahlen, frei erfunden.</p>
+<ol class="steps" id="k-steps"></ol>
+<svg id="k-svg" viewBox="0 0 520 240" role="img" aria-label="Kurs vor und nach der Kapitalerhöhung"></svg>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was passiert in der Bilanz?</h2>
+<div class="two">
+<div><div class="scroll"><table id="k-bil"></table></div></div>
+<div>
+<p>Die AG bekommt pro junger Aktie den Bezugskurs aufs Bankkonto. Auf der Passivseite wird der Betrag geteilt:</p>
+<ul>
+<li>Nennwert × Anzahl junger Aktien → gezeichnetes Kapital</li>
+<li>Agio (Bezugskurs − Nennwert) × Anzahl → Kapitalrücklage</li>
+</ul>
+<p>Das gesamte Eigenkapital steigt um den Geldzufluss. Fremdkapital ändert sich nicht, die Eigenkapitalquote steigt.</p>
+</div>
+</div>
+<div class="warn"><b>Typischer Fehler:</b> Den Bezugskurs komplett ins gezeichnete Kapital buchen. Ins gezeichnete Kapital gehört nur der Nennwert.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum der Altaktionär nichts verliert</h2>
+<div class="ctl" style="max-width:360px"><div><label for="k-n">Alte Aktien im Depot</label><input type="number" id="k-n" value="100" min="1" step="1"></div></div>
+<div id="k-akt"></div>
+<div class="merk"><p>Das Bezugsrecht hat zwei Aufgaben. Vermögensschutz: Der Kursverlust wird durch den Wert des Bezugsrechts ausgeglichen. Stimmrechtsschutz: Der Aktionär kann im alten Verhältnis nachkaufen, sein Anteil an der AG bleibt gleich.</p></div>
+<h3>Andere Formen, nur zum Erkennen</h3>
+<ul>
+<li>Genehmigtes Kapital: Die Hauptversammlung erlaubt dem Vorstand, das Kapital innerhalb von höchstens 5 Jahren um bis zur Hälfte zu erhöhen, wenn es günstig ist.</li>
+<li>Bedingtes Kapital: Erhöhung nur, soweit Umtauschrechte ausgeübt werden, z. B. bei Wandelanleihen oder Mitarbeiteraktien.</li>
+<li>Kapitalerhöhung aus Gesellschaftsmitteln: Rücklagen werden in gezeichnetes Kapital umgebucht. Es fließt kein Geld, die Aktionäre bekommen Gratis- oder Zusatzaktien.</li>
+</ul>
+<div class="warn"><b>Bezugsverhältnis falsch herum:</b> 1 : 4 statt 4 : 1. Alt steht immer vorn.</div>
+<div class="warn"><b>Bezugskurs über dem Börsenkurs:</b> Dann wäre das Bezugsrecht negativ, niemand würde junge Aktien kaufen. Kommt im Abi nicht vor, ist aber ein guter Plausibilitätscheck.</div>
+<div class="abi"><b>Im Abi gefragt:</b> 2017-18 B2, 2020-21 B1 und 2023-24 B1. 2023-24 lief es so: Tagesordnung der Hauptversammlung mit Kapitalerhöhung, dann „Berechnen Sie den voraussichtlichen Kurs nach der Kapitalerhöhung“ und „Stellen Sie dar, wie sich die Bilanzpositionen verändern“. Manchmal ist der Wert des Bezugsrechts gegeben und du rechnest rückwärts auf den Mittelkurs oder den alten Kurs.</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val}=L;
+function render(){
+// Äpfel
+{let s='';const ap=(x,y,c,t)=>`<g><circle cx="${x}" cy="${y}" r="30" fill="${c}"/><path d="M${x} ${y-30} q4 -14 14 -16" stroke="#5b3a1a" stroke-width="4" fill="none"/><ellipse cx="${x+14}" cy="${y-40}" rx="9" ry="5" fill="#00a86b"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${t}</text></g>`;
+for(let i=0;i<4;i++)s+=ap(50+i*72,70,'#c8102e','42 €');s+=ap(338,70,'#e86a7f','30 €');
+s+=`<path d="M40 120 L360 120" stroke="var(--mut)" stroke-width="2"/><text x="200" y="150" text-anchor="middle" font-size="15" fill="var(--ink)">(4 · 42 € + 1 · 30 €) ÷ 5</text><path d="M380 70 L430 70" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>`;
+s+=`<circle cx="475" cy="70" r="34" fill="var(--em)"/><text x="475" y="76" text-anchor="middle" font-size="14" font-weight="800" fill="#04140d">39,60 €</text><text x="475" y="130" text-anchor="middle" font-size="13" fill="var(--mut)">Mittelkurs</text><text x="260" y="196" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">42 € − 39,60 € = 2,40 € Bezugsrecht</text>`;
+$('apf').innerHTML=s;}
+const gk=val('k-gk'),erh=Math.max(val('k-erh'),0.01),nw=Math.max(val('k-nw'),0.01),ka=val('k-ka'),kj=val('k-kj'),n=Math.max(1,Math.round(val('k-n')));
+const alt=gk*1e6/nw,jung=erh*1e6/nw;const g=(a,b)=>{a=Math.round(a);b=Math.round(b);while(b){[a,b]=[b,a%b]}return a};const gg=g(alt,jung)||1,ra=Math.round(alt/gg),rj=Math.round(jung/gg);
+const bv=alt/jung,mk=(alt*ka+jung*kj)/(alt+jung),br=ka-mk;
+const bvTxt=ra<=1000?`${ra} : ${rj}`:`${num(bv,3)} : 1`;
+$('k-steps').innerHTML=[
+`<b>Anzahl Aktien</b>alt: ${num(gk,2)} Mio. € ÷ ${eur(nw,0)} = ${num(alt/1e6,3)} Mio. Stück; jung: ${num(erh,2)} Mio. € ÷ ${eur(nw,0)} = ${num(jung/1e6,3)} Mio. Stück`,
+`<b>Bezugsverhältnis</b>${num(gk,2)} : ${num(erh,2)} = <b>${bvTxt}</b>. Für ${ra} alte Aktien darfst du ${rj} junge kaufen.`,
+`<b>Mittelkurs</b>(${ra} · ${eur(ka)} + ${rj} · ${eur(kj)}) ÷ ${ra+rj} = <b>${eur(mk)}</b>`,
+`<b>Bezugsrecht</b>${eur(ka)} − ${eur(mk)} = <b>${eur(br)}</b>. Probe mit der rechten Formel: (${eur(ka)} − ${eur(kj)}) ÷ (${num(bv,3)} + 1) = ${eur((ka-kj)/(bv+1))}`
+].map(x=>`<li>${x}</li>`).join('')+(kj<nw?'<li style="border-color:var(--red)"><b class="neg">Achtung</b>Bezugskurs unter Nennwert: Ausgabe unter pari ist verboten (§ 9 AktG).</li>':'');
+{const W=520,top=26,bot=196,mx=Math.max(ka,kj,1)*1.12,y=v=>bot-(v/mx)*(bot-top),bw=110,gap=(W-3*bw)/4;
+const cols=[['alte Aktie vorher',ka,'var(--emd)'],['junge Aktie (Bezugskurs)',kj,'var(--pkt)'],['Kurs danach (Mittelkurs)',mk,'var(--emd)']];
+let s=`<line x1="10" y1="${bot}" x2="${W-10}" y2="${bot}" stroke="var(--mut)"/>`;
+cols.forEach((c,i)=>{const x=gap+i*(bw+gap),inside=i==2&&br>0;s+=`<rect x="${x}" y="${y(c[1])}" width="${bw}" height="${bot-y(c[1])}" rx="8" fill="${c[2]}" opacity="${i==1?0.5:1}"/><text x="${x+bw/2}" y="${inside?y(c[1])+22:y(c[1])-6}" text-anchor="middle" font-size="15" font-weight="700" fill="${inside?'#fff':'var(--ink)'}">${eur(c[1])}</text><text x="${x+bw/2}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--mut)">${c[0]}</text>`});
+const x3=gap+2*(bw+gap);if(br>0)s+=`<rect x="${x3}" y="${y(ka)}" width="${bw}" height="${y(mk)-y(ka)}" rx="6" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 4"/><text x="${x3+bw/2}" y="${y(ka)-6}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">− Bezugsrecht ${eur(br)}</text>`;
+$('k-svg').innerHTML=s;}
+const zu=jung*kj,gez=jung*nw,agio=jung*(kj-nw),m=v=>num(v/1e6,2)+' Mio. €';
+$('k-bil').innerHTML=`<thead><tr><th>Position</th><th class="r">Veränderung</th><th>Rechnung</th></tr></thead><tbody><tr><td>Bank (Aktiva)</td><td class="r">+ ${m(zu)}</td><td>${num(jung/1e6,3)} Mio. × ${eur(kj)}</td></tr><tr><td>Gezeichnetes Kapital</td><td class="r">+ ${m(gez)}</td><td>${num(jung/1e6,3)} Mio. × ${eur(nw)}</td></tr><tr><td>Kapitalrücklage</td><td class="r">+ ${m(agio)}</td><td>${num(jung/1e6,3)} Mio. × ${eur(kj-nw)} Agio</td></tr></tbody><tfoot><tr><td>Eigenkapital</td><td class="r">+ ${m(gez+agio)}</td><td></td></tr></tfoot>`;
+const vorher=n*ka,jk=Math.floor(n/bv+1e-9),rn=jk*bv;
+$('k-akt').innerHTML=`<div class="two"><div class="box"><b>Weg 1: Bezugsrechte verkaufen</b><p>Vorher: ${n} × ${eur(ka)} = <b>${eur(vorher)}</b></p><p>Nachher: ${n} Aktien × ${eur(mk)} + ${n} Bezugsrechte × ${eur(br)} = <b>${eur(n*mk+n*br)}</b></p></div><div class="box"><b>Weg 2: junge Aktien kaufen</b><p>Mit ${n} Bezugsrechten bekommst du ${jk} junge Aktie${jk==1?'':'n'} zu ${eur(kj)}${rn<n-1e-9?', übrige Rechte verkaufst du':''}.</p><p>Wert danach ${eur((n+jk)*mk+(n-rn)*br)} minus Zuzahlung ${eur(jk*kj)} = <b>${eur((n+jk)*mk+(n-rn)*br-jk*kj)}</b></p></div></div>`;
+}
+L.init(render);
+}
+</script>

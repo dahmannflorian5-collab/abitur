@@ -1,0 +1,63 @@
+<!--lead:Wie viel Geld gibt es im Euroraum? Das hängt davon ab, was man mitzählt. Die EZB unterscheidet drei Geldmengen, die wie Zwiebelschalen ineinander liegen: M1 innen, M3 außen. Je weiter außen, desto weniger schnell kann man das Geld ausgeben.-->
+<!--tags:Geld|Geldmengen-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Geldmenge</b>Das Geld, das Haushalte und Unternehmen (Nichtbanken) im Euroraum zur Verfügung haben. Geld, das Banken untereinander oder bei der Zentralbank halten, zählt nicht mit.</div>
+<div><b>Liquidität</b>Wie schnell man etwas ohne Verlust in Bargeld umwandeln und ausgeben kann. Bargeld ist am liquidesten.</div>
+<div><b>Sichteinlagen (täglich fällige Einlagen)</b>Guthaben auf dem Girokonto oder Tagesgeldkonto. Du kannst jederzeit darüber verfügen.</div>
+<div><b>Termineinlagen</b>Geld, das für eine feste Zeit angelegt ist (Festgeld), zum Beispiel ein Jahr.</div>
+<div><b>Spareinlagen</b>Guthaben mit Kündigungsfrist, klassisch das Sparbuch mit drei Monaten Kündigungsfrist.</div>
+<div><b>Geldmarktfonds</b>Fonds, die das Geld sehr kurzfristig anlegen. Ihre Anteile kann man schnell verkaufen.</div>
+<div><b>Repogeschäfte</b>Kurzfristige Geschäfte, bei denen jemand Wertpapiere verkauft und gleichzeitig den Rückkauf vereinbart. Wirtschaftlich ist das ein kurzer Kredit.</div>
+<div><b>Zentralbankgeld (Geldbasis)</b>Geld, das nur die Zentralbank schaffen kann: Bargeld plus die Guthaben der Geschäftsbanken bei der Zentralbank.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Zwiebel: M1, M2, M3</h2>
+<p>Tipp auf einen Ring oder einen Knopf. Jede größere Geldmenge enthält die kleinere komplett und legt etwas dazu.</p>
+<div class="seg" data-g="m" data-d="1"><button data-v="1">M1</button><button data-v="2">M2</button><button data-v="3">M3</button><button data-v="z">Zentralbankgeld</button></div>
+<div class="two">
+<svg id="ring" style="max-width:340px;margin:0 auto;display:block" viewBox="0 0 320 320" role="img" aria-label="Geldmengen als ineinanderliegende Kreise"></svg>
+<div class="box" id="txt"></div>
+</div>
+<div class="f">M1 = Bargeldumlauf + täglich fällige Einlagen<br>M2 = M1 + Einlagen mit vereinbarter Laufzeit bis 2 Jahre + Einlagen mit Kündigungsfrist bis 3 Monate<br>M3 = M2 + Repogeschäfte + Geldmarktfondsanteile + Schuldverschreibungen bis 2 Jahre<small>Die Abgrenzung der EZB. M3 ist die Geldmenge, die die EZB vor allem beobachtet.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Selbst einordnen</h2>
+<p>Wähle eine Geldanlage. Die Antwort zeigt dir, ab welcher Geldmenge sie mitzählt.</p>
+<div class="ctl"><div><label for="sel">Was ist das?</label><select id="sel"></select></div></div>
+<div class="merk" id="ein"></div>
+<div class="warn"><b>Bargeld in der Bank zählt nicht:</b> Die Scheine im Tresor einer Bank gehören nicht zur Geldmenge, nur das Bargeld bei Haushalten und Unternehmen (Bargeldumlauf).</div>
+<div class="warn"><b>Aktien sind keine Geldmenge:</b> Ihr Kurs schwankt, man kann sie nicht ohne Verlustrisiko zu Geld machen.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum die EZB auf die Geldmenge schaut</h2>
+<p>Wächst die Geldmenge viel schneller als die Wirtschaft Güter herstellt, kann das langfristig die Preise treiben (mehr dazu bei der Verkehrsgleichung). Darum wertet die EZB die Entwicklung von M3 in ihrer monetären Analyse aus. Eine feste Zielgröße für das Geldmengenwachstum gibt es heute nicht.</p>
+<div class="merk"><b>Merksatz:</b> M1 ist das Geld, das du sofort ausgeben kannst. M2 legt kurz angelegtes Geld dazu, M3 noch Wertpapiere, die fast wie Geld sind. Zentralbankgeld kann nur die Zentralbank schaffen.</div>
+<div class="abi"><b>Im Abi:</b> Geldmengen sind meist Teil einer EZB-Aufgabe, etwa 2019-20 Nachprüfung A 5 „ESZB, Geldmengensteuerung“.</div>
+</div></section>
+
+<script>
+{
+const {$}=L;
+const T={'1':['M1: das sofort verfügbare Geld','Bargeld bei Haushalten und Unternehmen plus Guthaben auf Giro- und Tagesgeldkonten. Damit kannst du heute bezahlen.'],'2':['M2: plus kurz angelegtes Geld','Dazu kommen Festgeld mit Laufzeit bis 2 Jahre und Spareinlagen mit Kündigungsfrist bis 3 Monate. Man kommt schnell ran, aber nicht sofort.'],'3':['M3: plus geldnahe Wertpapiere','Dazu kommen Repogeschäfte, Anteile an Geldmarktfonds und Schuldverschreibungen mit Laufzeit bis 2 Jahre. Das ist die weiteste Geldmenge und die, auf die die EZB besonders achtet.'],'z':['Zentralbankgeld','Bargeld (auch das in den Banken) plus die Guthaben der Geschäftsbanken bei der Zentralbank. Banken brauchen Zentralbankgeld, um Bargeld auszuzahlen, die Mindestreserve zu halten und Zahlungen untereinander abzuwickeln. Es liegt quer zur Zwiebel: Es ist die Basis, aus der die Banken Buchgeld schöpfen.']};
+const Q=[['Scheine im Portemonnaie','M1','Bargeldumlauf, sofort verfügbar.'],['Guthaben auf dem Girokonto','M1','Täglich fällige Einlage.'],['Tagesgeldkonto','M1','Jederzeit verfügbar, darum täglich fällig.'],['Festgeld für 12 Monate','M2','Vereinbarte Laufzeit bis 2 Jahre.'],['Sparbuch mit 3 Monaten Kündigungsfrist','M2','Kündigungsfrist bis 3 Monate.'],['Anteile an einem Geldmarktfonds','M3','Geldnahes Wertpapier.'],['Anleihe mit 18 Monaten Restlaufzeit, von einer Bank ausgegeben','M3','Schuldverschreibung bis 2 Jahre.'],['Guthaben einer Bank bei der Bundesbank','Zentralbankgeld','Gehört nicht zur Geldmenge der Nichtbanken, ist aber Zentralbankgeld.'],['Aktien eines DAX-Unternehmens','keine Geldmenge','Kurs schwankt, kein Geld im Sinn der EZB.'],['Festgeld für 5 Jahre','keine Geldmenge','Laufzeit über 2 Jahre, zählt auch nicht zu M3.']];
+$('sel').innerHTML=Q.map((q,i)=>`<option value="${i}">${q[0]}</option>`).join('');
+function render(){
+const m=L.state.m;let s='';const R=[[150,'M3','3'],[105,'M2','2'],[62,'M1','1']];
+R.forEach(([r,l,k])=>{const on=m!=='z'&&(+k<=+m);s+=`<circle cx="160" cy="160" r="${r}" fill="${on?(k===m?'var(--em)':'var(--pk)'):'var(--card)'}" stroke="var(--line)" stroke-width="2" style="cursor:pointer" data-k="${k}"/><text x="160" y="${160-r+24}" text-anchor="middle" font-size="16" font-weight="800" fill="${k===m?'#04140d':'var(--ink)'}" pointer-events="none">${l}</text>`});
+s+=`<text x="160" y="172" text-anchor="middle" font-size="12" fill="${m==='1'?'#04140d':'var(--mut)'}" pointer-events="none">Bargeld + Giro</text>`;
+if(m==='z')s+=`<rect x="40" y="250" width="240" height="40" rx="10" fill="var(--em)"/><text x="160" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">Zentralbankgeld: Basis darunter</text>`;
+$('ring').innerHTML=s;
+$('ring').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){L.state.m=k;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));render()}};
+$('txt').innerHTML=`<h3>${T[m][0]}</h3><p>${T[m][1]}</p>`;
+const q=Q[+$('sel').value];$('ein').innerHTML=`<p><b>${q[1]}</b>${/^M/.test(q[1])&&q[1]!=='M3'?` (und damit auch in ${q[1]==='M1'?'M2 und M3':'M3'})`:''}. ${q[2]}</p>`;
+}
+L.init(render);
+}
+</script>

@@ -1,0 +1,67 @@
+<!--lead:Die Verkehrsgleichung ist eine einfache Waage: Auf der einen Seite das Geld, das in einem Jahr ausgegeben wird, auf der anderen der Wert der Güter, die damit gekauft werden. Beide Seiten sind immer gleich groß. Daraus folgt, warum zu viel Geld die Preise treiben kann.-->
+<!--tags:Formelsammlung S. 5|Inflation-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>G: Geldmenge</b>Wie viel Geld im Umlauf ist (zum Beispiel M3), in Euro.</div>
+<div><b>U: Umlaufgeschwindigkeit</b>Wie oft jeder Euro im Jahr den Besitzer wechselt. Du bezahlst den Bäcker, der den Müller, der den Bauern: derselbe Euro wird mehrmals ausgegeben.</div>
+<div><b>P: Preisniveau</b>Durchschnittlicher Preis der Güter.</div>
+<div><b>H: Handelsvolumen</b>Die Menge an Gütern, die im Jahr gekauft wird (reale Gütermenge, oft das reale BIP).</div>
+<div><b>Quantitätstheorie</b>Die These, dass langfristig vor allem die Geldmenge das Preisniveau bestimmt.</div>
+</div>
+<div class="warn"><b>Andere Buchstaben, gleiche Gleichung:</b> In manchen Büchern steht M · V = P · Y oder M · U = P · Y. M oder G ist die Geldmenge, V oder U die Umlaufgeschwindigkeit, Y oder H die Gütermenge. Deine Formelsammlung nutzt G · U = P · H.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Waage</h2>
+<div class="f">G · U = P · H &nbsp;&nbsp;&nbsp; umgestellt: &nbsp; P = <span class="frac"><span>G · U</span><span>H</span></span><small>Formelsammlung S. 5. Links: Geld, das ausgegeben wird (Geldseite). Rechts: Wert der verkauften Güter (Güterseite).</small></div>
+<div class="ctl">
+<div><label for="g">Geldmenge G (Mrd. €)</label><input type="number" id="g" value="400" step="10" min="1"></div>
+<div><label for="u">Umlaufgeschwindigkeit U</label><input type="number" id="u" value="5" step="0.1" min="0.1"></div>
+<div><label for="h">Handelsvolumen H (Mrd. Einheiten)</label><input type="number" id="h" value="1000" step="10" min="1"></div>
+</div>
+<p class="note">Beispielzahlen. Ausgangslage: Preisniveau 2,00 € je Einheit.</p>
+<svg id="wa" viewBox="0 0 640 230" role="img" aria-label="Waage aus Geldseite und Güterseite"></svg>
+<ol class="steps" id="st"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was passiert, wenn die Geldmenge wächst?</h2>
+<p>Die Quantitätstheorie nimmt an: U ist kurzfristig ziemlich stabil (Zahlungsgewohnheiten ändern sich langsam), H hängt von Arbeitskräften und Maschinen ab, nicht vom Geld. Dann bleibt nur eins übrig, das sich anpassen kann: P.</p>
+<div class="ctl"><div><label for="w">Geldmenge wächst um (%)</label><input type="range" id="w" min="0" max="30" value="10"></div><div><label for="hw">Gütermenge wächst um (%)</label><input type="range" id="hw" min="0" max="10" value="2"></div></div>
+<div class="out" id="o"></div>
+<div class="merk" id="mt"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Kritik am Modell</h2>
+<div class="gl">
+<div><b>U ist nicht fest</b>In Krisen horten Menschen Geld, U sinkt. Mehr Geld kommt dann gar nicht bei den Preisen an. Das passierte nach 2008: Die EZB weitete das Zentralbankgeld stark aus, die Inflation blieb jahrelang niedrig.</div>
+<div><b>H kann reagieren</b>Sind Fabriken nicht ausgelastet, kann mehr Geld mehr Produktion bewirken statt höherer Preise.</div>
+<div><b>Ursache und Wirkung</b>Die Gleichung stimmt immer. Sie sagt aber nicht, ob Geld die Preise treibt oder ob steigende Preise mehr Geldbedarf auslösen.</div>
+<div><b>Vermögenspreise</b>Zusätzliches Geld kann in Aktien und Immobilien fließen. Diese Preise stecken nicht im Verbraucherpreisindex.</div>
+</div>
+<div class="merk"><b>Merksatz:</b> G · U = P · H. Wenn U und H fest sind, steigt das Preisniveau im gleichen Verhältnis wie die Geldmenge. Darum darf die Geldmenge langfristig nicht viel schneller wachsen als die Gütermenge.</div>
+<div class="abi"><b>Im Abi:</b> Teil des Blocks Inflation. Typisch: Gleichung nach P oder U umstellen, Wirkung einer Geldmengenänderung erklären, Grenzen des Modells nennen.</div>
+</div></section>
+
+<script>
+{
+const {$,num,val,pct}=L;
+function render(){
+const g=val('g'),u=val('u'),h=Math.max(1,val('h')),P=g*u/h,L1=g*u;
+let s=`<polygon points="320,200 300,225 340,225" fill="var(--mut)"/><line x1="320" y1="200" x2="320" y2="70" stroke="var(--mut)" stroke-width="4"/>`;
+s+=`<g transform="rotate(0 320 70)"><line x1="90" y1="70" x2="550" y2="70" stroke="var(--ink)" stroke-width="4"/>`;
+s+=`<rect x="40" y="90" width="200" height="70" rx="10" fill="var(--pk)"/><text x="140" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pkt)">Geldseite G · U</text><text x="140" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="var(--ink)">${num(g,0)} · ${num(u,1)} = ${num(L1,0)}</text>`;
+s+=`<rect x="400" y="90" width="200" height="70" rx="10" fill="var(--em)"/><text x="500" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">Güterseite P · H</text><text x="500" y="144" text-anchor="middle" font-size="16" font-weight="800" fill="#04140d">${num(P,2)} · ${num(h,0)} = ${num(P*h,0)}</text><line x1="140" y1="70" x2="140" y2="90" stroke="var(--ink)" stroke-width="2"/><line x1="500" y1="70" x2="500" y2="90" stroke="var(--ink)" stroke-width="2"/></g>`;
+s+=`<text x="320" y="40" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">Preisniveau P = ${num(P,2)} € je Einheit</text>`;
+$('wa').innerHTML=s;
+$('st').innerHTML=[`<b>Geldseite</b>${num(g,0)} Mrd. € · ${num(u,1)} = ${num(L1,0)} Mrd. € werden im Jahr ausgegeben`,`<b>Preisniveau</b>P = ${num(L1,0)} ÷ ${num(h,0)} = ${num(P,2)} €`,`<b>Vergleich zur Ausgangslage</b>${P>2.0001?'Preise sind um '+pct((P/2-1)*100)+' höher':P<1.9999?'Preise sind um '+pct((1-P/2)*100)+' niedriger':'Preise unverändert'}`].map(x=>`<li>${x}</li>`).join('');
+const w=+$('w').value,hw=+$('hw').value,dp=((1+w/100)/(1+hw/100)-1)*100;
+$('o').innerHTML=`<div><small>Geldmenge</small><b>+${w} %</b></div><div><small>Gütermenge</small><b>+${hw} %</b></div><div class="hi"><small>Preisniveau (U fest)</small><b>${dp>=0?'+':''}${pct(dp)}</b></div>`;
+$('mt').innerHTML=`<p>(1 + ${num(w/100,2)}) ÷ (1 + ${num(hw/100,2)}) = ${num(1+dp/100,4)}. Wächst das Geld um ${w} % und die Gütermenge um ${hw} %, steigt das Preisniveau um etwa ${num(dp,1)} %. Faustregel: Geldmengenwachstum minus Wachstum der Gütermenge.</p>`;
+}
+L.init(render);
+}
+</script>

@@ -1,0 +1,134 @@
+<!--lead:Zwei weitere Wege an Geld oder Maschinen: Mit einer Anleihe leiht sich ein großes Unternehmen Geld direkt bei vielen Anlegern. Beim Leasing mietet es die Maschine, statt sie zu kaufen. Hier lernst du beides von vorn und rechnest Leasing gegen Kreditkauf, auch mit Disagio.-->
+<!--tags:auswendig|Fremdfinanzierung|Leasing in 5 Abi-Teilaufgaben-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Anleihe (Schuldverschreibung, Obligation)</b>Ein großer Kredit, den sich ein Unternehmen oder der Staat direkt bei vielen Anlegern holt. Er wird in kleine Teile gestückelt, die man an der Börse kaufen und verkaufen kann.</div>
+<div><b>Gläubiger</b>Wer Geld verliehen hat. Der Anleihekäufer ist Gläubiger, nicht Miteigentümer.</div>
+<div><b>Nennwert</b>Der Betrag, auf den Zins und Rückzahlung sich beziehen, z. B. 1.000 € je Teilschuldverschreibung.</div>
+<div><b>Kupon (Nominalzins)</b>Der feste Zins pro Jahr auf den Nennwert.</div>
+<div><b>Ausgabekurs</b>Zu welchem Preis die Anleihe verkauft wird, in % vom Nennwert. 98 % heißt: Man zahlt 980 € für 1.000 € Nennwert. Das wirkt genau wie ein Disagio.</div>
+<div><b>Emission</b>Die Ausgabe neuer Wertpapiere.</div>
+<div><b>Rating</b>Note für die Kreditwürdigkeit, z. B. AAA. Schlechteres Rating bedeutet höheren Zins.</div>
+<div><b>Leasing</b>Mieten eines Anlageguts (Maschine, Fahrzeug, Gebäude) gegen monatliche Raten. Eigentümer bleibt der Leasinggeber.</div>
+<div><b>Leasinggeber / Leasingnehmer</b>Der Leasinggeber (oft eine Leasinggesellschaft) kauft das Gut und vermietet es. Der Leasingnehmer nutzt es und zahlt.</div>
+<div><b>Grundmietzeit</b>Feste Zeit, in der der Vertrag nicht gekündigt werden kann (bei Finance-Leasing).</div>
+<div><b>Vollamortisation</b>Die Raten in der Grundmietzeit decken alle Kosten des Leasinggebers plus Gewinn.</div>
+<div><b>Kreditsubstitut</b>Leasing ersetzt den Kredit: Man braucht kein Geld für den Kauf.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Anleihe</h2>
+<div class="two">
+<div>
+<p>Banken geben einem Unternehmen nicht beliebig viel Geld. Große Unternehmen (meist AGs) gehen deshalb direkt an den Kapitalmarkt: Sie geben eine Anleihe über z. B. 500 Mio. € aus, gestückelt in Teile zu 1.000 €. Anleger kaufen die Teile, bekommen jedes Jahr den Kupon und am Ende den Nennwert zurück.</p>
+<div class="box"><b>Vorteile für das Unternehmen</b><ul><li>sehr große Summen und lange Laufzeiten</li><li>keine Mitsprache der Geldgeber, kein Stimmrechtsverlust</li><li>fester Zins, gut planbar</li></ul><b>Nachteile</b><ul><li>hohe Kosten für die Ausgabe (Bank, Prospekt, Rating)</li><li>nur für große Unternehmen mit guter Bonität</li><li>Zinsen auch in Verlustjahren, Rückzahlung am Ende in einer Summe</li></ul></div>
+</div>
+<div>
+<h3>Rechnen: was die Anleihe wirklich kostet</h3>
+<div class="ctl">
+<div><label for="a-k">Kupon (%)</label><input type="number" id="a-k" value="4" step="0.25" min="0"></div>
+<div><label for="a-c">Ausgabekurs (%)</label><input type="number" id="a-c" value="98" step="0.5" min="50" max="120"></div>
+<div><label for="a-n">Laufzeit (Jahre)</label><input type="number" id="a-n" value="5" step="1" min="1"></div>
+</div>
+<div class="f">Rendite ≈ <span class="frac"><span>Kupon + (100 − Ausgabekurs) ÷ Laufzeit</span><span>Ausgabekurs</span></span> · 100<small>Näherung, nicht in der Formelsammlung. Sie ist genauso gebaut wie die Effektivzins-Formel beim Darlehen: Der Abschlag unter 100 % ist das Disagio.</small></div>
+<p class="calc" id="a-out"></p>
+</div>
+</div>
+<h3>Aktie oder Anleihe?</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Merkmal</th><th>Aktie</th><th>Anleihe</th></tr></thead>
+<tbody>
+<tr><td>Anleger ist</td><td>Miteigentümer</td><td>Gläubiger</td></tr>
+<tr><td>Bilanz des Unternehmens</td><td>Eigenkapital</td><td>Fremdkapital</td></tr>
+<tr><td>Ertrag</td><td>Dividende, nur bei Gewinn</td><td>fester Zins, auch bei Verlust</td></tr>
+<tr><td>Laufzeit</td><td>unbegrenzt</td><td>begrenzt, dann Rückzahlung</td></tr>
+<tr><td>Mitsprache</td><td>Stimmrecht (Stammaktie)</td><td>keine</td></tr>
+<tr><td>Bei Insolvenz</td><td>zuletzt bedient</td><td>vor den Aktionären</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Leasing: wer mit wem</h2>
+<div class="seg" data-g="lt" data-d="fin"><button data-v="op">Operate-Leasing</button><button data-v="fin">Finance-Leasing</button></div>
+<div class="two">
+<div class="box" id="l-art"></div>
+<svg id="l-svg" viewBox="0 0 520 230" role="img" aria-label="Leasing-Dreieck"></svg>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Merkmal</th><th>Operate-Leasing</th><th>Finance-Leasing</th></tr></thead>
+<tbody>
+<tr><td>Laufzeit</td><td>kurz, kündbar</td><td>feste Grundmietzeit, unkündbar</td></tr>
+<tr><td>Risiko (Wartung, Untergang, Veralten)</td><td>Leasinggeber</td><td>Leasingnehmer</td></tr>
+<tr><td>Raten decken die Kosten</td><td>nein, Gut wird mehrfach vermietet</td><td>ja, in der Grundmietzeit (Vollamortisation)</td></tr>
+<tr><td>Typisch für</td><td>Computer, Kopierer, Mietwagen</td><td>Maschinen, Fahrzeugflotten, Gebäude</td></tr>
+<tr><td>Ähnelt</td><td>Mietvertrag</td><td>Kreditkauf</td></tr>
+</tbody></table></div>
+<div class="merk"><p>Leasingerlass: Liegt die Grundmietzeit zwischen 40 % und 90 % der Nutzungsdauer, wird das Gut dem Leasinggeber zugerechnet. Er bilanziert und schreibt ab, der Leasingnehmer bucht die Raten als Aufwand. Das ist der Normalfall in Abi-Aufgaben.</p></div>
+<h3>Nach der Grundmietzeit (Finance-Leasing)</h3>
+<p>Je nach Vertrag: Rückgabe, Verlängerung mit niedrigerer Rate (Mietverlängerungsoption) oder Kauf zum Restwert (Kaufoption).</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Leasing oder Kreditkauf? Rechnen wie im Abi</h2>
+<p>Im Abi bekommst du ein Leasingangebot und ein Kreditangebot und sollst vergleichen. Entscheidend ist, wonach gefragt ist:</p>
+<div class="seg" data-g="sicht" data-d="auf"><button data-v="auf">Aufwand (Gewinn und Steuern)</button><button data-v="liq">Liquidität (Zahlungen)</button></div>
+<p id="l-sicht" class="box"></p>
+<div class="ctl">
+<div><label for="l-ak">Anschaffungskosten (€)</label><input type="number" id="l-ak" value="60000" min="1000" step="1000"></div>
+<div><label for="l-nd">Nutzungsdauer (Jahre)</label><input type="number" id="l-nd" value="6" min="2" max="20" step="1"></div>
+<div><label for="l-gm">Grundmietzeit = Kreditlaufzeit (Jahre)</label><input type="number" id="l-gm" value="4" min="1" max="20" step="1"></div>
+<div><label for="l-rate">Leasingrate je Monat (€)</label><input type="number" id="l-rate" value="1400" min="0" step="50"></div>
+<div><label for="l-geb">Abschlussgebühr im 1. Jahr (€)</label><input type="number" id="l-geb" value="1000" min="0" step="100"></div>
+<div><label for="l-p">Kreditzins (% p. a.)</label><input type="number" id="l-p" value="4" min="0" step="0.5"></div>
+<div><label for="l-d">Disagio (%)</label><input type="number" id="l-d" value="3" min="0" max="20" step="0.5"></div>
+</div>
+<p class="note">Beispielzahlen. Kredit so groß, dass nach Disagio genau die Anschaffungskosten ausgezahlt werden; Ratentilgung, Zinsen jährlich; lineare Abschreibung über die Nutzungsdauer.</p>
+<div class="legend"><span><i style="background:var(--pk);border:1px solid var(--pkt)"></i>Leasing</span><span><i style="background:var(--em)"></i>Kredit</span></div>
+<svg id="l-cmp" viewBox="0 0 640 240" role="img" aria-label="Vergleich je Jahr"></svg>
+<div class="scroll"><table id="l-tab"></table></div>
+<div id="l-txt" class="merk"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Vor- und Nachteile des Leasings</h2>
+<div class="two">
+<div class="box"><b>Vorteile</b><ul><li>Liquidität bleibt erhalten, keine große Anfangszahlung.</li><li>Kein Kreditrahmen nötig, die Bilanz bleibt kurz (Gut steht beim Leasinggeber), die Eigenkapitalquote bleibt gleich.</li><li>Raten fest und planbar, voll als Aufwand absetzbar.</li><li>Technisch aktuell, vor allem bei Operate-Leasing.</li><li>Pay as you earn: Die Maschine verdient ihre Raten selbst.</li></ul></div>
+<div class="box"><b>Nachteile</b><ul><li>Insgesamt meist teurer als ein Kreditkauf, der Leasinggeber will verdienen.</li><li>Kein Eigentum, keine freie Verfügung, Auflagen zu Wartung und Versicherung.</li><li>Finance-Leasing in der Grundmietzeit nicht kündbar.</li><li>Nach Vertragsende ist ohne Kauf nichts mehr da.</li></ul></div>
+</div>
+<div class="warn"><b>Typischer Fehler:</b> Beim Kredit die Tilgung als Aufwand zählen. Tilgung ist nur Rückzahlung von Schulden, Aufwand sind Zinsen, Disagio-Anteil und Abschreibung.</div>
+<div class="warn"><b>Typischer Fehler:</b> Beim Leasing zusätzlich abschreiben. Das Gut gehört dem Leasinggeber, der Leasingnehmer schreibt nicht ab.</div>
+<div class="abi"><b>Im Abi gefragt:</b> 2017-18 A4 und 2021-22 A4 (Leasing erklären, zwei Leasingarten charakterisieren, Vorteilhaftigkeit diskutieren). Rechnerisch: 2019-20 Nachprüfung B3, 2020-21 B2 und 2022-23 B2 (Leasing gegen Kredit mit Disagio während der Grundmietzeit vergleichen, Entscheidung bei möglichst niedriger gewinnabhängiger Steuerbelastung). Anleihen wurden in den Aufgabentexten bisher nicht ausdrücklich verlangt.</div>
+</div></section>
+
+<script>
+{
+const {$,eur,num,val,pct}=L;
+const LA={op:{t:'Operate-Leasing',li:['kurze Laufzeit, meist kündbar','Leasinggeber trägt Wartung und Risiko','Raten decken die Kosten nicht in einem Vertrag, das Gut wird mehrfach vermietet','typisch: Computer, Kopierer, Mietwagen']},
+fin:{t:'Finance-Leasing',li:['feste, unkündbare Grundmietzeit','Leasingnehmer trägt Wartung, Versicherung und Risiko','Raten decken in der Grundmietzeit alle Kosten plus Gewinn','danach Kauf, Verlängerung oder Rückgabe','Grundmietzeit 40 bis 90 % der Nutzungsdauer: Gut steht beim Leasinggeber in der Bilanz']}};
+function render(){
+{const k=val('a-k'),c=Math.max(val('a-c'),1),n=Math.max(1,Math.round(val('a-n'))),r=(k+(100-c)/n)/c*100;$('a-out').innerHTML=`(${num(k,2)} + (100 − ${num(c,2)}) ÷ ${n}) ÷ ${num(c,2)} · 100 = <b>${pct(r)}</b>. Der Anleger zahlt ${num(c*10,0)} € für 1.000 € Nennwert, bekommt jährlich ${num(k*10,0)} € und am Ende 1.000 € zurück.`;}
+{const a=LA[L.state.lt];$('l-art').innerHTML=`<h3 style="margin-top:0">${a.t}</h3><ul>${a.li.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const box=(x,y,t,f,tc)=>`<rect x="${x}" y="${y}" width="150" height="54" rx="10" fill="${f}"/><text x="${x+75}" y="${y+32}" text-anchor="middle" font-size="15" font-weight="700" fill="${tc}">${t}</text>`;
+const arr=(x1,y1,x2,y2,t,tx,ty)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/><text x="${tx}" y="${ty}" text-anchor="middle" font-size="12" fill="var(--ink)">${t}</text>`;
+$('l-svg').innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`+box(185,10,'Leasinggeber','var(--em)','#04140d')+box(10,150,'Hersteller','var(--pk)','var(--pkt)')+box(360,150,'Leasingnehmer','var(--pk)','var(--pkt)')+arr(200,64,95,148,'kauft, zahlt Kaufpreis',72,96)+arr(160,180,358,180,'liefert direkt',260,172)+arr(420,148,330,66,'zahlt Leasingraten',430,96)+`<text x="260" y="226" text-anchor="middle" font-size="12" fill="var(--mut)">${L.state.lt==='fin'?'Eigentum: Leasinggeber · Risiko: Leasingnehmer':'Eigentum und Risiko: Leasinggeber'}</text>`;}
+const ak=Math.max(val('l-ak'),1),nd=Math.max(2,Math.round(val('l-nd'))),gm=Math.max(1,Math.round(val('l-gm'))),rate=val('l-rate'),geb=val('l-geb'),p=val('l-p')/100,d=val('l-d')/100;
+const yrs=Math.min(gm,nd),K=ak/(1-d),dis=K*d,afa=ak/nd;const rows=[];let R=K;
+for(let t=1;t<=yrs;t++){const z=R*p,tg=K/gm,lz=rate*12+(t==1?geb:0);rows.push({t,lz,z,tg,da:dis/gm,afa,auf:z+dis/gm+afa,liq:z+tg});R-=tg}
+const liq=L.state.sicht==='liq';const Lv=rows.map(r=>r.lz),Kv=rows.map(r=>liq?r.liq:r.auf);
+$('l-sicht').innerHTML=liq?'Liquiditätssicht: Gezählt wird, wie viel Geld jedes Jahr das Unternehmen verlässt. Leasing: Raten (und Gebühr). Kredit: Zinsen + Tilgung. Das Disagio ist keine eigene Zahlung, es wurde schon bei der Auszahlung einbehalten. Abschreibung ist keine Zahlung.':'Aufwandssicht: Gezählt wird, was den Gewinn mindert. Leasing: Raten (und Gebühr) voll als Aufwand. Kredit: Zinsen + Disagio ÷ Laufzeit + Abschreibung. Die Tilgung ist kein Aufwand. Mehr Aufwand heißt weniger Gewinn und weniger gewinnabhängige Steuern.';
+{const W=640,top=24,bot=200,left=10,right=W-10,mx=Math.max(...Lv,...Kv)*1.15||1,y=v=>bot-(v/mx)*(bot-top),step=(right-left)/yrs,bw=Math.min(56,step*0.36);
+let s=`<line x1="${left}" y1="${bot}" x2="${right}" y2="${bot}" stroke="var(--mut)"/>`;
+for(let k=0;k<yrs;k++){const x=left+k*step+step/2;s+=`<rect x="${x-bw-2}" y="${y(Lv[k])}" width="${bw}" height="${bot-y(Lv[k])}" fill="var(--pk)" stroke="var(--pkt)"/><rect x="${x+2}" y="${y(Kv[k])}" width="${bw}" height="${bot-y(Kv[k])}" fill="var(--em)"/>`;
+if(yrs<=8)s+=`<text x="${x-bw/2-2}" y="${y(Lv[k])-5}" text-anchor="middle" font-size="11" fill="var(--ink)">${num(Lv[k]/1000,1)}k</text><text x="${x+bw/2+2}" y="${y(Kv[k])-5}" text-anchor="middle" font-size="11" fill="var(--ink)">${num(Kv[k]/1000,1)}k</text>`;s+=`<text x="${x}" y="${bot+18}" text-anchor="middle" font-size="12" fill="var(--mut)">Jahr ${k+1}</text>`}
+$('l-cmp').innerHTML=s;}
+const sL=Lv.reduce((a,b)=>a+b,0),sK=Kv.reduce((a,b)=>a+b,0);
+$('l-tab').innerHTML=liq?`<thead><tr><th>Jahr</th><th class="r">Leasing: Zahlung</th><th class="r">Kredit: Zinsen</th><th class="r">Kredit: Tilgung</th><th class="r">Kredit: Zahlung</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.t}</td><td class="r">${num(r.lz)}</td><td class="r">${num(r.z)}</td><td class="r">${num(r.tg)}</td><td class="r">${num(r.liq)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Summe</td><td class="r">${num(sL)}</td><td></td><td></td><td class="r">${num(sK)}</td></tr></tfoot>`
+:`<thead><tr><th>Jahr</th><th class="r">Leasing: Aufwand</th><th class="r">Kredit: Zinsen</th><th class="r">Disagio-Anteil</th><th class="r">Abschreibung</th><th class="r">Kredit: Aufwand</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.t}</td><td class="r">${num(r.lz)}</td><td class="r">${num(r.z)}</td><td class="r">${num(r.da)}</td><td class="r">${num(r.afa)}</td><td class="r">${num(r.auf)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Summe</td><td class="r">${num(sL)}</td><td></td><td></td><td></td><td class="r">${num(sK)}</td></tr></tfoot>`;
+$('l-txt').innerHTML=`<p>Kredit: ${eur(ak,0)} ÷ ${num(1-d,3)} = ${eur(K)} Darlehen, davon ${eur(dis)} Disagio, das sind ${eur(dis/gm)} pro Jahr. Abschreibung: ${eur(ak,0)} ÷ ${nd} = ${eur(afa)} pro Jahr.</p><p>${liq?`Über ${yrs} Jahre zahlt man beim Leasing ${eur(sL,0)}, beim Kredit ${eur(sK,0)}. Aus Liquiditätssicht ist ${sL<sK?'das Leasing':'der Kredit'} günstiger.`:`Über ${yrs} Jahre beträgt der Aufwand beim Leasing ${eur(sL,0)}, beim Kredit ${eur(sK,0)}. Für eine möglichst niedrige gewinnabhängige Steuerbelastung wählt man ${sL>sK?'das Leasing':'den Kredit'}, weil es mehr Aufwand bringt.`}</p>`;
+}
+L.init(render);
+}
+</script>

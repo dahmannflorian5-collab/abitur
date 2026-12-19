@@ -1,0 +1,69 @@
+<!--lead:Wer macht im Euroraum die Geldpolitik, und mit welchem Ziel? Hier sortierst du die Abkürzungen EZB, ESZB, Eurosystem und EZB-Rat, lernst das Ziel Preisstabilität mit 2 % kennen und warum die EZB unabhängig ist.-->
+<!--tags:EZB|Geldpolitik-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Zentralbank</b>Die Bank der Banken und des Staates. Sie allein darf Banknoten ausgeben und steuert über die Zinsen die Geldversorgung.</div>
+<div><b>EZB</b>Europäische Zentralbank mit Sitz in Frankfurt am Main. Sie macht die Geldpolitik für alle Länder mit dem Euro.</div>
+<div><b>nationale Zentralbank (NZB)</b>Die Zentralbank eines einzelnen Landes, in Deutschland die Deutsche Bundesbank. Sie setzt die Beschlüsse der EZB im eigenen Land um.</div>
+<div><b>Eurosystem</b>EZB + die nationalen Zentralbanken der Euroländer. Seit Bulgarien am 1. Januar 2026 den Euro eingeführt hat, sind es 21 Länder.</div>
+<div><b>ESZB</b>Europäisches System der Zentralbanken: EZB + die Zentralbanken aller 27 EU-Länder, auch der ohne Euro (etwa Polen oder Schweden).</div>
+<div><b>Preisstabilität</b>Das Preisniveau soll weder stark steigen noch sinken. Die EZB strebt mittelfristig eine Inflationsrate von 2 % an.</div>
+<div><b>Leitzins</b>Der Zins, zu dem sich Banken bei der Zentralbank Geld leihen oder dort anlegen. Er beeinflusst alle anderen Zinsen.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Aufbau</h2>
+<p>Tipp auf ein Gremium.</p>
+<div class="seg" data-g="o" data-d="rat"><button data-v="rat">EZB-Rat</button><button data-v="dir">Direktorium</button><button data-v="erw">Erweiterter Rat</button></div>
+<svg id="org" viewBox="0 0 640 300" role="img" aria-label="Aufbau von EZB, Eurosystem und ESZB"></svg>
+<div class="box" id="ot"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Das Ziel: 2 % Inflation, symmetrisch</h2>
+<p>Im EU-Vertrag (Artikel 127 AEUV) steht: Vorrangiges Ziel ist die Preisstabilität. Nur soweit das nicht gefährdet wird, unterstützt die EZB die allgemeine Wirtschaftspolitik der EU, etwa Wachstum und Beschäftigung. Seit 2021 heißt das konkret: 2 % auf mittlere Sicht. Symmetrisch bedeutet, dass zu niedrige Inflation genauso unerwünscht ist wie zu hohe.</p>
+<div class="ctl"><div><label for="i">Inflationsrate im Euroraum (%)</label><input type="range" id="i" min="-2" max="10" step="0.1" value="2"></div></div>
+<svg id="ta" viewBox="0 0 640 120" role="img" aria-label="Inflationsrate im Verhältnis zum Ziel"></svg>
+<div class="merk" id="it"></div>
+<p>Warum nicht 0 %? Ein kleiner Puffer schützt vor Deflation, der Preisindex überschätzt die Teuerung leicht, und die Zentralbank hat bei 2 % mehr Spielraum, die Zinsen in einer Krise zu senken.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Unabhängigkeit</h2>
+<div class="gl">
+<div><b>institutionell</b>Weder die EU noch Regierungen dürfen der EZB Weisungen geben.</div>
+<div><b>personell</b>Die Mitglieder des Direktoriums werden für 8 Jahre ernannt, ohne Wiederwahl. Sie müssen also niemandem gefallen, um im Amt zu bleiben.</div>
+<div><b>finanziell</b>Die EZB hat einen eigenen Haushalt.</div>
+<div><b>funktionell</b>Sie entscheidet selbst über ihre Instrumente. Staaten direkt Kredite geben darf sie nicht (Verbot der monetären Staatsfinanzierung).</div>
+</div>
+<p>Der Grund: Regierungen hätten oft gern niedrige Zinsen vor Wahlen oder würden Schulden über die Notenpresse bezahlen. Das treibt die Inflation.</p>
+<div class="merk"><b>Merksatz:</b> Eurosystem = EZB + Zentralbanken der 21 Euroländer. ESZB = EZB + Zentralbanken aller 27 EU-Länder. Der EZB-Rat entscheidet, das Direktorium führt aus. Ziel: Preisstabilität, 2 % mittelfristig.</div>
+<div class="abi"><b>Im Abi:</b> Block Geldpolitik der EZB, 7 Teilaufgaben seit 2016-17. 2019-20 Nachprüfung A 5 fragte nach dem ESZB. Typisch: Aufbau und Ziel erklären, oft als Einstieg vor einer Pressemitteilung der EZB.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const O={rat:['EZB-Rat: das Entscheidungsgremium','6 Mitglieder des Direktoriums + die Präsidenten der 21 nationalen Zentralbanken der Euroländer, zusammen 27. Er beschließt die Geldpolitik, vor allem die Leitzinsen, in der Regel alle sechs Wochen. Weil es so viele Länder sind, stimmen die Zentralbankpräsidenten im Wechsel ab (Rotation). Die Direktoriumsmitglieder stimmen immer mit.'],dir:['Direktorium: die Geschäftsführung','Präsidentin, Vizepräsident und 4 weitere Mitglieder. Führt die laufenden Geschäfte und setzt die Beschlüsse des EZB-Rats um, gibt also zum Beispiel den nationalen Zentralbanken die Anweisungen. Präsidentin ist Christine Lagarde.'],erw:['Erweiterter Rat: die Brücke zur ganzen EU','Präsidentin und Vizepräsident der EZB + die Präsidenten aller 27 EU-Zentralbanken. Er macht keine Zinspolitik, sondern bereitet zum Beispiel den Beitritt neuer Länder zum Euro vor.']};
+function render(){
+const o=L.state.o;
+let s=`<rect x="10" y="10" width="620" height="280" rx="16" fill="var(--card)" stroke="var(--line)"/><text x="26" y="34" font-size="13" font-weight="700" fill="var(--mut)">ESZB: EZB + 27 Zentralbanken der EU</text>`;
+s+=`<rect x="30" y="50" width="430" height="225" rx="14" fill="var(--bg)" stroke="var(--em)" stroke-width="2"/><text x="46" y="74" font-size="13" font-weight="700" fill="var(--emd)">Eurosystem: EZB + 21 Zentralbanken der Euroländer</text>`;
+s+=`<rect x="50" y="90" width="160" height="70" rx="12" fill="${o==='dir'?'var(--em)':'var(--pk)'}"/><text x="130" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="${o==='dir'?'#04140d':'var(--pkt)'}">EZB-Direktorium</text><text x="130" y="140" text-anchor="middle" font-size="12" fill="${o==='dir'?'#04140d':'var(--pkt)'}">6 Mitglieder</text>`;
+s+=`<rect x="250" y="90" width="190" height="70" rx="12" fill="var(--pk)"/><text x="345" y="120" text-anchor="middle" font-size="14" font-weight="800" fill="var(--pkt)">21 Zentralbanken</text><text x="345" y="140" text-anchor="middle" font-size="12" fill="var(--pkt)">z. B. Bundesbank</text>`;
+s+=`<rect x="50" y="185" width="390" height="70" rx="12" fill="${o==='rat'?'var(--em)':'var(--bg)'}" stroke="var(--em)" stroke-width="2" stroke-dasharray="${o==='rat'?'0':'6 4'}"/><text x="245" y="215" text-anchor="middle" font-size="14" font-weight="800" fill="${o==='rat'?'#04140d':'var(--ink)'}">EZB-Rat = Direktorium + 21 Präsidenten</text><text x="245" y="237" text-anchor="middle" font-size="12" fill="${o==='rat'?'#04140d':'var(--mut)'}">beschließt die Geldpolitik</text>`;
+s+=`<rect x="478" y="90" width="136" height="165" rx="12" fill="${o==='erw'?'var(--em)':'var(--bg)'}" stroke="var(--line)"/><text x="546" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="${o==='erw'?'#04140d':'var(--ink)'}">6 EU-Länder</text><text x="546" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="${o==='erw'?'#04140d':'var(--ink)'}">ohne Euro</text><text x="546" y="164" text-anchor="middle" font-size="12" fill="${o==='erw'?'#04140d':'var(--mut)'}">z. B. Polen,</text><text x="546" y="180" text-anchor="middle" font-size="12" fill="${o==='erw'?'#04140d':'var(--mut)'}">Schweden</text><text x="546" y="230" text-anchor="middle" font-size="11" fill="${o==='erw'?'#04140d':'var(--mut)'}">im Erweiterten Rat</text>`;
+$('org').innerHTML=s;$('ot').innerHTML=`<h3>${O[o][0]}</h3><p>${O[o][1]}</p>`;
+const i=+$('i').value,X=L.scale(-2,10,30,610);
+let t=`<rect x="30" y="40" width="580" height="26" rx="13" fill="var(--card)" stroke="var(--line)"/><rect x="${X(1.5)}" y="40" width="${X(2.5)-X(1.5)}" height="26" fill="var(--em)" opacity=".35"/><line x1="${X(2)}" x2="${X(2)}" y1="32" y2="74" stroke="var(--emd)" stroke-width="3"/><text x="${X(2)}" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--emd)">Ziel 2 %</text>`;
+for(let v=-2;v<=10;v+=2)t+=`<text x="${X(v)}" y="92" text-anchor="middle" font-size="11" fill="var(--mut)">${v} %</text>`;
+t+=`<circle cx="${X(i)}" cy="53" r="10" fill="${Math.abs(i-2)<0.5?'var(--em)':i>2?'var(--red)':'var(--yel)'}" stroke="var(--bg)" stroke-width="3"/>`;
+$('ta').innerHTML=t;
+$('it').innerHTML=`<p>${Math.abs(i-2)<0.5?'Nahe am Ziel. Die EZB hat keinen Grund, stark gegenzusteuern.':i>2?`Inflation ${num(i,1)} % liegt über dem Ziel. Die EZB wird eher die Leitzinsen erhöhen (restriktive Geldpolitik).`:`Inflation ${num(i,1)} % liegt unter dem Ziel${i<0?', sogar Deflation':''}. Die EZB wird eher die Leitzinsen senken (expansive Geldpolitik).`}</p>`;
+}
+L.init(render);
+}
+</script>

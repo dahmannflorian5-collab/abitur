@@ -1,0 +1,59 @@
+<!--lead:Inflation trifft nicht alle gleich. Wer Geld gespart hat, verliert. Wer Schulden hat, gewinnt oft. Arbeitnehmer verlieren, wenn der Lohn hinterherhinkt. Hier rechnest du nach, wer wie viel gewinnt oder verliert.-->
+<!--tags:Inflation|Folgen-->
+
+<section class="band"><div class="in">
+<h2>Von vorn: die Wörter, die du brauchst</h2>
+<div class="gl">
+<div><b>Nominalzins</b>Der Zins, den die Bank dir nennt, zum Beispiel 2 % auf dem Tagesgeld.</div>
+<div><b>Realzins</b>Nominalzins minus Inflationsrate (Näherung). Er sagt, ob dein Erspartes an Kaufkraft gewinnt oder verliert.</div>
+<div><b>Geldvermögen</b>Vermögen in Euro: Bargeld, Konto, Sparbuch, Anleihen. Inflation frisst seinen Wert.</div>
+<div><b>Sachvermögen</b>Vermögen in Dingen: Immobilien, Gold, Aktien (Anteile an Unternehmen). Sein Euro-Wert steigt bei Inflation oft mit.</div>
+<div><b>Lohn-Preis-Spirale</b>Hohe Preise führen zu hohen Lohnforderungen, höhere Löhne erhöhen die Kosten, Unternehmen erhöhen wieder die Preise.</div>
+<div><b>kalte Progression</b>Der Lohn steigt nur so stark wie die Preise, rutscht aber in einen höheren Steuersatz. Real bleibt netto weniger übrig, der Staat nimmt mehr ein.</div>
+<div><b>Transfereinkommen</b>Einkommen vom Staat ohne Gegenleistung: Rente, Bürgergeld, Kindergeld. Wird oft erst verzögert angepasst.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sparer und Schuldner nachrechnen</h2>
+<div class="ctl">
+<div><label for="b">Betrag (€)</label><input type="number" id="b" value="10000" step="500"></div>
+<div><label for="z">Zinssatz (% p. a.)</label><input type="number" id="z" value="2" step="0.25"></div>
+<div><label for="i">Inflationsrate (% p. a.)</label><input type="number" id="i" value="4" step="0.25"></div>
+<div><label for="n">Jahre</label><input type="number" id="n" value="5" step="1" min="1" max="40"></div>
+</div>
+<p class="note">Beispielzahlen. Für Sparer ist der Zinssatz der Guthabenzins, für Schuldner der Kreditzins.</p>
+<svg id="ch" viewBox="0 0 640 260" role="img" aria-label="Nominaler und realer Wert über die Jahre"></svg>
+<ol class="steps" id="st"></ol>
+<div class="f">Realzins ≈ Nominalzins − Inflationsrate<small>Exakt: (1 + Nominalzins) ÷ (1 + Inflationsrate) − 1. Für kleine Raten reicht die Näherung.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Gewinner und Verlierer</h2>
+<div class="seg" data-g="w" data-d="v"><button data-v="v">eher Verlierer</button><button data-v="g">eher Gewinner</button><button data-v="gw">Gesamtwirtschaft</button></div>
+<div class="gl" id="gw"></div>
+<div class="warn"><b>„Schuldner gewinnen“ stimmt nur bei festem Zins:</b> Hat jemand einen variablen Kredit, steigt der Zins oft mit der Inflation, weil die Zentralbank die Leitzinsen erhöht.</div>
+<div class="merk"><b>Merksatz:</b> Inflation verteilt um: von Gläubigern zu Schuldnern, von Geld- zu Sachvermögen, von Arbeitnehmern mit verzögerter Lohnanpassung zu Unternehmen. Entscheidend für Sparer ist der Realzins.</div>
+<div class="abi"><b>Im Abi:</b> Teil des Blocks Inflation. 2019-20 A 6 war „Inflation und Sparbuch“: Realverzinsung berechnen und Folgen für Sparer beurteilen. Auch Folgen für Arbeitnehmer und Exportunternehmen kommen vor.</div>
+</div></section>
+
+<script>
+{
+const {$,num,eur,val,pct}=L;
+const T={v:[['Sparer mit Geldvermögen','Liegt der Zins unter der Inflationsrate, verliert das Ersparte jedes Jahr an Kaufkraft.'],['Gläubiger (Kreditgeber)','Sie bekommen ihr Geld in Euro zurück, die weniger wert sind.'],['Arbeitnehmer','Löhne werden meist nur alle ein bis zwei Jahre per Tarifvertrag angepasst. Bis dahin sinkt der Reallohn.'],['Rentner und Transferempfänger','Renten und Sozialleistungen steigen oft verspätet.'],['Exportunternehmen','Steigen die Preise im Inland stärker als im Ausland, werden deutsche Waren international teurer. Die Wettbewerbsfähigkeit sinkt.']],g:[['Schuldner mit festem Zins','Die Schuld bleibt in Euro gleich, ist aber real weniger wert. Lohn und Umsatz steigen mit den Preisen, die Rate nicht.'],['Besitzer von Sachwerten','Immobilien, Gold oder Aktien steigen oft im Wert mit.'],['der Staat','Er ist großer Schuldner, und durch kalte Progression und höhere Mehrwertsteuer auf teurere Waren steigen die Steuereinnahmen.'],['Unternehmen mit Preismacht','Sie können Preise schneller erhöhen, als ihre Kosten steigen.']],gw:[['Vertrauensverlust','Menschen sparen weniger, fliehen in Sachwerte, das Geld verliert seine Funktion als Wertaufbewahrungsmittel.'],['falsche Signale','Wenn alle Preise steigen, erkennt man schwer, welches Gut wirklich knapp ist. Investitionen werden unsicherer.'],['Lohn-Preis-Spirale','Hohe Lohnabschlüsse und Preiserhöhungen schaukeln sich gegenseitig hoch.'],['Zinsanstieg','Die Zentralbank erhöht die Leitzinsen. Kredite werden teurer, die Konjunktur kühlt ab.'],['soziale Ungleichheit','Ärmere Haushalte geben einen großen Teil für Lebensmittel und Energie aus und haben kaum Sachwerte.']]};
+function render(){
+const b=val('b'),z=val('z')/100,i=val('i')/100,n=Math.max(1,Math.min(40,Math.round(val('n'))));
+const nom=k=>b*(1+z)**k,real=k=>nom(k)/(1+i)**k;const vs=[b,nom(n),real(n)],st=L.nice((Math.max(...vs)-Math.min(...vs))/3||b/10),lo=Math.max(0,Math.floor(Math.min(...vs)/st)*st-st),ym=Math.ceil(Math.max(...vs)/st)*st+st,X=L.scale(0,n,60,620),Y=L.scale(lo,ym,220,20);
+let s='';for(let v=lo;v<=ym+1e-9;v+=st){s+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="54" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${num(v,0)}</text>`}
+const pth=f=>Array.from({length:n+1},(_,k)=>(k?'L':'M')+X(k)+','+Y(f(k))).join('');
+s+=`<path d="${pth(nom)}" fill="none" stroke="var(--yel)" stroke-width="3"/><path d="${pth(real)}" fill="none" stroke="var(--em)" stroke-width="4"/><line x1="60" x2="620" y1="${Y(b)}" y2="${Y(b)}" stroke="var(--mut)" stroke-dasharray="4 4"/>`;
+for(let k=0;k<=n;k+=Math.ceil(n/10))s+=`<text x="${X(k)}" y="240" text-anchor="middle" font-size="11" fill="var(--mut)">${k}</text>`;
+s+=`<text x="620" y="256" text-anchor="end" font-size="11" fill="var(--mut)">Jahre</text><text x="${X(n)-4}" y="${Y(nom(n))-8}" text-anchor="end" font-size="12" font-weight="700" fill="var(--yel)">Kontostand in €</text><text x="${X(n)-4}" y="${Y(real(n))+18}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">Kaufkraft in heutigen €</text>`;
+$('ch').innerHTML=s;
+const rz=((1+z)/(1+i)-1)*100;
+$('st').innerHTML=[`<b>Kontostand nach ${n} Jahren</b>${eur(b)} · ${num(1+z,4)}<sup>${n}</sup> = ${eur(nom(n))}`,`<b>in heutiger Kaufkraft</b>${eur(nom(n))} ÷ ${num(1+i,4)}<sup>${n}</sup> = ${eur(real(n))}`,`<b>Realzins</b>≈ ${num(z*100,2)} % − ${num(i*100,2)} % = ${pct((z-i)*100)} (exakt ${pct(rz)})`,`<b>Sparer</b>${real(n)>=b?'gewinnt real '+eur(real(n)-b):'verliert real '+eur(b-real(n))+', obwohl der Kontostand gestiegen ist'}.`,`<b>Schuldner</b>Wer ${eur(b)} zu ${num(z*100,2)} % geliehen hat, zahlt mit Geld zurück, das ${rz<0?'weniger':'mehr'} wert ist. Real kostet der Kredit ${pct(rz)} pro Jahr.`].map(x=>`<li>${x}</li>`).join('');
+$('gw').innerHTML=T[L.state.w].map(t=>`<div><b>${t[0]}</b>${t[1]}</div>`).join('');
+}
+L.init(render);
+}
+</script>
