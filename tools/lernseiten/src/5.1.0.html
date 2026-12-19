@@ -1,0 +1,63 @@
+<!--lead:Das Bruttoinlandsprodukt kann man auf drei Wegen ausrechnen: über die Produktion (Entstehung), über die Ausgaben (Verwendung) oder über die Einkommen (Verteilung). Alle drei kommen auf denselben Wert, weil sie dieselbe Wirtschaftsleistung von verschiedenen Seiten betrachten.-->
+<!--tags:Formelsammlung S. 6|VGR-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>BIP</b>Wert aller Waren und Dienstleistungen, die in einem Jahr im Inland hergestellt wurden, abzüglich der Vorleistungen. Inlandskonzept: Es zählt, wo produziert wird, nicht wer.</div>
+<div><b>Produktionswert</b>Wert aller hergestellten Güter, einschließlich der Vorleistungen.</div>
+<div><b>Vorleistungen</b>Güter, die andere Unternehmen liefern und die in der Produktion verbraucht werden: Mehl beim Bäcker, Strom, Stahl beim Autobauer.</div>
+<div><b>Bruttowertschöpfung</b>Produktionswert minus Vorleistungen: Was ein Unternehmen selbst hinzugefügt hat.</div>
+<div><b>Ibr</b>Bruttoinvestitionen: Bruttoanlageinvestitionen (Maschinen, Bauten) plus Vorratsveränderungen.</div>
+<div><b>ENU / EU</b>Einkommen aus nicht unternehmerischer Tätigkeit (Arbeitnehmerentgelt) / aus Unternehmertätigkeit und Vermögen (Gewinne, Zinsen, Mieten).</div>
+<div><b>Saldo F</b>Saldo der Primäreinkommen mit dem Ausland: Einkommen, das Inländer aus dem Ausland bekommen, minus Einkommen, das ins Ausland fließt.</div>
+</div>
+<div class="f">Entstehung: BIP = Bruttoproduktionswert − Vorleistungen + Gütersteuern − Subventionen<br>Verwendung: BIP = Ibr + Cp + CSt + (Ex − Im)<br>Verteilung: BIP = Ab + EU + ENU + (Tind − Z) − Saldo F<small>Formelsammlung S. 6.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Ein BIP, drei Wege</h2>
+<p>Gleiche Volkswirtschaft, drei Blickwinkel. Tipp auf einen Weg, dann auf einen Baustein im Balken.</p>
+<div class="seg" data-g="w" data-d="e"><button data-v="e">Entstehung</button><button data-v="v">Verwendung</button><button data-v="t">Verteilung</button></div>
+<svg id="br" viewBox="0 0 640 200" role="img" aria-label="Zusammensetzung des BIP"></svg>
+<div class="box" id="bt"></div>
+<p class="note">Beispielzahlen in Mrd. €, ausgedacht.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Verwendungsrechnung zum Selberrechnen</h2>
+<div class="ctl">
+<div><label for="cp">privater Konsum Cp</label><input type="number" id="cp" value="2100" step="50"></div>
+<div><label for="cs">Staatskonsum CSt</label><input type="number" id="cs" value="900" step="50"></div>
+<div><label for="ib">Bruttoinvestitionen Ibr</label><input type="number" id="ib" value="860" step="20"></div>
+<div><label for="ex">Exporte Ex</label><input type="number" id="ex" value="1700" step="50"></div>
+<div><label for="im">Importe Im</label><input type="number" id="im" value="1560" step="50"></div>
+</div>
+<ol class="steps" id="st"></ol>
+<div class="warn"><b>Importe werden abgezogen:</b> Im Konsum und in den Investitionen stecken auch ausländische Waren. Die gehören nicht zur inländischen Produktion, darum minus Im.</div>
+<div class="warn"><b>Vorleistungen nie doppelt zählen:</b> Das Mehl steckt schon im Brot. Würde man Mehl und Brot addieren, wäre das Mehl zweimal im BIP.</div>
+<div class="merk"><b>Merksatz:</b> Entstehung: Was wurde produziert? Verwendung: Wer hat es gekauft? Verteilung: Wer hat daran verdient? Alle drei ergeben dasselbe BIP.</div>
+<div class="abi"><b>Im Abi:</b> Block Volkswirtschaftliche Gesamtrechnung, 5 Teilaufgaben, etwa 2022-23 A 5 mit einer BIP-Grafik von Destatis. Typisch: Werte einer Rechnung zuordnen, fehlende Größe berechnen, Grafik auswerten.</div>
+</div></section>
+
+<script>
+{
+const {$,num,val}=L;
+const W={e:[['Produktionswert',7600,'var(--card)','Alles, was produziert wurde, inklusive Vorleistungen.'],['− Vorleistungen',-3940,'var(--red)','Was andere Unternehmen zugeliefert haben und verbraucht wurde.'],['= Bruttowertschöpfung',3660,'var(--em)','Der eigene Beitrag aller Wirtschaftsbereiche.'],['+ Gütersteuern − Subventionen',340,'var(--yel)','Mehrwertsteuer, Tabaksteuer usw. abzüglich Gütersubventionen. So kommt man von Herstellungs- auf Marktpreise.']],v:[['Cp privater Konsum',2100,'var(--em)','Was Haushalte für Güter ausgeben, der größte Teil des BIP.'],['CSt Staatskonsum',900,'var(--pk)','Leistungen des Staates: Schulen, Polizei, Verwaltung, bewertet zu Kosten.'],['Ibr Bruttoinvestitionen',860,'var(--yel)','Maschinen, Bauten, Software und Vorratsveränderungen.'],['Ex − Im Außenbeitrag',140,'var(--card)','Exporte minus Importe. Positiv heißt Exportüberschuss.']],t:[['ENU Arbeitnehmerentgelt',2150,'var(--em)','Löhne und Gehälter einschließlich Sozialbeiträge der Arbeitgeber.'],['EU Unternehmens- und Vermögenseinkommen',880,'var(--pk)','Gewinne, Zinsen, Mieten, Pachten.'],['Ab Abschreibungen',720,'var(--card)','Wertverlust des Kapitalstocks.'],['Tind − Z',340,'var(--yel)','Produktions- und Importabgaben minus Subventionen.'],['− Saldo F',-90,'var(--red)','Hier hat das Inland 90 mehr Einkommen aus dem Ausland bezogen, als hinausfloss. Diese 90 sind im Volkseinkommen der Inländer, aber nicht im Inland entstanden, darum werden sie für das BIP abgezogen.']]};
+let pick=0;
+function render(){
+const w=W[L.state.w];if(pick>=w.length)pick=0;
+const pos=w.filter(x=>x[1]>0),tot=pos.reduce((a,b)=>a+b[1],0),S=600/(L.state.w==='e'?7600:tot);let x=20,s='';
+if(L.state.w==='e'){const segs=[[0,7600,0],[3660,3940,1],[0,3660,2],[3660,340,3]];segs.forEach((g,i)=>{const y=[20,20,90,90][i];s+=`<rect data-i="${g[2]}" x="${20+g[0]*S}" y="${y}" width="${g[1]*S}" height="50" rx="6" fill="${w[g[2]][2]}" stroke="${pick===g[2]?'var(--ink)':'var(--line)'}" stroke-width="${pick===g[2]?3:1}" style="cursor:pointer"/><text x="${20+g[0]*S+g[1]*S/2}" y="${y+30}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" pointer-events="none">${w[g[2]][0]} ${num(Math.abs(w[g[2]][1]),0)}</text>`});s+=`<text x="20" y="170" font-size="13" font-weight="700" fill="var(--ink)">BIP = 3.660 + 340 = 4.000</text>`}
+else{w.forEach((g,i)=>{if(g[1]<=0)return;const ww=g[1]*S;s+=`<rect data-i="${i}" x="${x}" y="40" width="${ww-2}" height="70" rx="6" fill="${g[2]}" stroke="${pick===i?'var(--ink)':'var(--line)'}" stroke-width="${pick===i?3:1}" style="cursor:pointer"/>${ww>60?`<text x="${x+ww/2}" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" pointer-events="none">${g[0].split(' ')[0]} ${num(g[1],0)}</text>`:`<text x="${x+ww/2}" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" pointer-events="none">${g[0].split(' ')[0]} ${num(g[1],0)}</text>`}`;x+=ww});
+const neg=w.find(g=>g[1]<0);if(neg){const i=w.indexOf(neg);s+=`<rect data-i="${i}" x="${620-Math.abs(neg[1])*S}" y="120" width="${Math.abs(neg[1])*S}" height="24" rx="4" fill="var(--red)" style="cursor:pointer"/><text x="${614-Math.abs(neg[1])*S}" y="137" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">− Saldo F ${num(-neg[1],0)}</text>`}
+s+=`<text x="20" y="175" font-size="13" font-weight="700" fill="var(--ink)">BIP = ${w.map(g=>num(g[1],0)).join(' + ').replace(/\+ -/g,'− ')} = 4.000</text>`}
+$('br').innerHTML=s;const g=w[pick];$('bt').innerHTML=`<h3>${g[0]}: ${num(Math.abs(g[1]),0)}</h3><p>${g[3]}</p>`;
+const cp=val('cp'),cs=val('cs'),ib=val('ib'),ex=val('ex'),im=val('im'),b=cp+cs+ib+ex-im;
+$('st').innerHTML=[`<b>Inlandsnachfrage</b>${num(cp,0)} + ${num(cs,0)} + ${num(ib,0)} = ${num(cp+cs+ib,0)}`,`<b>Außenbeitrag</b>${num(ex,0)} − ${num(im,0)} = ${num(ex-im,0)}`,`<b>BIP</b>${num(cp+cs+ib,0)} + ${num(ex-im,0)} = <b>${num(b,0)} Mrd. €</b>`,`<b>Anteil privater Konsum</b>${num(cp/b*100,1)} %`].map(x=>`<li>${x}</li>`).join('');
+}
+$('br').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r){pick=+r.dataset.i;render()}});
+document.querySelector('.seg').addEventListener('click',()=>{pick=0});
+L.init(render);
+}
+</script>

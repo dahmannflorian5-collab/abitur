@@ -1,0 +1,58 @@
+<!--lead:Konjunkturindikatoren sind Messgrößen, an denen man die Phase ablesen kann. Manche zeigen die Wende vorher an, manche gleichzeitig, manche erst hinterher. In der Grafik siehst du die drei Gruppen als verschobene Wellen. Schieb die Zeitachse und lies ab, was jede Gruppe gerade meldet.-->
+<!--tags:Grafik|Karikaturen-->
+
+<section class="band"><div class="in">
+<h2>Drei Gruppen</h2>
+<div class="gl">
+<div><b>Frühindikatoren</b>Laufen der Produktion voraus, oft um einige Monate. Sie messen Erwartungen und Planungen: ifo-Geschäftsklimaindex, ZEW-Konjunkturerwartungen, Auftragseingänge, Baugenehmigungen, Einkaufsmanagerindex, Aktienkurse.</div>
+<div><b>Präsenz- oder Gegenwartsindikatoren</b>Laufen gleichzeitig mit der Konjunktur: reales BIP, Industrieproduktion, Kapazitätsauslastung, Einzelhandelsumsatz.</div>
+<div><b>Spätindikatoren</b>Reagieren erst mit Verzögerung: Arbeitslosenquote, Preisniveau bzw. Inflationsrate, Tariflöhne, Steuereinnahmen.</div>
+</div>
+<div class="warn"><b>Stolperfalle:</b> Die Arbeitslosenquote ist ein Spätindikator. Unternehmen entlassen erst, wenn sie sicher sind, dass die Flaute anhält, und stellen erst ein, wenn der Aufschwung trägt. Wer im Abi mit der Arbeitslosenquote den Beginn eines Aufschwungs belegen will, verliert Punkte.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die verschobenen Wellen</h2>
+<div class="ctl"><div><label for="t">Zeit</label><input type="range" id="t" min="0" max="100" value="38"></div></div>
+<svg id="ch" viewBox="0 0 680 300" role="img" aria-label="Früh-, Präsenz- und Spätindikator als verschobene Kurven"></svg>
+<div class="out" id="o"></div>
+<p id="tx"></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sortieren</h2>
+<p>Ordne jeden Indikator einer Gruppe zu.</p>
+<div id="qz"></div>
+<div class="out" id="sc"></div>
+<div class="merk"><p>Früh = Erwartungen und Aufträge. Präsenz = Produktion jetzt. Spät = Arbeitsmarkt und Preise.</p><p>Für eine Lagebeschreibung im Abi brauchst du zwei Indikatoren aus verschiedenen Gruppen, mit Wert, Richtung und Einordnung.</p></div>
+<div class="abi"><b>Im Abi:</b> 2023-24 A 5: "anhand von zwei konkreten Indikatoren die aktuelle wirtschaftliche Situation interpretieren". 2019-20 Nachprüfung A 6 und 2020-21 A 5 legten Material vom Wirtschaftsministerium, von Destatis und vom Sachverständigenrat vor. Dort Zahlen herausziehen und benennen, welche Gruppe sie sind.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const G=[['Frühindikator','var(--em)',-10,'ifo-Index'],['Präsenzindikator','var(--pkt)',0,'reales BIP'],['Spätindikator','var(--yel)',10,'Beschäftigung']];
+const X=t=>40+t*6.2,w=(t,s)=>Math.sin((t-s)/100*2*Math.PI*1.5);
+const Q=[['ifo-Geschäftsklimaindex',0],['Arbeitslosenquote',2],['Auftragseingänge in der Industrie',0],['reales BIP',1],['Inflationsrate',2],['Industrieproduktion',1],['Baugenehmigungen',0],['Tariflöhne',2],['Kapazitätsauslastung',1],['ZEW-Konjunkturerwartungen',0],['Steuereinnahmen',2],['Einzelhandelsumsatz',1]];
+const A={};
+$('qz').innerHTML=Q.map((q,i)=>`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0"><b style="min-width:16em">${q[0]}</b><span class="seg" style="margin:0">${['früh','präsent','spät'].map((n,j)=>`<button type="button" data-q="${i}" data-v="${j}">${n}</button>`).join('')}</span><small id="qf${i}"></small></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;A[b.dataset.q]=+b.dataset.v;render()});
+function render(){
+const t=L.val('t');let s='';
+s+=`<line x1="40" x2="660" y1="150" y2="150" stroke="var(--line)"/>`;
+G.forEach((g,i)=>{let d='';for(let k=0;k<=100;k+=.5)d+=(k?'L':'M')+X(k).toFixed(1)+','+(150-95*w(k,g[2])).toFixed(1);s+=`<path d="${d}" fill="none" stroke="${g[1]}" stroke-width="${i===1?4:3}" ${i===2?'stroke-dasharray="8 5"':''}/>`;});
+// Hochpunkte markieren (erster Gipfel)
+G.forEach((g,i)=>{const tp=100/6+g[2];s+=`<line x1="${X(tp)}" x2="${X(tp)}" y1="52" y2="150" stroke="${g[1]}" stroke-dasharray="2 4"/><text x="${X(tp)}" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="${g[1]}">${['früh','präsent','spät'][i]}</text>`});
+s+=`<line x1="${X(t)}" x2="${X(t)}" y1="44" y2="262" stroke="var(--ink)" stroke-width="2"/>`;
+G.forEach(g=>s+=`<circle cx="${X(t)}" cy="${150-95*w(t,g[2])}" r="7" fill="${g[1]}" stroke="var(--bg)" stroke-width="2"/>`);
+let lx=40;G.forEach(g=>{s+=`<line x1="${lx}" x2="${lx+26}" y1="284" y2="284" stroke="${g[1]}" stroke-width="4"/><text x="${lx+32}" y="288" font-size="12" fill="var(--mut)">${g[0]}: ${g[3]}</text>`;lx+=215});
+$('ch').innerHTML=s;
+const dir=(sft)=>{const d=w(t+1,sft)-w(t-1,sft),v=w(t,sft);return Math.abs(d)<.03?(v>0?'Hochpunkt':'Tiefpunkt'):d>0?'steigt':'fällt'};
+$('o').innerHTML=G.map((g,i)=>`<div${i===0?' class="hi"':''}><small>${g[0]}</small><b>${dir(g[2])}</b></div>`).join('');
+const d0=dir(-10),d1=dir(0);$('tx').textContent=d0!==d1&&d0!=='Hochpunkt'&&d0!=='Tiefpunkt'&&d1!=='Hochpunkt'&&d1!=='Tiefpunkt'?`Hier sieht man den Nutzen von Frühindikatoren: Die Erwartungen ${d0} schon, die Produktion ${d1} noch. Die Wende kündigt sich an.`:`Früh- und Präsenzindikator zeigen in dieselbe Richtung. Der Spätindikator ${dir(10)}.`;
+let ok=0;Q.forEach((q,i)=>{document.querySelectorAll(`button[data-q="${i}"]`).forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===A[i])));const f=$('qf'+i);if(A[i]===undefined){f.textContent='';return}if(A[i]===q[1])ok++;f.innerHTML=A[i]===q[1]?'<b style="color:var(--emd)">richtig</b>':`<b style="color:var(--red)">eher ${['früh','präsent','spät'][q[1]]}</b>`});
+$('sc').innerHTML=`<div class="hi"><small>richtig</small><b>${ok} von ${Q.length}</b></div>`;
+}
+L.init(render);
+}
+</script>

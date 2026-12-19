@@ -1,0 +1,97 @@
+<!--lead:Das Kreislaufaxiom sagt: Bei jedem Pol ist die Summe der Zuflüsse gleich der Summe der Abflüsse. Daraus folgt für jeden Pol eine Gleichung, mit der du fehlende Ströme ausrechnest. Tipp auf einen Pol und sieh seine Gleichung mit Zahlen. Die Gleichungen musst du auswendig können.-->
+<!--tags:auswendig|Wirtschaftskreislauf|Formelsammlung S. 6-->
+
+<section class="band"><div class="in">
+<h2>Die Pol-Gleichungen der offenen Volkswirtschaft mit Staat</h2>
+<div class="seg" data-g="pl" data-d="H"><button data-v="H">Haushalte</button><button data-v="U">Unternehmen</button><button data-v="St">Staat</button><button data-v="V">Vermögensänderung</button><button data-v="A">Ausland</button></div>
+<svg id="kl" viewBox="0 0 640 440" role="img" aria-label="Wirtschaftskreislauf mit markiertem Pol"></svg>
+<div class="f" id="gl"></div>
+<div class="two"><div class="box" id="pin"></div><div class="box" id="pout"></div></div>
+<div class="ctl">
+<div><label for="Yh">Faktoreinkommen Yh</label><input type="number" id="Yh" value="2000" step="50"></div>
+<div><label for="C">Konsum C</label><input type="number" id="C" value="1500" step="50"></div>
+<div class="st"><label for="Td">direkte Steuern Td</label><input type="number" id="Td" value="500" step="50"></div>
+<div class="st"><label for="Tr">Transfers Tr</label><input type="number" id="Tr" value="300" step="50"></div>
+<div class="st"><label for="Cst">Staatskonsum Cst</label><input type="number" id="Cst" value="400" step="50"></div>
+<div class="st"><label for="Z">Subventionen Z</label><input type="number" id="Z" value="50" step="10"></div>
+<div class="st"><label for="Tind">indirekte Steuern Tind</label><input type="number" id="Tind" value="300" step="50"></div>
+<div class="ao"><label for="Ex">Exporte Ex</label><input type="number" id="Ex" value="600" step="50"></div>
+<div class="ao"><label for="Im">Importe Im</label><input type="number" id="Im" value="500" step="50"></div>
+</div>
+<p class="note">Werte in Mrd. €, ausgedacht. Sparen der Haushalte, Sparen des Staates und Nettoinvestitionen rechnet die Seite aus, damit jeder Pol aufgeht.</p>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die fünf Gleichungen zum Auswendiglernen</h2>
+<div class="scroll"><table><thead><tr><th>Pol</th><th>Zuflüsse</th><th></th><th>Abflüsse</th></tr></thead><tbody>
+<tr><td>Haushalte</td><td>Yh + Tr</td><td>=</td><td>C + Td + SH</td></tr>
+<tr><td>Unternehmen</td><td>C + Cst + Z + Ex + In</td><td>=</td><td>Yh + Tind + Im</td></tr>
+<tr><td>Staat</td><td>Td + Tind</td><td>=</td><td>Tr + Cst + Z + SSt</td></tr>
+<tr><td>Vermögensänderung</td><td>SH + SSt</td><td>=</td><td>In + (Ex − Im)</td></tr>
+<tr><td>Ausland</td><td>Im + (Ex − Im)</td><td>=</td><td>Ex</td></tr>
+</tbody></table></div>
+<p class="note">So ist das Modell hier aufgebaut: Unternehmen schütten ihre Gewinne ganz an die Haushalte aus, Abschreibungen sind weggelassen (Nettogrößen). Dein Lehrbuch kann Ströme anders benennen, etwa T statt Td oder Ab für Abschreibungen. Das Prinzip bleibt: Zufluss = Abfluss.</p>
+<div class="warn"><b>Negatives Sparen ist erlaubt:</b> Gibt der Staat mehr aus, als er einnimmt, wird SSt negativ (Defizit). Im Bild dreht sich der Pfeil dann nicht um, du rechnest einfach mit Minus weiter. Gleiches gilt für (Ex − Im) bei einem Importüberschuss.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Keynes'sche Investitionsgleichung</h2>
+<p>Aus dem Pol Vermögensänderung folgt direkt die Gleichung aus der Formelsammlung: Was gespart wird, steht für Investitionen im Inland oder als Forderung ans Ausland zur Verfügung.</p>
+<div class="f">In = SpH + SSt − (Ex − Im) &nbsp;&nbsp; In = Ibr − Ab &nbsp;&nbsp; Ibr = Bruttoanlageinvestitionen + Vorratsinvestitionen<small>Formelsammlung S. 6. In = Nettoinvestitionen, Ibr = Bruttoinvestitionen, Ab = Abschreibungen, SpH = Sparen der privaten Haushalte.</small></div>
+<ol class="steps" id="st"></ol>
+<div class="merk"><b>Merksatz:</b> Pro Pol: alles, was hineinfließt = alles, was hinausfließt. Aus der Vermögensänderung: In = SH + SSt − (Ex − Im). Ein Exportüberschuss heißt: Ein Teil des inländischen Sparens fließt ins Ausland statt in inländische Investitionen.</div>
+<div class="abi"><b>Im Abi:</b> Typisch: Ein Kreislauf mit einigen Werten ist gegeben, du stellst die Pol-Gleichungen auf und berechnest die fehlenden Ströme, etwa das Sparen des Staates oder die Nettoinvestitionen.</div>
+</div></section>
+
+<script>
+{
+const KL=(()=>{
+const P={H:[90,220,'Haushalte'],U:[550,220,'Unternehmen'],St:[320,58,'Staat'],V:[320,385,'Vermögens­änderung'],A:[565,385,'Ausland']};
+const F=[['Yh','U','H','Faktoreinkommen',14,0.62],['C','H','U','Konsum',14,0.3],['Td','H','St','direkte Steuern',14,0.5],['Tr','St','H','Transfers',14,0.5],['SH','H','V','Sparen Haushalte',0,0.5],['Cst','St','U','Staatskonsum',-30,0.32],['Z','St','U','Subventionen',0,0.5],['Tind','U','St','indirekte Steuern',-30,0.6],['Ex','A','U','Exporte',14,0.5],['Im','U','A','Importe',14,0.5],['In','V','U','Nettoinvestitionen',0,0.5],['SSt','St','V','Sparen Staat',0,0.22],['FA','V','A','Forderungen ans Ausland (Ex − Im)',0,0.5]];
+const STAGE={g:['H','U','V'],s:['H','U','V','St'],o:['H','U','V','St','A']};
+function draw(svg,v,stage,sel){
+ const on=STAGE[stage];let s='<defs>'+[['m','var(--mut)'],['g','var(--em)'],['p','var(--pkt)'],['l','var(--line)']].map(([i,c])=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
+ F.forEach(f=>{if(!on.includes(f[1])||!on.includes(f[2]))return;let val=v[f[0]];if(val==null)return;let a=P[f[1]],b=P[f[2]];if(f[0]==='FA'&&val<0){[a,b]=[b,a];val=-val}
+  if(Math.abs(val)<1e-9)return;
+  const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,nx=-uy,ny=ux,o=f[4],t=f[5];
+  const x1=a[0]+ux*50+nx*o,y1=a[1]+uy*50+ny*o,x2=b[0]-ux*50+nx*o,y2=b[1]-uy*50+ny*o;
+  let col='var(--mut)',w=2;if(sel){if(f[2]===sel||(f[0]==='FA'&&v.FA<0&&f[1]===sel)){col='var(--em)';w=4}else if(f[1]===sel||(f[0]==='FA'&&v.FA<0&&f[2]===sel)){col='var(--pkt)';w=4}else col='var(--line)'}
+  if(f[0]==='FA'){col=sel?col:'var(--mut)'}
+  const sg=o>0?1:o<0?-1:1,mx=x1+(x2-x1)*t+nx*14*sg,my=y1+(y2-y1)*t+ny*14*sg;
+  s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" marker-end="url(#ah${col==='var(--em)'?'g':col==='var(--pkt)'?'p':col==='var(--line)'?'l':'m'})"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${f[0]==='FA'?'Saldo':f[0]} ${L.num(val,0)}</text>`;
+ });
+ on.forEach(k=>{const p=P[k],act=sel===k;s+=`<g data-p="${k}" style="cursor:pointer" tabindex="0" role="button" aria-label="${p[2]}"><circle cx="${p[0]}" cy="${p[1]}" r="46" fill="${act?'var(--em)':'var(--pk)'}" stroke="${act?'var(--emd)':'var(--line)'}" stroke-width="3"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="${k==='V'?11:13}" font-weight="800" fill="${act?'#04140d':'var(--pkt)'}">${k==='V'?'Vermögens-':p[2]}</text>${k==='V'?`<text x="${p[0]}" y="${p[1]+19}" text-anchor="middle" font-size="11" font-weight="800" fill="${act?'#04140d':'var(--pkt)'}">änderung</text>`:''}</g>`});
+ svg.innerHTML=s;
+}
+function eq(v,stage,k){
+ const on=STAGE[stage];const ins=[],outs=[];
+ F.forEach(f=>{if(!on.includes(f[1])||!on.includes(f[2])||v[f[0]]==null)return;let from=f[1],to=f[2],val=v[f[0]];if(f[0]==='FA'&&val<0){[from,to]=[to,from];val=-val}if(Math.abs(val)<1e-9)return;const lab=f[0]==='FA'?(from==='V'?'(Ex − Im)':'(Im − Ex)'):f[0];if(to===k)ins.push([lab,val,f[3]]);if(from===k)outs.push([lab,val,f[3]])});
+ return {ins,outs};
+}
+return {P,F,STAGE,draw,eq};
+})();
+
+function calc(stage){
+ const g=id=>L.val(id),z=stage==='g',o=stage==='o';
+ const v={Yh:g('Yh'),C:g('C'),Td:z?0:g('Td'),Tr:z?0:g('Tr'),Cst:z?0:g('Cst'),Z:z?0:g('Z'),Tind:z?0:g('Tind'),Ex:o?g('Ex'):0,Im:o?g('Im'):0};
+ v.SH=v.Yh+v.Tr-v.C-v.Td; v.SSt=v.Td+v.Tind-v.Tr-v.Cst-v.Z; v.In=v.SH+v.SSt-(v.Ex-v.Im); v.FA=v.Ex-v.Im;
+ if(z){['Td','Tr','Cst','Z','Tind','SSt'].forEach(k=>v[k]=null)} if(!o){v.Ex=v.Im=v.FA=null}
+ return v;
+}
+
+function render(){
+const sel=L.state.pl,st='o',v=calc(st);KL.draw(L.$('kl'),v,st,sel);
+const e=KL.eq(v,st,sel),si=e.ins.reduce((a,b)=>a+b[1],0),so=e.outs.reduce((a,b)=>a+b[1],0);
+const G={H:'Yh + Tr = C + Td + SH',U:'C + Cst + Z + Ex + In = Yh + Tind + Im',St:'Td + Tind = Tr + Cst + Z + SSt',V:'SH + SSt = In + (Ex − Im)',A:'Im + (Ex − Im) = Ex'};
+const N={H:`${v.Yh} + ${v.Tr} = ${v.C} + ${v.Td} + ${v.SH}`,U:`${v.C} + ${v.Cst} + ${v.Z} + ${v.Ex} + ${v.In} = ${v.Yh} + ${v.Tind} + ${v.Im}`,St:`${v.Td} + ${v.Tind} = ${v.Tr} + ${v.Cst} + ${v.Z} + ${v.SSt}`,V:`${v.SH} + ${v.SSt} = ${v.In} + ${v.FA}`,A:`${v.Im} + ${v.FA} = ${v.Ex}`};
+L.$('gl').innerHTML=`${G[sel]}<small>mit Zahlen: ${N[sel].replace(/\+ -/g,'− ')}</small>`;
+L.$('pin').innerHTML=`<h3>fließt hinein: ${L.num(si,0)}</h3>`+e.ins.map(x=>`<p><b>${x[0]}</b> ${x[2]}: ${L.num(x[1],0)}</p>`).join('');
+L.$('pout').innerHTML=`<h3>fließt hinaus: ${L.num(so,0)}</h3>`+e.outs.map(x=>`<p><b>${x[0]}</b> ${x[2]}: ${L.num(x[1],0)}</p>`).join('');
+L.$('o').innerHTML=`<div><small>Sparen Haushalte SH</small><b>${L.num(v.SH,0)}</b></div><div><small>Sparen Staat SSt</small><b>${L.num(v.SSt,0)}</b></div><div class="hi"><small>Nettoinvestitionen In</small><b>${L.num(v.In,0)}</b></div><div><small>Außenbeitrag Ex − Im</small><b>${L.num(v.FA,0)}</b></div>`;
+L.$('st').innerHTML=[`<b>Sparen der Haushalte</b>SH = Yh + Tr − C − Td = ${v.Yh} + ${v.Tr} − ${v.C} − ${v.Td} = ${v.SH}`,`<b>Sparen des Staates</b>SSt = Td + Tind − Tr − Cst − Z = ${v.SSt}${v.SSt<0?' (Defizit)':''}`,`<b>Außenbeitrag</b>Ex − Im = ${v.Ex} − ${v.Im} = ${v.FA}`,`<b>Nettoinvestitionen</b>In = ${v.SH} + ${v.SSt} − ${v.FA} = ${v.In}`].map(x=>`<li>${x}</li>`).join('');
+}
+L.$('kl').addEventListener('click',ev=>{const g=ev.target.closest('[data-p]');if(g){L.state.pl=g.dataset.p;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===g.dataset.p)));render()}});
+L.init(render);
+}
+</script>

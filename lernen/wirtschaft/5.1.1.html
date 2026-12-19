@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BIP, BNE, NNE, Volkseinkommen · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/5">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 5 Wirtschaftspolitik · Volkswirtschaftliche Gesamtrechnung</div>
+<h1>BIP, BNE, NNE, Volkseinkommen</h1>
+<p class="lead">Vom Bruttoinlandsprodukt zum Volkseinkommen geht es in vier Schritten: Erst vom Inland zu den Inländern, dann die Abschreibungen raus, dann Steuern und Subventionen bereinigen. Am Ende steht, was alle Inländer an Einkommen verdient haben. Das Schema steht in der Formelsammlung.</p>
+<div><span class="tag fs">Formelsammlung S. 6</span><span class="tag">VGR</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Inlandskonzept</b>BIP: Was innerhalb der Grenzen produziert wurde, egal von wem. Der Pendler aus Polen, der in Görlitz arbeitet, steckt im deutschen BIP.</div>
+<div><b>Inländerkonzept</b>BNE: Was die Inländer verdient haben, egal wo. Der Dresdner, der in Prag arbeitet, steckt im deutschen BNE.</div>
+<div><b>brutto / netto</b>Netto heißt: Abschreibungen abgezogen.</div>
+<div><b>Marktpreise / Faktorkosten</b>Marktpreise enthalten indirekte Steuern und sind um Subventionen gesenkt. Faktorkosten sind das, was bei den Produktionsfaktoren als Einkommen ankommt.</div>
+<div><b>Volkseinkommen</b>Nettonationaleinkommen zu Faktorkosten: alle Einkommen der Inländer, aufgeteilt in Arbeitnehmerentgelt und Unternehmens- und Vermögenseinkommen.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Das Schema zum Durchrechnen</h2>
+<div class="ctl">
+<div><label for="b">BIP zu Marktpreisen</label><input type="number" id="b" value="4000" step="50"></div>
+<div><label for="aa">Einkommen ins Ausland</label><input type="number" id="aa" value="180" step="10"></div>
+<div><label for="va">Einkommen aus dem Ausland</label><input type="number" id="va" value="270" step="10"></div>
+<div><label for="ab">Abschreibungen</label><input type="number" id="ab" value="720" step="10"></div>
+<div><label for="ti">indirekte Steuern (Tind)</label><input type="number" id="ti" value="420" step="10"></div>
+<div><label for="z">Subventionen (Z)</label><input type="number" id="z" value="80" step="10"></div>
+<div><label for="an">davon Arbeitnehmerentgelt</label><input type="number" id="an" value="2150" step="50"></div>
+</div>
+<p class="note">Werte in Mrd. €, ausgedacht.</p>
+<svg id="wf" viewBox="0 0 640 280" role="img" aria-label="Vom BIP zum Volkseinkommen"></svg>
+<div class="scroll"><table id="tb" class="stack"></table></div>
+<div class="warn"><b>Steuern minus Subventionen, nicht umgekehrt:</b> Vom NNE zu Marktpreisen ziehst du (Tind − Z) ab. Subventionen erhöhen also das Volkseinkommen gegenüber dem NNE zu Marktpreisen.</div>
+<div class="warn"><b>Saldo F kann negativ sein:</b> Fließt mehr Einkommen ins Ausland als herein, ist das BNE kleiner als das BIP. In Deutschland ist der Saldo seit Jahren positiv, weil Inländer viel Vermögen im Ausland haben.</div>
+<div class="merk"><b>Merksatz:</b> BIP ± Saldo F = BNE; − Abschreibungen = NNE zu Marktpreisen; − (Tind − Z) = Volkseinkommen. Volkseinkommen = Arbeitnehmerentgelt + Unternehmens- und Vermögenseinkommen.</div>
+<div class="abi"><b>Im Abi:</b> Schema vervollständigen, Unterschied Inlands- und Inländerkonzept erklären, aus dem Volkseinkommen die Lohnquote berechnen (Lernseite Verteilung).</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/5">Zurück zu LB 5 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html" class="cur" aria-current="page">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num,val}=L;
+function render(){
+const b=val('b'),aa=val('aa'),va=val('va'),ab=val('ab'),ti=val('ti'),z=val('z'),an=val('an'),F=va-aa,bne=b+F,nne=bne-ab,ve=nne-(ti-z),eu=ve-an;
+const V=[['BIP',b,0,b],['± Saldo F',F,b,bne],['BNE',bne,0,bne],['− Abschr.',-ab,bne,nne],['NNE (MP)',nne,0,nne],['− (Tind − Z)',-(ti-z),nne,ve],['Volkseink.',ve,0,ve]];
+const mx=Math.max(...V.map(v=>Math.max(v[2],v[3])),1),Y=L.scale(0,mx*1.1,240,20);let s='';
+V.forEach((v,i)=>{const x=12+i*89,y1=Y(Math.max(v[2],v[3])),y2=Y(Math.min(v[2],v[3])),tot=i%2===0;s+=`<rect x="${x}" y="${y1}" width="72" height="${Math.max(2,y2-y1)}" rx="5" fill="${i===6?'var(--em)':tot?'var(--pk)':v[1]>=0?'var(--yel)':'var(--red)'}" stroke="var(--line)"/><text x="${x+36}" y="${y1-6}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(v[1],0)}</text><text x="${x+36}" y="262" text-anchor="middle" font-size="11" fill="var(--mut)">${v[0]}</text>`});
+
+$('wf').innerHTML=s;
+$('tb').innerHTML=`<thead><tr><th>Schema (Formelsammlung)</th><th class="r">Mrd. €</th></tr></thead><tbody><tr><td>Bruttoinlandsprodukt zu Marktpreisen</td><td class="r">${num(b,0)}</td></tr><tr><td>− Einkommen, die ins Ausland geflossen sind</td><td class="r">${num(aa,0)}</td></tr><tr><td>+ Einkommen von Inländern aus dem Ausland</td><td class="r">${num(va,0)}</td></tr><tr class="hl"><td>= Bruttonationaleinkommen zu Marktpreisen</td><td class="r">${num(bne,0)}</td></tr><tr><td>− Abschreibungen</td><td class="r">${num(ab,0)}</td></tr><tr class="hl"><td>= Nettonationaleinkommen zu Marktpreisen</td><td class="r">${num(nne,0)}</td></tr><tr><td>− (indirekte Steuern − Subventionen)</td><td class="r">${num(ti-z,0)}</td></tr></tbody><tfoot><tr><td>= Volkseinkommen</td><td class="r">${num(ve,0)}</td></tr></tfoot><tbody><tr><td>davon Arbeitnehmerentgelt (ENU)</td><td class="r">${num(an,0)}</td></tr><tr><td>davon Unternehmens- und Vermögenseinkommen (EU)</td><td class="r">${num(eu,0)}</td></tr></tbody>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

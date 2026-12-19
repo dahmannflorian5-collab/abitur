@@ -1,0 +1,84 @@
+<!--lead:Die Wirtschaft wächst nicht gleichmäßig, sondern in Wellen um einen langfristigen Trend. Diese Wellen heißen Konjunktur. Tippe auf eine Phase oder schieb den Punkt über die Kurve, dann siehst du, was in dieser Phase mit Produktion, Arbeitslosigkeit, Preisen und Zinsen passiert.-->
+<!--tags:Grafik|Karikaturen-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Konjunktur</b>Kurz- und mittelfristige Schwankungen der wirtschaftlichen Aktivität, meist gemessen an der Auslastung oder dem realen BIP. Ein Zyklus dauert grob 4 bis 10 Jahre.</div>
+<div><b>Trend</b>Langfristiger Wachstumspfad, getragen vom Produktionspotenzial (Arbeitskräfte, Kapital, Technik).</div>
+<div><b>Produktionspotenzial</b>Was die Wirtschaft bei normaler Auslastung herstellen könnte.</div>
+<div><b>Produktionslücke</b>Abstand zwischen tatsächlichem BIP und Potenzial. Über dem Trend: Überauslastung. Darunter: Unterauslastung.</div>
+<div><b>Rezession</b>Im engen Sinn: das reale BIP schrumpft zwei Quartale hintereinander gegenüber dem Vorquartal. Im Zyklusmodell heißt so oft die ganze Abschwungphase.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der idealtypische Zyklus</h2>
+<div class="seg" data-g="p" data-d="0"><button data-v="0">Aufschwung</button><button data-v="1">Boom</button><button data-v="2">Abschwung</button><button data-v="3">Tiefstand</button></div>
+<svg id="zy" viewBox="0 0 680 330" role="img" aria-label="Konjunkturzyklus mit Trend, Phasen anklickbar"></svg>
+<div class="ctl"><div><label for="t">Punkt auf der Kurve verschieben</label><input type="range" id="t" min="0" max="100" value="12"></div></div>
+<div id="det" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Phasen im Vergleich</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Merkmal</th><th>Aufschwung (Expansion)</th><th>Boom (Hochkonjunktur)</th><th>Abschwung (Rezession)</th><th>Tiefstand (Depression)</th></tr></thead><tbody>
+<tr><td>reales BIP</td><td>wächst zunehmend</td><td>hoch, Wachstum lässt nach</td><td>wächst kaum oder schrumpft</td><td>niedrig, stagniert</td></tr>
+<tr><td>Auslastung</td><td>steigt</td><td>Überauslastung, Lieferzeiten lang</td><td>sinkt</td><td>stark unterausgelastet</td></tr>
+<tr><td>Arbeitslosigkeit</td><td>beginnt zu sinken (mit Verzögerung)</td><td>niedrig, Fachkräftemangel</td><td>beginnt zu steigen</td><td>hoch</td></tr>
+<tr><td>Preise</td><td>stabil, leicht steigend</td><td>steigen stark</td><td>steigen noch, dann langsamer</td><td>stabil oder sinkend</td></tr>
+<tr><td>Löhne</td><td>moderat</td><td>steigen stark</td><td>Lohnforderungen sinken</td><td>stagnieren</td></tr>
+<tr><td>Zinsen</td><td>niedrig, steigen langsam</td><td>hoch</td><td>sinken</td><td>niedrig</td></tr>
+<tr><td>Investitionen</td><td>steigen</td><td>hoch</td><td>sinken</td><td>niedrig</td></tr>
+<tr><td>Stimmung</td><td>Optimismus wächst</td><td>Euphorie, Überhitzung</td><td>Pessimismus</td><td>Krisenstimmung</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Arbeitslosigkeit und Preise laufen hinterher. Am oberen Wendepunkt sind die Preise noch hoch, im Tiefstand ist die Arbeitslosigkeit am höchsten, obwohl die Produktion schon wieder anzieht.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Meldung einordnen</h2>
+<p>In welche Phase passt die Schlagzeile?</p>
+<div id="qz"></div>
+<div class="merk"><p>Reihenfolge merken: Aufschwung → Boom (oberer Wendepunkt) → Abschwung → Tiefstand (unterer Wendepunkt) → Aufschwung.</p><p>Bei Karikaturen: Bergauf, Klettern, Ballon steigt = Aufschwung. Gipfel, Überhitzung, Dampfkessel = Boom. Abrutschen, Absturz = Abschwung. Am Boden, Stillstand = Tiefstand.</p></div>
+<div class="abi"><b>Im Abi:</b> 2023-24 A 5: Karikatur einem Zyklus zuordnen, mit zwei Indikatoren die Lage deuten, dann antizyklische Fiskalpolitik erklären. 2018-19 A 5 brachte eine Meldung "Wirtschaftsweise warnen vor Überhitzung", das ist der Boom.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const PH=[
+['Aufschwung (Expansion)','Nachfrage und Aufträge steigen, Lager leeren sich, Unternehmen fahren die Produktion hoch. Erst wird mit Überstunden gearbeitet, dann eingestellt. Gewinne steigen, Investitionen folgen.','Steuern senken, Staatsausgaben zurückfahren, sobald es läuft, damit es nicht überhitzt.'],
+['Boom (Hochkonjunktur)','Kapazitäten sind voll ausgelastet, Fachkräfte fehlen, Lieferzeiten werden lang. Preise und Löhne steigen kräftig, die Zentralbank erhöht die Zinsen. Am oberen Wendepunkt kippt es.','Staat spart, bildet Konjunkturausgleichsrücklage, tilgt Schulden, verschiebt Bauprojekte.'],
+['Abschwung (Rezession)','Hohe Zinsen und Kosten bremsen Investitionen, Aufträge gehen zurück, Lager füllen sich. Kurzarbeit, später Entlassungen. Die Preise steigen noch eine Weile weiter.','Staat erhöht Ausgaben, investiert, senkt Steuern, zahlt Kurzarbeitergeld.'],
+['Tiefstand (Depression)','Produktion niedrig, Arbeitslosigkeit hoch, Krisenstimmung. Niedrige Zinsen und leere Lager bereiten den nächsten Aufschwung vor. Am unteren Wendepunkt geht es wieder bergauf.','Konjunkturprogramme, Rücklage auflösen, notfalls Kredite (deficit spending).']];
+const X0=40,X1=660,f=t=>{const x=X0+(X1-X0)*t/100,tr=250-1.3*t,y=tr-60*Math.sin((t/100)*2*Math.PI*1.25);return [x,y,tr]};
+// Phase-Grenzen in t (eine Periode = 80 Einheiten), Start: Sinus 0 aufsteigend = Aufschwung
+// Wendepunkte numerisch suchen (wegen des steigenden Trends liegen sie nicht genau beim Sinus-Maximum)
+const ext=(a,b,mx)=>{let bt=a,bv=f(a)[1];for(let k=a;k<=b;k+=.1){const v=f(k)[1];if(mx?v<bv:v>bv){bv=v;bt=k}}return bt};
+const tp=ext(5,40,1),tt=ext(40,80,0),tp2=ext(80,100,1),h=(tt-tp)/2;
+const bounds=[[0,tp-h/2,0],[tp-h/2,tp+h/2,1],[tp+h/2,tt-h/2,2],[tt-h/2,tt+h/2,3],[tt+h/2,tp2-h/2,0],[tp2-h/2,100,1]];
+const ph=t=>{for(const b of bounds)if(t>=b[0]&&t<=b[1])return b[2];return 0};
+function render(){
+let t=L.val('t');if(render.seg!==L.state.p){render.seg=L.state.p;if(ph(t)!==+L.state.p){t=[(tt+h/2+tp2-h/2)/2,tp,(tp+tt)/2,tt][+L.state.p];$('t').value=t}}
+const p=ph(t);if(String(p)!==L.state.p){L.state.p=String(p);document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===L.state.p)));render.seg=L.state.p}
+const col=['var(--em)','var(--red)','var(--yel)','var(--mut)'];let s='';
+bounds.forEach(b=>{const [xa]=f(b[0]),[xb]=f(b[1]);s+=`<rect data-p="${b[2]}" x="${xa}" y="20" width="${xb-xa}" height="270" fill="${col[b[2]]}" opacity="${b[2]===p?.16:.05}" style="cursor:pointer"/>`;if(xb-xa>90)s+=`<text x="${(xa+xb)/2}" y="38" text-anchor="middle" font-size="13" font-weight="${b[2]===p?800:600}" fill="var(--ink)" pointer-events="none">${['Aufschwung','Boom','Abschwung','Tiefstand'][b[2]]}</text>`});
+let d='',dt='';for(let k=0;k<=100;k++){const [x,y,tr]=f(k);d+=(k?'L':'M')+x.toFixed(1)+','+y.toFixed(1);dt+=(k?'L':'M')+x.toFixed(1)+','+tr.toFixed(1)}
+s+=`<path d="${dt}" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 5"/><path d="${d}" fill="none" stroke="var(--pkt)" stroke-width="4"/>`;
+[[tp,'oberer Wendepunkt',-16],[tt,'unterer Wendepunkt',30]].forEach(w=>{const [x,y]=f(w[0]);s+=`<circle cx="${x}" cy="${y}" r="5" fill="var(--ink)"/><text x="${x}" y="${y+w[2]}" text-anchor="middle" font-size="11" fill="var(--ink)">${w[1]}</text>`});
+const [x,y,tr]=f(t);s+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${tr}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="9" fill="var(--em)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const [xe,,tre]=f(84);s+=`<text x="${xe}" y="${tre+20}" text-anchor="middle" font-size="12" fill="var(--mut)">Trend (Produktionspotenzial)</text><text x="660" y="310" text-anchor="end" font-size="12" fill="var(--mut)">Zeit →</text><text x="44" y="310" font-size="12" fill="var(--mut)">Kurve: reales BIP</text>`;
+$('zy').innerHTML=s;
+const gap=(tr-y)/tr*100*3;
+$('det').innerHTML=`<div class="out"><div class="hi"><small>Phase</small><b>${PH[p][0]}</b></div><div><small>Produktionslücke (Modell)</small><b>${gap>=0?'+':''}${num(gap,1)} %</b></div><div><small>Auslastung</small><b>${gap>1.5?'Überauslastung':gap<-1.5?'Unterauslastung':'normal'}</b></div></div><div class="gl"><div><b>Was passiert</b>${PH[p][1]}</div><div><b>Antizyklische Antwort des Staates</b>${PH[p][2]}</div></div>`;
+// Quiz
+const ans=render.a||{};$('qz').querySelectorAll('[data-q]').forEach(b=>{const q=+b.dataset.q,v=+b.dataset.v;b.setAttribute('aria-pressed',String(ans[q]===v))});
+QZ.forEach((z,i)=>{const e=$('qf'+i);if(ans[i]===undefined){e.textContent='';return}e.innerHTML=`<b style="color:${ans[i]===z[1]?'var(--emd)':'var(--red)'}">${ans[i]===z[1]?'Richtig.':'Eher '+['Aufschwung','Boom','Abschwung','Tiefstand'][z[1]]+'.'}</b> ${z[2]}`});
+}
+const QZ=[['"Auftragsbücher voll, Lieferzeiten über sechs Monate, Fachkräfte fehlen überall"',1,'Volle Auslastung und Engpässe sind typisch für den Boom.'],['"Ifo-Index steigt zum dritten Mal in Folge, Unternehmen planen wieder Einstellungen"',0,'Stimmung dreht ins Positive, Einstellungen folgen: Aufschwung.'],['"BIP schrumpft im zweiten Quartal in Folge, Kurzarbeit nimmt zu"',2,'Zwei Quartale Minus = technische Rezession, Abschwung.'],['"Arbeitslosigkeit auf Höchststand, Zinsen auf Rekordtief, Lager leer"',3,'Hohe Arbeitslosigkeit, niedrige Zinsen, leere Lager: Tiefstand kurz vor der Wende.'],['"Wirtschaftsweise warnen vor Überhitzung"',1,'Überhitzung = Boom. So stand es in 2018-19 A 5.']];
+$('qz').innerHTML=QZ.map((z,i)=>`<div class="gl" style="margin:8px 0"><div><b>${z[0]}</b><span class="seg" style="margin:6px 0">${['Aufschwung','Boom','Abschwung','Tiefstand'].map((n,j)=>`<button type="button" data-q="${i}" data-v="${j}">${n}</button>`).join('')}</span><small id="qf${i}"></small></div></div>`).join('');
+$('qz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;e.stopPropagation();(render.a=render.a||{})[+b.dataset.q]=+b.dataset.v;render()});
+$('zy').addEventListener('click',e=>{const r=e.target.closest('[data-p]');if(r){L.state.p=r.dataset.p;render.seg=null;render()}});
+L.init(render);
+}
+</script>

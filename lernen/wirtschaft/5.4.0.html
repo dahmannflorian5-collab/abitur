@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nachfrageorientiert · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/5">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 5 Wirtschaftspolitik · Konjunktur- und Fiskalpolitik</div>
+<h1>Nachfrageorientiert</h1>
+<p class="lead">Keynes sagt: In der Krise fehlt Nachfrage. Haushalte sparen aus Angst, Unternehmen investieren nicht, also muss der Staat die Lücke füllen. Im Boom soll er umgekehrt bremsen und Geld zurücklegen. Das heißt antizyklisch: gegen die Welle. Hier siehst du, wie der Staat die Kurve glättet, welche Mittel er in welcher Phase hat und wo das Konzept an Grenzen stößt.</p>
+<div><span class="tag fs">Formelsammlung S. 6</span><span class="tag">Grafik</span><span class="tag">Argumentieren</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Die Idee in vier Sätzen</h2>
+<div class="gl">
+<div><b>Nachfragelücke</b>Die gesamtwirtschaftliche Nachfrage (C + I + G + Ex − Im) ist kleiner als das, was die Wirtschaft herstellen könnte. Folge: Unterauslastung und Arbeitslosigkeit.</div>
+<div><b>Markt korrigiert nicht von selbst</b>Keynes (1936): Löhne und Preise sinken nicht schnell genug, und wer Angst hat, spart, statt zu kaufen. Die Krise kann sich festsetzen.</div>
+<div><b>Staat als Lückenfüller</b>Der Staat erhöht Ausgaben oder senkt Steuern, auch auf Kredit (deficit spending). Das zieht private Nachfrage nach.</div>
+<div><b>Im Boom bremsen</b>Ausgaben kürzen, Steuern erhöhen, Rücklagen bilden, Schulden tilgen. So hat der Staat Geld für die nächste Krise.</div>
+</div>
+<div class="law"><b>§ 5 Abs. 2 und 3 StabG</b><p>„(2) Bei einer die volkswirtschaftliche Leistungsfähigkeit übersteigenden Nachfrageausweitung sollen Mittel zur zusätzlichen Tilgung von Schulden bei der Deutschen Bundesbank oder zur Zuführung an eine Konjunkturausgleichsrücklage veranschlagt werden.<br>(3) Bei einer die Ziele des § 1 gefährdenden Abschwächung der allgemeinen Wirtschaftstätigkeit sollen zusätzlich erforderliche Deckungsmittel zunächst der Konjunkturausgleichsrücklage entnommen werden.“</p><small>Das ist antizyklische Fiskalpolitik im Gesetz. Im Boom zurücklegen, in der Schwäche ausgeben. 2022-23 B 2.6 fragte genau danach: Rücklage auflösen und Neuverschuldung = nachfrageorientiert.</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Der Staat glättet die Welle</h2>
+<div class="ctl"><div><label for="k">Stärke der antizyklischen Politik</label><input type="range" id="k" min="0" max="100" value="55"></div></div>
+<div class="seg" data-g="p" data-d="r"><button data-v="b">Boom: bremsen</button><button data-v="r">Rezession: ankurbeln</button></div>
+<svg id="zy" viewBox="0 0 680 300" role="img" aria-label="Konjunkturverlauf mit und ohne Staat"></svg>
+<div class="two">
+<div><h3>Ausgabenseite</h3><ul id="ma"></ul></div>
+<div><h3>Einnahmenseite</h3><ul id="me"></ul></div>
+</div>
+<p><small>Die gestrichelte Kurve zeigt den Verlauf ohne Staat, die volle Kurve mit antizyklischer Politik. Wirkungsverzögerungen sind hier weggelassen, dazu unten mehr.</small></p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Keynes'sche Investitionsgleichung</h2>
+<div class="f">I<sub>n</sub> = S<sub>pH</sub> + S<sub>St</sub> − (Ex − Im)<small>Formelsammlung S. 6. Nettoinvestition = Ersparnis der Haushalte + Ersparnis des Staates − Außenbeitrag. Dazu I<sub>n</sub> = I<sub>br</sub> − Ab.</small></div>
+<p>Sie kommt direkt aus dem Kreislauf (Lernseite Kreislaufaxiom, Pol Vermögensänderung). Spart der Staat negativ, finanziert er also ein Defizit, steht für Investitionen weniger Ersparnis zur Verfügung, solange Haushalte und Ausland nichts ausgleichen.</p>
+<div class="ctl">
+<div><label for="sh">S<sub>pH</sub> Ersparnis Haushalte (Mrd. €)</label><input type="number" id="sh" value="300" step="10"></div>
+<div><label for="ss">S<sub>St</sub> Ersparnis Staat (Mrd. €, Defizit negativ)</label><input type="number" id="ss" value="-60" step="10"></div>
+<div><label for="ex">Exporte (Mrd. €)</label><input type="number" id="ex" value="1600" step="10"></div>
+<div><label for="im">Importe (Mrd. €)</label><input type="number" id="im" value="1500" step="10"></div>
+<div><label for="ab">Abschreibungen (Mrd. €)</label><input type="number" id="ab" value="720" step="10"></div>
+</div>
+<svg id="ig" viewBox="0 0 640 150" role="img" aria-label="Bausteine der Investitionsgleichung"></svg>
+<div class="out" id="o"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Zum Verständnis: der Multiplikator</h2>
+<p>Gibt der Staat 10 Mrd. € für Straßenbau aus, verdienen Baufirmen und Beschäftigte 10 Mrd. mehr. Davon geben sie einen Teil wieder aus, den Rest sparen sie. Der ausgegebene Teil ist wieder Einkommen für andere. So wirkt die Ausgabe in Runden weiter. Steht nicht in der Formelsammlung, hilft aber beim Argumentieren.</p>
+<div class="ctl">
+<div><label for="g0">zusätzliche Staatsausgabe (Mrd. €)</label><input type="number" id="g0" value="10" step="1"></div>
+<div><label for="c">Anteil, der vom Mehreinkommen ausgegeben wird (%)</label><input type="range" id="c" min="10" max="90" value="60"></div>
+</div>
+<svg id="mu" viewBox="0 0 640 200" role="img" aria-label="Multiplikator-Runden"></svg>
+<div class="out" id="o2"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Grenzen und Gefahren</h2>
+<div class="gl">
+<div><b>Zeitverzögerungen (time lags)</b>Erkennen, beschließen, wirken: Bis ein Bauprogramm greift, kann der Aufschwung schon da sein. Dann wirkt es prozyklisch und heizt an.</div>
+<div><b>Asymmetrie</b>Ausgeben ist politisch beliebt, Sparen im Boom nicht. In der Praxis steigen die Schulden über die Zyklen.</div>
+<div><b>Staatsverschuldung</b>Zinsen belasten künftige Haushalte und Generationen.</div>
+<div><b>Crowding-out</b>Leiht sich der Staat viel, können Zinsen steigen und private Investitionen verdrängt werden.</div>
+<div><b>Mitnahmeeffekte</b>Zuschüsse für Dinge, die ohnehin gekauft worden wären, etwa bei Kaufprämien.</div>
+<div><b>Sickerverluste</b>Steuersenkungen werden gespart oder fließen in Importe, die Nachfrage im Inland steigt weniger.</div>
+</div>
+<div class="law"><b>Schuldenbremse, Art. 109 und 115 GG (sinngemäß)</b><p>Der Bund darf strukturell, also unabhängig von der Konjunktur, höchstens 0,35 % des BIP neue Schulden machen. In der Rezession sind zusätzliche Kredite erlaubt, die im Aufschwung zurückzuführen sind. Bei Naturkatastrophen und außergewöhnlichen Notlagen kann der Bundestag mit Mehrheit eine Ausnahme beschließen.</p><small>Seit der Grundgesetzänderung vom März 2025 zählen Verteidigungsausgaben über 1 % des BIP nicht mit, dazu kam ein Sondervermögen von 500 Mrd. € für Infrastruktur und Klimaschutz, und auch die Länder dürfen zusammen 0,35 % des BIP aufnehmen. Die Konjunkturkomponente ist die eingebaute Antizyklik der Schuldenbremse.</small></div>
+<div class="merk"><p>Nachfrageorientiert = Keynes = Staat steuert die Nachfrage antizyklisch, kurzfristig, über den Staatshaushalt.</p><p>Rezession: Ausgaben hoch, Steuern runter, Rücklage auflösen, Kredite. Boom: Ausgaben runter, Steuern hoch, Rücklage bilden, Schulden tilgen.</p></div>
+<div class="abi"><b>Im Abi:</b> 2016-17 B 1.5 (Grundzüge darstellen, Maßnahmen in der Rezession mit Grenzen diskutieren), 2017-18 A 5 (Kaufprämie für E-Autos), 2022-23 B 2.6 (Konzept zuordnen) und 2023-24 A 5 (antizyklische Fiskalpolitik mit je zwei Maßnahmen je Phase). Gute Antworten nennen Ausgaben- und Einnahmenseite getrennt und die Wirkungskette bis zur Beschäftigung.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/5">Zurück zu LB 5 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html" class="cur" aria-current="page">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num}=L;
+const M={b:[['Bauprojekte zeitlich strecken oder verschieben','Staatskonsum begrenzen','Subventionen abbauen','Konjunkturausgleichsrücklage bilden, Schulden tilgen'],['Steuern erhöhen, z. B. befristeter Konjunkturzuschlag','Abschreibungsmöglichkeiten einschränken','Steuervorauszahlungen anheben']],r:[['öffentliche Investitionen vorziehen: Schulen, Schienen, Breitband','Kurzarbeitergeld verlängern','Kaufprämien und Zuschüsse, z. B. Umweltprämie 2009','Konjunkturausgleichsrücklage auflösen, Kredite aufnehmen'],['Einkommen- oder Mehrwertsteuer senken (2020: Mehrwertsteuer befristet 19 → 16 %)','bessere Abschreibungen für Investitionen','Steuerstundungen']]};
+function render(){
+const k=L.val('k')/100,X=t=>30+t*6.3,ow=t=>200-1.1*t-70*Math.sin(t/100*2*Math.PI*1.5),tr=t=>200-1.1*t,mw=t=>tr(t)+(ow(t)-tr(t))*(1-.8*k);
+let s='',d1='',d2='',dt='';for(let t=0;t<=100;t++){d1+=(t?'L':'M')+X(t)+','+ow(t).toFixed(1);d2+=(t?'L':'M')+X(t)+','+mw(t).toFixed(1);dt+=(t?'L':'M')+X(t)+','+tr(t).toFixed(1)}
+const ph=L.state.p,tb=100/6,tr0=50;const tf=ph==='b'?tb:tr0;
+for(let t=1;t<100;t+=2){const a=ow(t),b=mw(t);if(Math.abs(a-b)>3){const boom=a<tr(t);if((ph==='b')===boom)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${a}" y2="${b}" stroke="${boom?'var(--red)':'var(--em)'}" stroke-width="2" opacity=".55"/>`}}
+s+=`<path d="${dt}" fill="none" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="3 4"/><path d="${d1}" fill="none" stroke="var(--pkt)" stroke-width="2.5" stroke-dasharray="8 5"/><path d="${d2}" fill="none" stroke="var(--em)" stroke-width="4"/>`;
+s+=`<text x="${X(tf)}" y="${ph==='b'?ow(tf)-14:ow(tf)+24}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${ph==='b'?'Staat bremst ↓':'Staat stützt ↑'}</text>`;
+s+=`<g font-size="12"><line x1="30" x2="56" y1="285" y2="285" stroke="var(--pkt)" stroke-width="3" stroke-dasharray="8 5"/><text x="62" y="289" fill="var(--mut)">ohne Staat</text><line x1="160" x2="186" y1="285" y2="285" stroke="var(--em)" stroke-width="4"/><text x="192" y="289" fill="var(--mut)">mit antizyklischer Politik</text><line x1="380" x2="406" y1="285" y2="285" stroke="var(--mut)" stroke-dasharray="3 4"/><text x="412" y="289" fill="var(--mut)">Trend</text></g>`;
+$('zy').innerHTML=s;
+$('ma').innerHTML=M[ph][0].map(x=>`<li>${x}</li>`).join('');$('me').innerHTML=M[ph][1].map(x=>`<li>${x}</li>`).join('');
+// Investitionsgleichung
+const sh=L.val('sh'),ss=L.val('ss'),ab=L.val('ab'),fa=L.val('ex')-L.val('im'),In=sh+ss-fa,Ib=In+ab;
+const parts=[['S pH',sh],['S St',ss],['−(Ex−Im)',-fa]],mx=Math.max(1,...parts.map(p=>Math.abs(p[1])),Math.abs(In))*1.1,Sx=L.scale(-mx,mx,40,600);
+let g=`<line x1="${Sx(0)}" x2="${Sx(0)}" y1="6" y2="146" stroke="var(--ink)"/>`;
+[...parts,['= In',In]].forEach((p,i)=>{const y=8+i*34,x=Sx(Math.min(0,p[1])),w=Math.abs(Sx(p[1])-Sx(0));g+=`<rect x="${x}" y="${y}" width="${w}" height="26" rx="4" fill="${i===3?'var(--em)':p[1]<0?'var(--red)':'var(--pk)'}"/><text x="${p[1]<0?x-6:x+w+6}" y="${y+18}" text-anchor="${p[1]<0?'end':'start'}" font-size="12" font-weight="700" fill="var(--ink)">${p[0]} ${num(p[1],0)}</text>`});
+$('ig').innerHTML=g;
+$('o').innerHTML=`<div class="hi"><small>Nettoinvestition I<sub>n</sub></small><b>${num(In,0)} Mrd. €</b></div><div><small>Bruttoinvestition I<sub>br</sub> = I<sub>n</sub> + Ab</small><b>${num(Ib,0)} Mrd. €</b></div><div><small>Außenbeitrag</small><b>${num(fa,0)} Mrd. €</b></div>`;
+// Multiplikator
+const g0=L.val('g0'),c=L.val('c')/100;let tot=0,m='',x=40;const n=8,W=560/n;
+for(let r=0;r<n;r++){const v=g0*Math.pow(c,r);tot+=v;const h=v/(g0||1)*140;m+=`<rect x="${x}" y="${170-h}" width="${W-12}" height="${h}" rx="4" fill="${r?'var(--pk)':'var(--em)'}"/><text x="${x+(W-12)/2}" y="${165-h}" text-anchor="middle" font-size="11" fill="var(--ink)">${num(v,1)}</text><text x="${x+(W-12)/2}" y="188" text-anchor="middle" font-size="11" fill="var(--mut)">Runde ${r+1}</text>`;x+=W}
+$('mu').innerHTML=m;const kk=1/(1-c);
+$('o2').innerHTML=`<div><small>nach 8 Runden</small><b>${num(tot,1)} Mrd. €</b></div><div class="hi"><small>Gesamtwirkung (Grenzwert)</small><b>${num(g0*kk,1)} Mrd. €</b></div><div><small>Multiplikator 1 ÷ (1 − Ausgabeanteil)</small><b>${num(kk,2)}</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!--lead:Wachstumsraten und Pro-Kopf-Werte musst du auswendig können, sie stehen nicht in der Formelsammlung. Hier rechnest du beide und siehst, warum ein Land mit stark wachsendem BIP trotzdem pro Kopf ärmer werden kann.-->
+<!--tags:auswendig|Rechnen-->
+
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>Wachstumsrate</b>Veränderung gegenüber dem Vorjahr in Prozent. Fast immer ist das reale BIP gemeint.</div>
+<div><b>BIP je Einwohner</b>Grober Maßstab für den Wohlstand. Teilt die Leistung auf alle Köpfe auf, auch Kinder und Rentner.</div>
+<div><b>BIP je Erwerbstätigem</b>Maß für die Arbeitsproduktivität: Wie viel schafft ein Erwerbstätiger im Jahr?</div>
+<div><b>BIP je Erwerbstätigenstunde</b>Noch genauer, weil Teilzeit und Urlaub herausgerechnet sind.</div>
+</div>
+<div class="f">Wachstumsrate in % = <span class="frac"><span>Wert neu − Wert alt</span><span>Wert alt</span></span> · 100<small>auswendig</small></div>
+<div class="f">BIP je Einwohner = <span class="frac"><span>BIP</span><span>Einwohnerzahl</span></span><small>auswendig, genauso je Erwerbstätigem oder je Stunde</small></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Mehr BIP, aber weniger pro Kopf?</h2>
+<div class="ctl">
+<div><label for="b0">BIP Vorjahr (Mrd. €)</label><input type="number" id="b0" value="4000" step="10"></div>
+<div><label for="b1">BIP Berichtsjahr (Mrd. €)</label><input type="number" id="b1" value="4060" step="10"></div>
+<div><label for="e0">Einwohner Vorjahr (Mio.)</label><input type="number" id="e0" value="83.0" step="0.1"></div>
+<div><label for="e1">Einwohner Berichtsjahr (Mio.)</label><input type="number" id="e1" value="84.6" step="0.1"></div>
+<div><label for="a0">Erwerbstätige Vorjahr (Mio.)</label><input type="number" id="a0" value="45.9" step="0.1"></div>
+<div><label for="a1">Erwerbstätige Berichtsjahr (Mio.)</label><input type="number" id="a1" value="46.1" step="0.1"></div>
+</div>
+<svg id="ch" viewBox="0 0 640 230" role="img" aria-label="Veränderungsraten als Balken"></svg>
+<div class="out" id="o"></div>
+<p id="t"></p>
+<div class="warn"><b>Stolperfalle:</b> Einheiten. Mrd. € ÷ Mio. Einwohner ergibt Tausend € je Einwohner. 4.000 Mrd. € ÷ 83 Mio. = 48,19 Tsd. € = 48.193 € je Einwohner.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Wachstum über mehrere Jahre</h2>
+<p>Wachstumsraten addiert man nicht einfach. Drei Jahre mit je 2 % sind 1,02³ = 1,0612, also 6,12 % und nicht 6 %.</p>
+<div class="ctl">
+<div><label for="g">Wachstum pro Jahr (%)</label><input type="number" id="g" value="2" step="0.5"></div>
+<div><label for="j">Jahre</label><input type="number" id="j" value="10" step="1" min="1" max="40"></div>
+</div>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Durchschnittliches Wachstum über n Jahre: (Endwert ÷ Anfangswert)<sup>1/n</sup> − 1.</p><p>Faustregel: 70 ÷ Wachstumsrate = Jahre, bis sich das BIP verdoppelt.</p></div>
+<div class="abi"><b>Im Abi:</b> Wachstumsraten aus einer Grafik oder Tabelle berechnen und interpretieren, etwa 2022-23 A 5 mit der BIP-Grafik von Destatis. Pro-Kopf-Werte brauchst du, wenn Länder unterschiedlicher Größe verglichen werden oder die Bevölkerung durch Zuwanderung wächst.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+function render(){
+const b0=L.val('b0'),b1=L.val('b1'),e0=L.val('e0')||1,e1=L.val('e1')||1,a0=L.val('a0')||1,a1=L.val('a1')||1;
+const g=(x,y)=>(y-x)/(x||1)*100;
+const pk0=b0/e0*1000,pk1=b1/e1*1000,pa0=b0/a0*1000,pa1=b1/a1*1000;
+const R=[['BIP',g(b0,b1)],['Einwohner',g(e0,e1)],['Erwerbstätige',g(a0,a1)],['BIP je Einwohner',g(pk0,pk1)],['BIP je Erwerbstätigem',g(pa0,pa1)]];
+const m=Math.max(1,...R.map(r=>Math.abs(r[1])))*1.15,X=L.scale(-m,m,190,620);let s=`<line x1="${X(0)}" x2="${X(0)}" y1="8" y2="222" stroke="var(--ink)"/>`;
+R.forEach((r,i)=>{const y=14+i*42,x=X(Math.min(0,r[1])),w=Math.abs(X(r[1])-X(0)),c=i>2?(r[1]<0?'var(--red)':'var(--em)'):'var(--pk)';s+=`<text x="180" y="${y+20}" text-anchor="end" font-size="13" font-weight="${i>2?700:400}" fill="var(--ink)">${r[0]}</text><rect x="${x}" y="${y+4}" width="${w}" height="26" rx="4" fill="${c}"/><text x="${r[1]<0?x-6:x+w+6}" y="${y+22}" text-anchor="${r[1]<0?'end':'start'}" font-size="12" font-weight="700" fill="var(--ink)">${num(r[1],2)} %</text>`});
+$('ch').innerHTML=s;
+$('o').innerHTML=`<div><small>BIP je Einwohner Vorjahr</small><b>${num(pk0,0)} €</b></div><div><small>BIP je Einwohner Berichtsjahr</small><b>${num(pk1,0)} €</b></div><div class="hi"><small>Veränderung je Einwohner</small><b>${num(g(pk0,pk1),2)} %</b></div><div><small>BIP je Erwerbstätigem</small><b>${num(pa1,0)} €</b></div>`;
+$('t').textContent=g(pk0,pk1)<0&&g(b0,b1)>0?'Das BIP wächst, aber die Bevölkerung wächst schneller. Pro Kopf bleibt weniger. Genau diese Unterscheidung wird im Abi gern abgefragt.':g(pk0,pk1)>=0?'BIP und BIP je Einwohner steigen. Setze die Einwohnerzahl höher, bis der Pro-Kopf-Wert kippt.':'Das BIP schrumpft. Pro Kopf hängt es davon ab, ob auch die Bevölkerung schrumpft.';
+const gr=L.val('g')/100,j=Math.max(1,Math.min(40,Math.round(L.val('j')))),f=Math.pow(1+gr,j);
+$('o2').innerHTML=`<div><small>einfach addiert</small><b>${num(gr*100*j,2)} %</b></div><div class="hi"><small>richtig mit Zinseszins</small><b>${num((f-1)*100,2)} %</b></div><div><small>Verdopplung nach etwa</small><b>${gr>0?num(Math.log(2)/Math.log(1+gr),1)+' Jahren':'nie'}</b></div>`;
+}
+L.init(render);
+}
+</script>

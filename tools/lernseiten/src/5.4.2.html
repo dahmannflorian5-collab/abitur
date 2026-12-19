@@ -1,0 +1,78 @@
+<!--lead:Verteilung fragt, wer vom Volkseinkommen was bekommt. Die Lohnquote steht in der Formelsammlung, die Gewinnquote musst du auswendig wissen. Hier rechnest du beide, lernst, warum die Lohnquote in der Krise steigt, und zeichnest eine Lorenzkurve für die Verteilung zwischen Personen.-->
+<!--tags:Formelsammlung S. 5|auswendig|Grafik-->
+
+<section class="band"><div class="in">
+<h2>Zwei Blickwinkel</h2>
+<div class="gl">
+<div><b>funktionale Verteilung</b>Nach Produktionsfaktoren: Was geht an Arbeit (Arbeitnehmerentgelt), was an Kapital und Unternehmertum (Unternehmens- und Vermögenseinkommen)? Gemessen mit Lohn- und Gewinnquote.</div>
+<div><b>personelle Verteilung</b>Nach Personen oder Haushalten: Wie viel haben die ärmsten 20 %, wie viel die reichsten? Gemessen mit Lorenzkurve und Gini-Koeffizient.</div>
+<div><b>Primärverteilung</b>Wie der Markt die Einkommen verteilt, vor Steuern und Transfers.</div>
+<div><b>Sekundärverteilung</b>Nach Umverteilung durch den Staat: progressive Einkommensteuer, Kindergeld, Bürgergeld, Rente.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Lohnquote und Gewinnquote</h2>
+<div class="f">Lohnquote in % = <span class="frac"><span>Arbeitnehmerentgelt</span><span>Volkseinkommen</span></span> · 100<small>Formelsammlung S. 5</small></div>
+<div class="f">Gewinnquote in % = <span class="frac"><span>Unternehmens- und Vermögenseinkommen</span><span>Volkseinkommen</span></span> · 100<small>auswendig. Lohnquote + Gewinnquote = 100 %.</small></div>
+<div class="ctl">
+<div><label for="an">Arbeitnehmerentgelt (Mrd. €)</label><input type="number" id="an" value="2150" step="10"></div>
+<div><label for="ue">Unternehmens- und Vermögenseinkommen (Mrd. €)</label><input type="number" id="ue" value="880" step="10"></div>
+</div>
+<svg id="pq" viewBox="0 0 640 120" role="img" aria-label="Aufteilung des Volkseinkommens"></svg>
+<div class="out" id="o"></div>
+<div class="warn"><b>Stolperfalle:</b> Bezugsgröße ist das Volkseinkommen, nicht das BIP. Volkseinkommen = Arbeitnehmerentgelt + Unternehmens- und Vermögenseinkommen (Formelsammlung S. 6: Y = E = E<sub>NU</sub> + E<sub>U</sub>).</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Warum die Lohnquote nicht alles sagt</h2>
+<div class="gl">
+<div><b>Sie steigt in der Krise</b>Gewinne brechen schneller ein als Löhne, die tariflich festgelegt sind. Die Lohnquote steigt, obwohl es den Beschäftigten nicht besser geht. Im Boom ist es umgekehrt.</div>
+<div><b>Sie hängt an der Erwerbsstruktur</b>Werden Selbstständige zu Angestellten, steigt die Lohnquote, ohne dass einer mehr verdient. Deshalb gibt es die bereinigte Lohnquote, die den Anteil der Arbeitnehmer an allen Erwerbstätigen konstant hält.</div>
+<div><b>Arbeitnehmer haben auch Vermögen</b>Zinsen, Mieten und Dividenden von Arbeitnehmern zählen zur Gewinnquote.</div>
+</div>
+<div class="f">bereinigte Lohnquote = Lohnquote · <span class="frac"><span>Arbeitnehmeranteil im Basisjahr</span><span>Arbeitnehmeranteil im Berichtsjahr</span></span><small>Arbeitnehmeranteil = Arbeitnehmer ÷ Erwerbstätige</small></div>
+<div class="ctl">
+<div><label for="a0">Arbeitnehmeranteil Basisjahr (%)</label><input type="number" id="a0" value="85" step="0.5"></div>
+<div><label for="a1">Arbeitnehmeranteil Berichtsjahr (%)</label><input type="number" id="a1" value="89.5" step="0.5"></div>
+</div>
+<div class="out" id="o3"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Lorenzkurve</h2>
+<p>Die Haushalte werden nach Einkommen sortiert und in fünf gleich große Gruppen (Quintile) geteilt. Die Kurve zeigt, welcher Anteil am Gesamteinkommen auf die ärmsten 20 %, 40 % usw. entfällt. Bei Gleichverteilung wäre sie die Diagonale. Je weiter sie durchhängt, desto ungleicher.</p>
+<div class="seg" data-g="v" data-d="n"><button data-v="g">gleich</button><button data-v="n">Beispiel vor Umverteilung</button><button data-v="u">Beispiel nach Umverteilung</button><button data-v="x">sehr ungleich</button></div>
+<svg id="lz" viewBox="0 0 640 360" role="img" aria-label="Lorenzkurve"></svg>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Gini = Fläche zwischen Diagonale und Lorenzkurve ÷ Fläche unter der Diagonale. 0 = alle gleich, 1 = einer hat alles.</p><p>Lohnquote = Arbeitnehmerentgelt ÷ Volkseinkommen · 100 (Formelsammlung). Gewinnquote = Unternehmens- und Vermögenseinkommen ÷ Volkseinkommen · 100 (auswendig).</p></div>
+<div class="abi"><b>Im Abi:</b> Lohnquote aus VGR-Zahlen berechnen und deuten, etwa im Block Gesamtrechnung oder bei Zielbeziehungen (Verteilung im Sechseck). Bei Grafiken zur Lohnquote immer an den Krisen-Effekt denken.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const V={g:[20,20,20,20,20],n:[3,9,15,24,49],u:[8,13,17,23,39],x:[1,3,6,15,75]};
+function render(){
+const an=L.val('an'),ue=L.val('ue'),y=an+ue||1,lq=an/y*100,gq=ue/y*100,S=600/y;
+$('pq').innerHTML=`<text x="20" y="14" font-size="12" fill="var(--ink)">Volkseinkommen ${num(y,0)} Mrd. €</text><rect x="20" y="24" width="${an*S}" height="50" rx="4" fill="var(--em)"/><text x="${20+an*S/2}" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">Lohnquote ${num(lq,1)} %</text><rect x="${20+an*S}" y="24" width="${ue*S}" height="50" rx="4" fill="var(--pk)"/><text x="${20+an*S+ue*S/2}" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--pkt)">${ue*S>110?'Gewinnquote ':''}${num(gq,1)} %</text><text x="20" y="96" font-size="11" fill="var(--mut)">Arbeitnehmerentgelt</text><text x="620" y="96" text-anchor="end" font-size="11" fill="var(--mut)">Unternehmens- und Vermögenseinkommen</text>`;
+$('o').innerHTML=`<div class="hi"><small>Lohnquote</small><b>${num(lq,2)} %</b></div><div><small>Gewinnquote</small><b>${num(gq,2)} %</b></div><div><small>Volkseinkommen</small><b>${num(y,0)} Mrd. €</b></div>`;
+const a0=L.val('a0'),a1=L.val('a1')||1,bl=lq*a0/a1;
+$('o3').innerHTML=`<div><small>Lohnquote (unbereinigt)</small><b>${num(lq,2)} %</b></div><div class="hi"><small>bereinigte Lohnquote</small><b>${num(bl,2)} %</b></div><div><small>Effekt der Erwerbsstruktur</small><b>${num(lq-bl,2)} Pkt.</b></div>`;
+const q=V[L.state.v],cum=[0];q.forEach(v=>cum.push(cum[cum.length-1]+v));
+const X=L.scale(0,100,70,370),Y=L.scale(0,100,320,20);let s='';
+for(let k=0;k<=100;k+=20)s+=`<line x1="${X(k)}" x2="${X(k)}" y1="20" y2="320" stroke="var(--line)"/><line x1="70" x2="370" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="${X(k)}" y="338" text-anchor="middle" font-size="11" fill="var(--mut)">${k} %</text><text x="62" y="${Y(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${k} %</text>`;
+const pts=cum.map((c,i)=>X(i*20)+','+Y(c)).join(' ');
+s+=`<polygon points="${X(0)},${Y(0)} ${X(100)},${Y(100)} ${cum.map((c,i)=>X(i*20)+','+Y(c)).reverse().join(' ')}" fill="var(--pk)" opacity=".7"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="${pts}" fill="none" stroke="var(--pkt)" stroke-width="3.5"/>`;
+cum.forEach((c,i)=>s+=`<circle cx="${X(i*20)}" cy="${Y(c)}" r="4.5" fill="var(--pkt)"/>`);
+s+=`<text x="${X(55)}" y="${Y(62)}" font-size="12" fill="var(--mut)" transform="rotate(-45 ${X(55)} ${Y(62)})">Gleichverteilung</text><text x="220" y="356" text-anchor="middle" font-size="11" fill="var(--mut)">Anteil der Haushalte, von arm nach reich →</text>`;
+// Quintil-Balken rechts
+const bx=420,bw=110;s+=`<text x="${bx}" y="30" font-size="12" font-weight="700" fill="var(--ink)">Anteil je Quintil</text>`;
+q.forEach((v,i)=>{const yy=50+i*52;s+=`<rect x="${bx+90}" y="${yy}" width="${v/75*bw}" height="30" rx="4" fill="${i===4?'var(--pkt)':'var(--pk)'}"/><text x="${bx+84}" y="${yy+20}" text-anchor="end" font-size="12" fill="var(--ink)">${['ärmste','2.','3.','4.','reichste'][i]} 20 %</text><text x="${v>40?bx+84+v/75*bw:bx+96+v/75*bw}" y="${yy+20}" text-anchor="${v>40?'end':'start'}" font-size="12" font-weight="700" fill="${v>40?'var(--bg)':'var(--ink)'}">${v} %</text>`});
+$('lz').innerHTML=s;
+let A=0;for(let i=0;i<5;i++)A+=(cum[i]+cum[i+1])/2*20;const gini=(5000-A)/5000;
+$('o2').innerHTML=`<div class="hi"><small>Gini-Koeffizient (aus Quintilen)</small><b>${num(gini,2)}</b></div><div><small>reichste 20 % ÷ ärmste 20 %</small><b>${num(q[4]/q[0],1)}-fach</b></div><div><small>ärmste 40 % zusammen</small><b>${cum[2]} %</b></div>`;
+}
+L.init(render);
+}
+</script>

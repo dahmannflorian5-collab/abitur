@@ -18,12 +18,12 @@ const L=window.L={
     const key='lern:'+location.pathname.split('/').pop();
     let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
     const save=()=>{try{localStorage.setItem(key,JSON.stringify({seg:L.state,ok:!!($('ok')&&$('ok').checked)}))}catch(e){}};
-    document.querySelectorAll('.seg').forEach(s=>{
+    document.querySelectorAll('.seg[data-g]').forEach(s=>{
       const g=s.dataset.g;if(!(g in L.state))L.state[g]=(st.seg&&st.seg[g])||s.dataset.d||s.querySelector('button').dataset.v;
       if(st.seg&&st.seg[g])L.state[g]=st.seg[g];
       s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L.state[g]=b.dataset.v;paint();save();render&&render()});
     });
-    const paint=()=>document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(L.state[s.dataset.g]===b.dataset.v))));
+    const paint=()=>document.querySelectorAll('.seg[data-g]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(L.state[s.dataset.g]===b.dataset.v))));
     paint();
     const ok=$('ok');if(ok){ok.checked=!!st.ok;ok.addEventListener('change',save)}
     document.addEventListener('input',e=>{if(e.target.matches('input,select'))render&&render()});

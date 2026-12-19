@@ -1,0 +1,91 @@
+<!--lead:Warum handeln Länder überhaupt miteinander, auch wenn eines alles besser kann? Ricardo hat die Antwort: komparative Vorteile. Hier rechnest du sie selbst aus, siehst in der Marktgrafik, was ein Zoll anrichtet, und ordnest den Abi-Fall der EU-Zölle auf chinesische E-Autos ein.-->
+<!--tags:Rechnen|Grafik|Argumentieren-->
+
+<section class="band"><div class="in">
+<h2>Begriffe</h2>
+<div class="gl">
+<div><b>absoluter Vorteil</b>Ein Land stellt ein Gut mit weniger Arbeitsaufwand her als das andere.</div>
+<div><b>komparativer Vorteil</b>Ein Land verzichtet für ein Gut auf weniger vom anderen Gut (geringere Opportunitätskosten). Darauf soll es sich spezialisieren.</div>
+<div><b>Opportunitätskosten</b>Was man aufgibt, wenn man sich für etwas entscheidet. Hier: Wie viele Einheiten Tuch kostet eine Einheit Wein?</div>
+<div><b>Protektionismus</b>Schutz der heimischen Wirtschaft vor ausländischer Konkurrenz durch Zölle, Kontingente, Subventionen oder Vorschriften.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Ricardo-Rechner</h2>
+<p>Arbeitsstunden je Einheit. Voreingestellt ist Ricardos Beispiel von 1817: Portugal ist bei beiden Gütern besser und profitiert trotzdem vom Handel.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Land</th><th>Stunden je Einheit Wein</th><th>Stunden je Einheit Tuch</th><th>1 Wein kostet … Tuch</th><th>1 Tuch kostet … Wein</th></tr></thead><tbody>
+<tr><td>Portugal</td><td><input type="number" id="aw" value="80" min="1" style="width:6em"></td><td><input type="number" id="at" value="90" min="1" style="width:6em"></td><td id="oa1"></td><td id="oa2"></td></tr>
+<tr><td>England</td><td><input type="number" id="bw" value="120" min="1" style="width:6em"></td><td><input type="number" id="bt" value="100" min="1" style="width:6em"></td><td id="ob1"></td><td id="ob2"></td></tr>
+</tbody></table></div>
+<svg id="rc" viewBox="0 0 640 230" role="img" aria-label="Produktion vor und nach Spezialisierung"></svg>
+<div class="out" id="o"></div>
+<ol class="steps" id="st"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Was ein Zoll bewirkt</h2>
+<p>Kleines Land, Weltmarktpreis fest. Ohne Zoll kaufen Inländer zum Weltmarktpreis, die Lücke zwischen Nachfrage und heimischem Angebot wird importiert. Der Zoll hebt den Inlandspreis an.</p>
+<div class="ctl">
+<div><label for="pw">Weltmarktpreis (€)</label><input type="range" id="pw" min="10" max="50" value="25"></div>
+<div><label for="z">Zoll je Einheit (€)</label><input type="range" id="z" min="0" max="30" value="10"></div>
+</div>
+<svg id="zl" viewBox="0 0 640 340" role="img" aria-label="Zoll in der Marktgrafik"></svg>
+<div class="out" id="o2"></div>
+<div class="merk"><p>Zoll: Inlandspreis steigt, heimische Produzenten gewinnen, Verbraucher verlieren, der Staat nimmt Zoll ein. Unterm Strich bleiben zwei Dreiecke Wohlfahrtsverlust: ineffiziente Inlandsproduktion und Verzicht auf Konsum.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Abi-Fall: EU-Zölle auf E-Autos aus China</h2>
+<p>Im Juli 2024 verhängte die EU-Kommission vorläufige Ausgleichszölle auf E-Autos aus chinesischer Produktion, je nach Hersteller 17,4 bis 37,6 %, zusätzlich zum normalen Einfuhrzoll von 10 %. Begründung: Chinas Staat subventioniere die Hersteller unfair. Seit Ende Oktober 2024 gelten endgültige Zölle für fünf Jahre, je nach Hersteller bis 35,3 %. Deutschland stimmte dagegen.</p>
+<div class="two">
+<div><h3>Für die Zölle</h3><ul><li>Ausgleich für staatliche Subventionen, faire Wettbewerbsbedingungen</li><li>Schutz europäischer Arbeitsplätze in der Autoindustrie</li><li>weniger Abhängigkeit von China bei einer Schlüsseltechnologie</li><li>WTO-Regeln erlauben Ausgleichszölle gegen Subventionen</li></ul></div>
+<div><h3>Gegen die Zölle</h3><ul><li>E-Autos werden teurer, das bremst die Verkehrswende (Zielkonflikt mit Umwelt)</li><li>Gegenmaßnahmen Chinas gegen deutsche Exporte, etwa Autos und Agrarprodukte</li><li>deutsche Hersteller produzieren selbst in China und verkaufen von dort nach Europa</li><li>weniger Wettbewerbsdruck, weniger Innovation in Europa</li></ul></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Instrument</th><th>Art</th><th>Beispiel</th></tr></thead><tbody>
+<tr><td>Zoll</td><td>tarifär</td><td>10 % EU-Einfuhrzoll auf Pkw</td></tr>
+<tr><td>Ausgleichs- und Antidumpingzoll</td><td>tarifär</td><td>EU-Zölle auf chinesische E-Autos</td></tr>
+<tr><td>Kontingent</td><td>nichttarifär, Mengenbegrenzung</td><td>Einfuhrquoten für Stahl</td></tr>
+<tr><td>Normen, Vorschriften</td><td>nichttarifär</td><td>Zulassungs- und Sicherheitsstandards</td></tr>
+<tr><td>Exportsubvention</td><td>Förderung eigener Exporte</td><td>Agrarsubventionen</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Zölle verbessern den Außenbeitrag nicht automatisch. Weniger Importe, aber oft auch weniger Exporte, wenn das andere Land zurückschlägt.</div>
+<div class="abi"><b>Im Abi:</b> 2024-25 A 5 brachte genau diese Meldung. Gefragt sind meist: Maßnahme als Protektionismus einordnen, Gründe nennen, Folgen für Verbraucher, Unternehmen und Außenbeitrag diskutieren, Bezug zu Zielen des Sechsecks herstellen.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+function render(){
+const aw=L.val('aw')||1,at=L.val('at')||1,bw=L.val('bw')||1,bt=L.val('bt')||1;
+const oA=aw/at,oB=bw/bt;$('oa1').textContent=num(oA,2);$('oa2').textContent=num(1/oA,2);$('ob1').textContent=num(oB,2);$('ob2').textContent=num(1/oB,2);
+const aWein=oA<oB,hA=aw+at,hB=bw+bt;
+// vorher: jedes Land je 1 Wein + 1 Tuch. Nachher: volle Spezialisierung mit denselben Stunden
+const pre=[[1,1],[1,1]],post=aWein?[[hA/aw,0],[0,hB/bt]]:[[0,hA/at],[hB/bw,0]];
+const wP=post[0][0]+post[1][0],tP=post[0][1]+post[1][1];
+let s='';const bar=(x,v,c,l)=>{const h=v*60;return `<rect x="${x}" y="${190-h}" width="44" height="${h}" rx="4" fill="${c}"/><text x="${x+22}" y="${184-h}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">${num(v,2)}</text><text x="${x+22}" y="206" text-anchor="middle" font-size="11" fill="var(--mut)">${l}</text>`};
+s+=`<text x="150" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">ohne Handel (beide Länder)</text><text x="470" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">mit Spezialisierung</text>`;
+s+=bar(80,2,'var(--pkt)','Wein')+bar(170,2,'var(--em)','Tuch')+bar(400,wP,'var(--pkt)','Wein')+bar(490,tP,'var(--em)','Tuch');
+s+=`<line x1="320" x2="320" y1="30" y2="210" stroke="var(--line)"/><text x="320" y="226" text-anchor="middle" font-size="11" fill="var(--mut)">gleiche Arbeitsstunden: Portugal ${num(hA,0)}, England ${num(hB,0)}</text>`;
+$('rc').innerHTML=s;
+const same=Math.abs(oA-oB)<1e-9;
+$('o').innerHTML=same?`<div class="hi"><small>Ergebnis</small><b>kein komparativer Vorteil, Handel bringt nichts</b></div>`:`<div><small>Portugal spezialisiert sich auf</small><b>${aWein?'Wein':'Tuch'}</b></div><div><small>England spezialisiert sich auf</small><b>${aWein?'Tuch':'Wein'}</b></div><div class="hi"><small>Mehrproduktion insgesamt</small><b>Wein ${wP-2>=0?'+':''}${num(wP-2,2)}, Tuch ${tP-2>=0?'+':''}${num(tP-2,2)}</b></div>`;
+$('st').innerHTML=same?'':`<li>Opportunitätskosten Wein: Portugal ${num(oA,2)} Tuch, England ${num(oB,2)} Tuch.</li><li>${aWein?'Portugal':'England'} verzichtet für Wein auf weniger Tuch, hat also den komparativen Vorteil bei Wein.</li><li>Das andere Land hat automatisch den komparativen Vorteil bei Tuch.</li><li>Beide setzen ihre Stunden nur noch für ihr Gut ein und tauschen. Weltweit entsteht mehr, ${(wP<2||tP<2)?'bei einem Gut etwas weniger, beim anderen deutlich mehr, so dass beide nach dem Tausch besser dastehen können':'von beiden Gütern'}.</li>`;
+// Zoll
+const pw=L.val('pw'),z=L.val('z'),X=L.scale(0,100,60,620),Y=L.scale(0,70,300,20),D=p=>100-1.3*p,S=p=>Math.max(0,-10+1.6*p),pe=110/2.9;let pi=Math.min(pw+z,pe);
+let g='';for(let k=0;k<=70;k+=10)g+=`<line x1="60" x2="620" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="52" y="${Y(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${k} €</text>`;
+const pl=(f,c,l)=>{let d='';for(let p=0;p<=70;p+=1){const q=f(p);if(q<=0||q>100)continue;d+=(d?'L':'M')+X(q).toFixed(1)+','+Y(p).toFixed(1)}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="3.5"/>`};
+const s0=S(pw),d0=D(pw),s1=S(pi),d1=D(pi);
+if(pw<pe&&z>0){g+=`<polygon points="${X(s0)},${Y(pw)} ${X(s1)},${Y(pi)} ${X(s1)},${Y(pw)}" fill="var(--red)" opacity=".35"/><polygon points="${X(d1)},${Y(pi)} ${X(d0)},${Y(pw)} ${X(d1)},${Y(pw)}" fill="var(--red)" opacity=".35"/>`;if(d1>s1)g+=`<rect x="${X(s1)}" y="${Y(pi)}" width="${X(d1)-X(s1)}" height="${Y(pw)-Y(pi)}" fill="var(--yel)" opacity=".35"/><text x="${(X(s1)+X(d1))/2}" y="${(Y(pi)+Y(pw))/2+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Zolleinnahmen</text>`}
+g+=pl(D,'var(--pkt)')+pl(S,'var(--em)');
+g+=`<line x1="60" x2="620" y1="${Y(pw)}" y2="${Y(pw)}" stroke="var(--ink)" stroke-width="2"/><text x="616" y="${Y(pw)+16}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">Weltmarktpreis ${num(pw,0)} €</text>`;
+if(z>0)g+=`<line x1="60" x2="620" y1="${Y(pi)}" y2="${Y(pi)}" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="7 4"/><text x="616" y="${Y(pi)-8}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">mit Zoll ${num(pi,0)} €</text>`;
+g+=`<text x="${X(D(62))+6}" y="${Y(62)}" font-size="12" font-weight="700" fill="var(--pkt)">Nachfrage Inland</text><text x="${X(S(62))-6}" y="${Y(62)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--em)">Angebot Inland</text>`;
+if(pw<pe){g+=`<line x1="${X(s0)}" x2="${X(d0)}" y1="${Y(pw)+22}" y2="${Y(pw)+22}" stroke="var(--ink)" stroke-width="1.5"/><text x="${(X(s0)+X(d0))/2}" y="${Y(pw)+36}" text-anchor="middle" font-size="11" fill="var(--ink)">Importe ohne Zoll</text>`}
+g+=`<text x="620" y="334" text-anchor="end" font-size="11" fill="var(--mut)">Menge →</text><text x="64" y="14" font-size="11" fill="var(--mut)">↑ Preis</text>`;
+$('zl').innerHTML=g;
+$('o2').innerHTML=pw>=pe?`<div class="hi"><small>Weltmarktpreis über Inlandsgleichgewicht</small><b>keine Importe</b></div>`:`<div><small>Importe ohne Zoll</small><b>${num(d0-s0,1)}</b></div><div class="hi"><small>Importe mit Zoll</small><b>${num(Math.max(0,d1-s1),1)}</b></div><div><small>Inlandsproduktion</small><b>${num(s0,1)} → ${num(s1,1)}</b></div><div><small>Zolleinnahmen</small><b>${num(Math.max(0,d1-s1)*(pi-pw),0)} €</b></div>`;
+}
+L.init(render);
+}
+</script>

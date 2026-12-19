@@ -1,0 +1,78 @@
+<!--lead:Der Markt koordiniert über Preise. Das klappt nicht, wenn Preise die wahren Kosten nicht zeigen, wenn niemand vom Nutzen ausgeschlossen werden kann oder wenn ein Anbieter zu mächtig ist. Dann spricht man von Marktversagen, und der Staat greift ein. Hier siehst du den Umweltfall in der Marktgrafik und die Güterarten in einer Matrix zum Antippen.-->
+<!--tags:Grafik|Argumentieren-->
+
+<section class="band"><div class="in">
+<h2>Formen des Marktversagens</h2>
+<div class="gl">
+<div><b>externe Effekte</b>Kosten oder Nutzen, die Unbeteiligte tragen und die nicht im Preis stecken. Negativ: Abgase einer Fabrik. Positiv: Impfung schützt auch andere.</div>
+<div><b>öffentliche Güter</b>Niemand kann ausgeschlossen werden, und die Nutzung nimmt anderen nichts weg. Privat bietet sie keiner an, weil keiner zahlt (Trittbrettfahrer).</div>
+<div><b>Marktmacht</b>Monopole und Kartelle setzen höhere Preise und liefern weniger. Gegenmittel: Kartellrecht, Bundeskartellamt, Fusionskontrolle.</div>
+<div><b>Informationsasymmetrie</b>Eine Seite weiß mehr, etwa der Verkäufer eines Gebrauchtwagens. Gegenmittel: Kennzeichnungspflichten, Gewährleistung, TÜV.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Negative externe Effekte in der Marktgrafik</h2>
+<p>Beispiel Strom aus Kohle. Die Unternehmen rechnen nur ihre eigenen Kosten (private Angebotskurve). Die Schäden durch CO₂ zahlt die Allgemeinheit. Rechnet man sie dazu, liegt die gesellschaftliche Angebotskurve höher. Der Markt produziert zu viel zu billig.</p>
+<div class="ctl">
+<div><label for="ex">externe Kosten je Einheit (€)</label><input type="range" id="ex" min="0" max="40" value="20"></div>
+<div><label for="tx">Steuer je Einheit (Pigou-Steuer) (€)</label><input type="range" id="tx" min="0" max="40" value="0"></div>
+</div>
+<svg id="mk" viewBox="0 0 640 340" role="img" aria-label="Markt mit externen Kosten"></svg>
+<div class="out" id="o"></div>
+<div class="merk"><p>Ziel jedes Eingriffs: externe Kosten internalisieren, also in den Preis holen. Setze die Steuer gleich den externen Kosten, dann landet der Markt im gesellschaftlichen Optimum.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Güterarten</h2>
+<p>Zwei Fragen entscheiden: Kann man jemanden von der Nutzung ausschließen? Nimmt meine Nutzung anderen etwas weg (Rivalität)? Tippe auf ein Feld.</p>
+<div class="two">
+<svg id="gm" viewBox="0 0 400 330" role="img" aria-label="Matrix der Güterarten" style="max-width:420px"></svg>
+<div id="gd"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Instrumente der Umweltpolitik</h2>
+<div class="seg" data-g="i" data-d="z"><button data-v="a">Auflagen und Verbote</button><button data-v="s">Umweltsteuer</button><button data-v="z">Zertifikatehandel</button><button data-v="f">Subventionen</button><button data-v="v">Verursacherhaftung</button></div>
+<div id="id"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Instrument</th><th>marktkonform?</th><th>ökologische Treffsicherheit</th><th>Kosteneffizienz</th></tr></thead><tbody>
+<tr><td>Auflagen, Verbote</td><td>nein, marktkonträr</td><td>hoch, Grenzwert gilt sofort</td><td>gering, jeder muss gleich viel tun</td></tr>
+<tr><td>Umweltsteuer</td><td>ja</td><td>unsicher, Menge ergibt sich erst</td><td>hoch</td></tr>
+<tr><td>Zertifikate</td><td>ja</td><td>hoch, Menge ist gedeckelt</td><td>hoch, gemindert wird, wo es am billigsten ist</td></tr>
+<tr><td>Subventionen</td><td>ja</td><td>mittel, Mitnahmeeffekte</td><td>belastet den Haushalt</td></tr>
+</tbody></table></div>
+<div class="warn"><b>Stolperfalle:</b> Marktkonform heißt nicht "ohne Staat". Gemeint ist: Der Preismechanismus bleibt intakt, der Staat setzt nur Anreize. Marktkonträr ist ein Eingriff, der Preis oder Menge direkt festlegt.</div>
+<div class="abi"><b>Im Abi:</b> 2017-18 A 5 drehte sich um die Kaufprämie für E-Autos, also eine Subvention, die einen positiven externen Effekt (weniger Abgase) belohnen soll. Typisch: Eingriff einordnen (marktkonform oder marktkonträr), mit externen Effekten begründen, Mitnahmeeffekte und Kosten diskutieren.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const GA=[['private Güter','ausschließbar, rivalisierend','Brötchen, Kleidung, Smartphone','Der Markt funktioniert. Wer nicht zahlt, bekommt nichts, und was einer isst, ist weg.',0,0],['Klubgüter (Mautgüter)','ausschließbar, nicht rivalisierend (bis zur Überfüllung)','Streamingdienst, Kino, Mautstraße, Pay-TV','Private bieten sie an, weil sie Eintritt verlangen können.',1,0],['Allmendegüter','nicht ausschließbar, rivalisierend','Fischbestände im Meer, Grundwasser, saubere Luft, Weideland','Jeder nimmt, keiner schont: Übernutzung ("Tragik der Allmende"). Staat begrenzt mit Fangquoten oder Zertifikaten.',0,1],['öffentliche Güter','nicht ausschließbar, nicht rivalisierend','Deich, Landesverteidigung, Straßenbeleuchtung, Grundlagenforschung','Trittbrettfahrer: Jeder hofft, dass andere zahlen. Der Staat stellt sie bereit und finanziert sie über Steuern.',1,1]];
+const IN={a:['Auflagen und Verbote (Ordnungsrecht)','Der Staat setzt Grenzwerte oder verbietet Stoffe, etwa Abgasnormen für Autos oder das Verbot von FCKW.','schnell, klar, gut kontrollierbar','teuer, kein Anreiz, besser als der Grenzwert zu werden'],s:['Umweltsteuer','Jede Einheit Schadstoff kostet einen Preis. Seit 2021 gibt es in Deutschland einen nationalen CO₂-Preis für Heizen und Verkehr, 2026 in einem Korridor von 55 bis 65 € je Tonne.','Anreiz für alle, Einnahmen für den Staat','wie stark die Emissionen sinken, weiß man vorher nicht; trifft ärmere Haushalte relativ stärker'],z:['Zertifikatehandel','Der Staat legt eine Obergrenze (Cap) fest und gibt entsprechend viele Verschmutzungsrechte aus, die gehandelt werden (Trade). Der EU-Emissionshandel (EU-ETS) für Kraftwerke und Industrie läuft seit 2005, die Menge sinkt jedes Jahr.','Menge sicher gedeckelt, Vermeidung dort, wo sie am billigsten ist','Preis schwankt, Gefahr der Abwanderung in Länder ohne CO₂-Preis'],f:['Subventionen','Der Staat belohnt erwünschtes Verhalten: Förderung von Wärmepumpen, früher Kaufprämie für E-Autos (2016 bis 2023).','beliebt, wirkt schnell','teuer, Mitnahmeeffekte, Verursacher zahlt nicht'],v:['Verursacherhaftung','Wer Schaden anrichtet, muss ihn ersetzen, etwa nach dem Umwelthaftungsgesetz.','Verursacherprinzip wird direkt umgesetzt','Schaden muss nachgewiesen werden, bei Klima kaum einem Einzelnen zuzuordnen']};
+let gsel=3;
+function render(){
+const ex=L.val('ex'),tx=L.val('tx'),X=L.scale(0,100,60,620),Y=L.scale(0,100,300,20),D=q=>90-0.7*q,Sp=q=>10+0.6*q,Ss=q=>Sp(q)+ex,St=q=>Sp(q)+tx;
+const qm=80/1.3,qo=(80-ex)/1.3,qt=(80-tx)/1.3;let s='';
+for(let k=0;k<=100;k+=20)s+=`<line x1="60" x2="620" y1="${Y(k)}" y2="${Y(k)}" stroke="var(--line)"/><text x="52" y="${Y(k)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${k} €</text>`;
+const ln=(f,c,lab,dash,ly)=>`<line x1="${X(0)}" y1="${Y(f(0))}" x2="${X(100)}" y2="${Y(f(100))}" stroke="${c}" stroke-width="3.5" ${dash?'stroke-dasharray="7 5"':''}/><text x="${X(ly)+6}" y="${Y(f(ly))-8}" font-size="12" font-weight="700" fill="${c}" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">${lab}</text>`;
+if(ex>0&&qo<qm)s+=`<polygon points="${X(qo)},${Y(D(qo))} ${X(qm)},${Y(Ss(qm))} ${X(qm)},${Y(D(qm))}" fill="var(--red)" opacity=".3"/>`;
+s+=ln(D,'var(--pkt)','Nachfrage',0,88)+ln(Sp,'var(--em)','private Kosten',0,70)+(ex>0?ln(Ss,'var(--red)','gesellschaftliche Kosten',1,12):'');
+if(tx>0)s+=ln(St,'var(--yel)','mit Steuer',0,48);
+const dot=(q,p,c,l,dy)=>`<circle cx="${X(q)}" cy="${Y(p)}" r="6" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${X(q)}" x2="${X(q)}" y1="${Y(p)}" y2="300" stroke="${c}" stroke-dasharray="3 3"/><text x="${X(q)}" y="${318+dy}" text-anchor="middle" font-size="11" font-weight="700" fill="${c}">${l}</text>`;
+s+=dot(qm,D(qm),'var(--em)','Markt',0);if(ex>0)s+=dot(qo,D(qo),'var(--red)','Optimum',Math.abs(qm-qo)<8?14:0);if(tx>0&&Math.abs(qt-qo)>.5)s+=dot(qt,D(qt),'var(--yel)','mit Steuer',14);
+s+=`<text x="620" y="336" text-anchor="end" font-size="11" fill="var(--mut)">Menge →</text><text x="64" y="14" font-size="11" fill="var(--mut)">↑ Preis bzw. Kosten</text>`;
+$('mk').innerHTML=s;
+const wl=.5*ex*(qm-qo);
+$('o').innerHTML=`<div><small>Marktmenge</small><b>${num(qm,1)}</b></div><div><small>gesellschaftlich optimale Menge</small><b>${num(qo,1)}</b></div><div><small>Menge mit Steuer</small><b>${num(qt,1)}</b></div><div class="${Math.abs(tx-ex)<.5?'hi':''}"><small>Steuer = externe Kosten?</small><b>${Math.abs(tx-ex)<.5?'ja, internalisiert':tx<ex?'zu niedrig':'zu hoch'}</b></div><div><small>Wohlfahrtsverlust ohne Eingriff (rot)</small><b>${num(wl,0)}</b></div>`;
+let g=`<text x="250" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Rivalität?</text><text x="175" y="42" text-anchor="middle" font-size="12" fill="var(--mut)">ja</text><text x="320" y="42" text-anchor="middle" font-size="12" fill="var(--mut)">nein</text><text x="20" y="190" font-size="13" font-weight="700" fill="var(--ink)" transform="rotate(-90 20 190)" text-anchor="middle">Ausschluss möglich?</text><text x="62" y="115" text-anchor="middle" font-size="12" fill="var(--mut)">ja</text><text x="62" y="255" text-anchor="middle" font-size="12" fill="var(--mut)">nein</text>`;
+GA.forEach((a,i)=>{const x=105+a[4]*145,y=50+a[5]*140,on=i===gsel;g+=`<g data-k="${i}" style="cursor:pointer"><rect x="${x}" y="${y}" width="140" height="135" rx="12" fill="${on?'var(--em)':i===3?'var(--pk)':'var(--card)'}" stroke="${on?'var(--ink)':'var(--line)'}" stroke-width="${on?3:1}"/>${a[0].split(' ').map((w,j)=>`<text x="${x+70}" y="${y+62+j*17}" text-anchor="middle" font-size="13" font-weight="700" fill="${on?'#04140d':'var(--ink)'}" pointer-events="none">${w}</text>`).join('')}</g>`});
+$('gm').innerHTML=g;const a=GA[gsel];
+$('gd').innerHTML=`<h3 style="margin-top:0">${a[0]}</h3><div class="gl"><div><b>Merkmale</b>${a[1]}</div><div><b>Beispiele</b>${a[2]}</div><div><b>Folge</b>${a[3]}</div></div>`;
+const it=IN[L.state.i];$('id').innerHTML=`<div class="gl"><div><b>${it[0]}</b>${it[1]}</div><div><b>Vorteil</b>${it[2]}</div><div><b>Nachteil</b>${it[3]}</div></div>`;
+}
+$('gm').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){gsel=+k.dataset.k;render()}});
+L.init(render);
+}
+</script>

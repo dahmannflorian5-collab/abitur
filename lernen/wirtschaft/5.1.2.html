@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Nominales und reales BIP · Lernseite Wirtschaft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lern.css">
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><a href="../../index.html#/f/wirtschaft/lb/5">‹ Zurück zur App</a><span></span><a href="#mehr">Alle Lernseiten</a></nav>
+<header class="band hero"><div class="in">
+<div class="crumb">Wirtschaft · LB 5 Wirtschaftspolitik · Volkswirtschaftliche Gesamtrechnung</div>
+<h1>Nominales und reales BIP</h1>
+<p class="lead">Das nominale BIP steigt auch dann, wenn nur die Preise steigen. Das reale BIP rechnet die Preissteigerung heraus und zeigt, ob wirklich mehr produziert wurde. Hier siehst du an einer Zeitreihe, wie weit beide auseinanderlaufen, und rechnest mit der Formel aus der Formelsammlung.</p>
+<div><span class="tag fs">Formelsammlung S. 5 und 6</span><span class="tag">Rechnen</span></div>
+</div></header>
+<section class="band"><div class="in">
+<h2>Kurz wiederholt</h2>
+<div class="gl">
+<div><b>nominales BIP</b>Alle Güter des Jahres zu den Preisen dieses Jahres. Steigt durch mehr Menge und durch höhere Preise.</div>
+<div><b>reales BIP</b>Dieselben Güter zu den Preisen eines Basisjahres. Steigt nur, wenn die Menge steigt.</div>
+<div><b>Preisindex</b>Preisniveau im Vergleich zum Basisjahr, das Basisjahr hat 100. Ein Index von 108 heißt: 8 % teurer als im Basisjahr.</div>
+<div><b>BIP-Deflator</b>Der Preisindex, mit dem man das BIP bereinigt. Er misst die Preise aller im Inland produzierten Güter, also auch Maschinen und Staatsleistungen. Der Verbraucherpreisindex (VPI) misst nur den Warenkorb der Haushalte.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Die Formeln</h2>
+<div class="f">BIP<sub>real</sub> = <span class="frac"><span>BIP<sub>nominal</sub></span><span>Preisindex</span></span> · 100<small>Formelsammlung S. 6. Der Preisindex bezieht sich auf das Basisjahr.</small></div>
+<div class="f">Inflationsrate in % = <span class="frac"><span>Preisindex im Berichtsjahr</span><span>Preisindex Vorjahr</span></span> · 100 − 100<small>Formelsammlung S. 5</small></div>
+<div class="f">Preisindex = <span class="frac"><span>BIP<sub>nominal</sub></span><span>BIP<sub>real</sub></span></span> · 100<small>Umgestellt. So bekommst du den Deflator, wenn beide BIP-Werte gegeben sind.</small></div>
+<div class="warn"><b>Stolperfalle:</b> Die Inflationsrate ist nicht die Differenz der Indexwerte. Von 105 auf 110 sind es 5 Punkte, aber 110 ÷ 105 · 100 − 100 = 4,76 %.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Zeitreihe zum Ausprobieren</h2>
+<p>Beispielwerte in Mrd. €, Basisjahr ist Jahr 1. Ändere das nominale BIP oder den Preisindex und schau, was mit dem realen BIP passiert.</p>
+<div class="scroll"><table class="stack" id="tb"><thead><tr><th>Jahr</th><th>BIP nominal</th><th>Preisindex</th><th>BIP real</th><th>Wachstum nominal</th><th>Inflation</th><th>Wachstum real</th></tr></thead><tbody></tbody></table></div>
+<svg id="ch" viewBox="0 0 640 280" role="img" aria-label="Linien nominales und reales BIP"></svg>
+<div class="out" id="o"></div>
+<div class="merk"><p>Faustregel: reales Wachstum ≈ nominales Wachstum − Inflationsrate.</p><p>Genau: (1 + nominal) ÷ (1 + Inflation) − 1. Bei kleinen Raten ist der Unterschied winzig, im Abi rechnest du mit der Formel aus der Formelsammlung.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Schritt für Schritt</h2>
+<p>Aufgabe: Das nominale BIP steigt von 4.000 auf 4.240 Mrd. €, der Preisindex von 104 auf 108. Wie hoch ist das reale Wachstum?</p>
+<ol class="steps">
+<li>Reales BIP Vorjahr: 4.000 ÷ 104 · 100 = 3.846,15 Mrd. €.</li>
+<li>Reales BIP Berichtsjahr: 4.240 ÷ 108 · 100 = 3.925,93 Mrd. €.</li>
+<li>Reales Wachstum: (3.925,93 − 3.846,15) ÷ 3.846,15 · 100 = 2,07 %.</li>
+<li>Gegenprobe: nominal 6,00 %, Inflation 108 ÷ 104 · 100 − 100 = 3,85 %. 6,00 − 3,85 = 2,15 %, die Faustregel liegt knapp daneben.</li>
+</ol>
+<div class="warn"><b>Stolperfalle:</b> Reales BIP nicht durch das Vorjahr teilen, sondern immer durch den Index des Jahres, zu dem das nominale BIP gehört.</div>
+<div class="abi"><b>Im Abi:</b> Meist eine Grafik oder Tabelle mit nominalen Werten und Preisindex. Gefragt ist, ob die Wirtschaft "wirklich" gewachsen ist, oder warum Medien von realem Wachstum sprechen. Antwort: weil Preissteigerungen sonst Wachstum vortäuschen.</div>
+</div></section>
+<section class="band" id="mehr"><div class="in">
+<h2>Geschafft?</h2>
+<p>Grün wird das Thema in der Lernampel, sobald du eine passende Abi-Aufgabe aus der App sauber gelöst hast. Die Teilaufgaben findest du beim Thema in der App.</p>
+<label class="chk"><input type="checkbox" id="ok"> Das kann ich jetzt erklären (merkt sich nur dieses Gerät)</label>
+<p style="margin-top:14px"><a href="../../index.html#/f/wirtschaft/lb/5">Zurück zu LB 5 in der App</a></p>
+<h2 style="margin-top:28px">Alle Lernseiten</h2>
+<h3>LB 1 Beschaffung von Produktionsfaktoren</h3><div class="more"><a href="1.0.1.html">Beschaffungsziele und Zielkonflikte</a><a href="1.1.0.html">Personalbedarf</a><a href="1.2.3.html">Optimale Bestellmenge</a><a href="1.3.1.html">Lagerkennzahlen</a></div><h3>LB 2 Leistungserstellung (Kosten- und Leistungsrechnung)</h3><div class="more"><a href="2.4.1.html">Maschinenstundensatz</a><a href="2.4.2.html">Kostenträgerzeitrechnung</a><a href="2.5.1.html">Plankostenrechnung und Abweichungen</a><a href="2.5.2.html">Kostenfunktionen</a></div><h3>LB 4 Finanzierung</h3><div class="more"><a href="4.0.0.html">Einzelunternehmen</a><a href="4.0.1.html">Personengesellschaften</a><a href="4.0.2.html">Kapitalgesellschaften</a><a href="4.0.3.html">Rechtsformwahl</a><a href="4.1.0.html">Organe</a><a href="4.1.1.html">Aktienarten</a><a href="4.1.2.html">Aktionärsrechte</a><a href="4.1.3.html">Kapitalerhöhung und Kurs</a><a href="4.2.0.html">Außenfinanzierung durch Einlagen</a><a href="4.2.1.html">Selbstfinanzierung</a><a href="4.2.2.html">Finanzierung aus Abschreibungen</a><a href="4.3.0.html">Kredite und Darlehen</a><a href="4.3.1.html">Lieferantenkredit und Kontokorrent</a><a href="4.3.2.html">Anleihe und Leasing</a><a href="4.3.3.html">Kreditsicherheiten</a><a href="4.4.0.html">Bilanz</a><a href="4.4.1.html">Kapitalstruktur</a><a href="4.4.2.html">Liquidität</a><a href="4.4.3.html">Rentabilität</a><a href="4.4.4.html">Leverage-Effekt</a></div><h3>LB 5 Wirtschaftspolitik</h3><div class="more"><a href="5.0.0.html">Kreislaufmodell</a><a href="5.0.1.html">Kreislaufaxiom</a><a href="5.1.0.html">Entstehung, Verwendung, Verteilung</a><a href="5.1.1.html">BIP, BNE, NNE, Volkseinkommen</a><a href="5.1.2.html" class="cur" aria-current="page">Nominales und reales BIP</a><a href="5.1.3.html">Wachstum, Pro-Kopf-Werte</a><a href="5.1.4.html">Grenzen des BIP</a><a href="5.2.0.html">Magisches Sechseck</a><a href="5.2.1.html">Zielbeziehungen</a><a href="5.3.0.html">Konjunkturzyklus</a><a href="5.3.1.html">Indikatoren</a><a href="5.3.2.html">Arbeitsmarkt</a><a href="5.4.0.html">Nachfrageorientiert</a><a href="5.4.1.html">Angebotsorientiert</a><a href="5.4.2.html">Verteilung</a><a href="5.5.0.html">Marktversagen</a><a href="5.5.1.html">Freihandel und Protektionismus</a></div><h3>LB 6 Geldtheorie und Geldpolitik</h3><div class="more"><a href="6.0.0.html">Funktionen und Arten</a><a href="6.0.1.html">Geldmengen</a><a href="6.0.2.html">Geldschöpfung</a><a href="6.1.0.html">Binnenwert und Kaufkraft</a><a href="6.1.1.html">Preisindex</a><a href="6.1.2.html">Ursachen und Arten</a><a href="6.1.3.html">Folgen</a><a href="6.1.4.html">Verkehrsgleichung</a><a href="6.2.0.html">Wechselkurs</a><a href="6.2.1.html">Wirkung auf Außenhandel</a><a href="6.3.0.html">Aufbau und Ziele</a><a href="6.3.1.html">Offenmarktgeschäfte</a><a href="6.3.2.html">Ständige Fazilitäten</a><a href="6.3.3.html">Mindestreserve</a><a href="6.3.4.html">Wirkung der Geldpolitik</a></div>
+</div></section>
+<script src="../lern.js"></script>
+<script>
+{
+const {$,num}=L;
+const D=[[4000,100],[4140,102],[4240,104.5],[4350,109.8],[4510,113.4],[4680,116.0]];
+const tb=$('tb').tBodies[0];
+tb.innerHTML=D.map((r,i)=>`<tr><td>Jahr ${i+1}</td><td><input type="number" id="n${i}" value="${r[0]}" step="10" style="width:7em"></td><td><input type="number" id="p${i}" value="${r[1]}" step="0.1" style="width:6em" ${i===0?'readonly':''}></td><td id="r${i}"></td><td id="gn${i}"></td><td id="in${i}"></td><td id="gr${i}"></td></tr>`).join('');
+function render(){
+const n=D.map((_,i)=>L.val('n'+i)),p=D.map((_,i)=>L.val('p'+i)||100),r=n.map((x,i)=>x/p[i]*100);
+r.forEach((x,i)=>{$('r'+i).textContent=num(x,1);if(i){$('gn'+i).textContent=num((n[i]-n[i-1])/n[i-1]*100,2)+' %';$('in'+i).textContent=num(p[i]/p[i-1]*100-100,2)+' %';const g=(r[i]-r[i-1])/r[i-1]*100;$('gr'+i).innerHTML=`<b style="color:${g<0?'var(--red)':'var(--emd)'}">${num(g,2)} %</b>`}else{['gn','in','gr'].forEach(k=>$(k+i).textContent='–')}});
+const lo=Math.floor(Math.min(...r,...n)*0.98/100)*100,hi=Math.ceil(Math.max(...r,...n)*1.01/100)*100,X=i=>60+i*(560/(D.length-1)),Y=L.scale(lo,hi,240,20);
+let s='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;s+=`<line x1="60" x2="620" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="54" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${num(v,0)}</text>`}
+const line=(a,c,dash)=>`<polyline points="${a.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3" ${dash?'stroke-dasharray="6 4"':''}/>`+a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}"/>`).join('');
+s+=`<polygon points="${n.map((v,i)=>X(i)+','+Y(v)).join(' ')} ${r.map((v,i)=>X(i)+','+Y(v)).reverse().join(' ')}" fill="var(--pk)" opacity=".6"/>`;
+s+=line(n,'var(--pkt)')+line(r,'var(--em)',1);
+D.forEach((_,i)=>s+=`<text x="${X(i)}" y="262" text-anchor="middle" font-size="11" fill="var(--mut)">Jahr ${i+1}</text>`);
+const L5=D.length-1;s+=`<text x="${X(L5)-6}" y="${Y(n[L5])-10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--pkt)">nominal</text><text x="${X(L5)-6}" y="${Y(r[L5])+20}" text-anchor="end" font-size="12" font-weight="700" fill="var(--emd)">real</text>`;
+s+=`<text x="${(X(L5-1)+X(L5))/2-30}" y="${(Y(n[L5-1])+Y(r[L5-1]))/2+4}" text-anchor="middle" font-size="11" fill="var(--pkt)">Preiseffekt</text>`;
+$('ch').innerHTML=s;
+const gN=(n[L5]-n[0])/n[0]*100,gR=(r[L5]-r[0])/r[0]*100;
+$('o').innerHTML=`<div><small>nominal Jahr 1 bis ${D.length}</small><b>+${num(gN,1)} %</b></div><div><small>Preise Jahr 1 bis ${D.length}</small><b>+${num(p[L5]-100,1)} %</b></div><div class="hi"><small>real Jahr 1 bis ${D.length}</small><b>${gR>=0?'+':''}${num(gR,1)} %</b></div>`;
+}
+L.init(render);
+}
+</script>
+
+</body>
+</html>

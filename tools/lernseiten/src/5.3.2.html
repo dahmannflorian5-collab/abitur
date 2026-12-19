@@ -1,0 +1,86 @@
+<!--lead:Hier geht es um drei Dinge: die Arbeitslosenquote aus der Formelsammlung, die Arten von Arbeitslosigkeit mit ihren Ursachen und den Mindestlohn als Staatseingriff, den du im Abi in einer Marktgrafik zeigen musst.-->
+<!--tags:Formelsammlung S. 5|Grafik|Mindestlohn-->
+
+<section class="band"><div class="in">
+<h2>Begriffe</h2>
+<div class="gl">
+<div><b>Erwerbspersonen</b>Alle, die arbeiten oder Arbeit suchen: Erwerbstätige + Erwerbslose bzw. registrierte Arbeitslose.</div>
+<div><b>registrierte Arbeitslose</b>Bei der Agentur für Arbeit gemeldet, ohne Beschäftigung oder unter 15 Stunden pro Woche, sofort verfügbar.</div>
+<div><b>stille Reserve</b>Menschen, die arbeiten würden, aber nicht gemeldet sind, etwa weil sie aufgegeben haben. Sie fehlen in der Quote.</div>
+<div><b>Unterbeschäftigung</b>Arbeitslose plus Menschen in Maßnahmen (Weiterbildung, Ein-Euro-Jobs). Zeigt ein ehrlicheres Bild.</div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Arbeitslosenquote rechnen</h2>
+<div class="f">Arbeitslosenquote in % = <span class="frac"><span>registrierte Arbeitslose</span><span>Erwerbspersonen</span></span> · 100<small>Formelsammlung S. 5. Die Bundesagentur rechnet meist mit allen zivilen Erwerbspersonen.</small></div>
+<div class="ctl">
+<div><label for="al">registrierte Arbeitslose (Mio.)</label><input type="number" id="al" value="2.95" step="0.01"></div>
+<div><label for="et">Erwerbstätige (Mio.)</label><input type="number" id="et" value="44.0" step="0.1"></div>
+<div><label for="sr">stille Reserve (Mio.)</label><input type="number" id="sr" value="0.8" step="0.1"></div>
+</div>
+<svg id="qb" viewBox="0 0 640 120" role="img" aria-label="Erwerbspersonen aufgeteilt"></svg>
+<div class="out" id="o1"></div>
+<div class="warn"><b>Stolperfalle:</b> Im Nenner stehen die Erwerbspersonen, nicht die Erwerbstätigen und nicht die Einwohner. Wer durch Erwerbstätige teilt, bekommt eine zu hohe Quote.</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Arten der Arbeitslosigkeit</h2>
+<p>Tippe auf eine Art, um Ursache, Beispiel und passende Gegenmaßnahme zu sehen.</p>
+<div class="seg" data-g="a" data-d="k"><button data-v="f">friktionell</button><button data-v="s">saisonal</button><button data-v="k">konjunkturell</button><button data-v="st">strukturell</button></div>
+<div class="two">
+<svg id="ar" viewBox="0 0 320 240" role="img" aria-label="Anteil der Arten, schematisch"></svg>
+<div id="ad"></div>
+</div>
+<div class="merk"><p>Friktionell und saisonal gibt es immer, sie bilden die Sockelarbeitslosigkeit. Konjunkturelle Arbeitslosigkeit bekämpft man mit Konjunkturpolitik. Strukturelle braucht Bildung, Umschulung und Mobilität, Konjunkturprogramme helfen dort kaum.</p></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Mindestlohn in der Marktgrafik</h2>
+<p>Der gesetzliche Mindestlohn beträgt seit 1. Januar 2026 13,90 € brutto je Stunde und steigt zum 1. Januar 2027 auf 14,60 €. Im Modell ist er ein Mindestpreis auf dem Arbeitsmarkt. Liegt er über dem Gleichgewichtslohn, bieten mehr Menschen Arbeit an, als Unternehmen nachfragen.</p>
+<div class="ctl">
+<div><label for="ml">Mindestlohn (€/h)</label><input type="range" id="ml" min="10" max="18" step="0.1" value="13.9"></div>
+<div><label for="ge">Gleichgewichtslohn im Modell (€/h)</label><input type="range" id="ge" min="10" max="17" step="0.1" value="12.5"></div>
+</div>
+<svg id="mk" viewBox="0 0 640 340" role="img" aria-label="Arbeitsmarkt mit Mindestlohn"></svg>
+<div class="out" id="o2"></div>
+<div class="two">
+<div><h3>Kritik (neoklassisch)</h3><ul><li>Lohn über dem Gleichgewicht: Nachfrage nach Arbeit sinkt, besonders bei einfachen Tätigkeiten.</li><li>Kosten steigen, Preise steigen, vor allem in Gastronomie, Friseurhandwerk, Landwirtschaft.</li><li>Ausweichen in Schwarzarbeit oder Minijobs mit weniger Stunden.</li></ul></div>
+<div><h3>Befürwortung (nachfrageorientiert)</h3><ul><li>Mehr Einkommen bei Geringverdienern, die fast alles ausgeben: Konsum und Nachfrage steigen.</li><li>Weniger Aufstocker, der Staat spart Transfers.</li><li>Bei Marktmacht der Arbeitgeber (Monopson) kann ein Mindestlohn sogar Beschäftigung erhöhen.</li></ul></div>
+</div>
+<div class="law"><b>§ 1 Abs. 1 Mindestlohngesetz (sinngemäß)</b><p>Jede Arbeitnehmerin und jeder Arbeitnehmer hat Anspruch auf Zahlung eines Arbeitsentgelts mindestens in Höhe des Mindestlohns durch den Arbeitgeber.</p><small>Die Höhe schlägt alle zwei Jahre die Mindestlohnkommission vor, die Bundesregierung setzt sie per Verordnung fest.</small></div>
+<div class="warn"><b>Stolperfalle:</b> Marktkonform oder marktkonträr? Ein Mindestlohn setzt den Preismechanismus außer Kraft und ist damit marktkonträr. Marktkonform wären Eingriffe, die über Angebot oder Nachfrage wirken und den Preis frei lassen, etwa Lohnzuschüsse oder Weiterbildung.</div>
+<div class="abi"><b>Im Abi:</b> 2016-17 B 2.7 und 2.8 (Vor- und Nachteile, marktkonform oder marktkonträr), 2019-20 A 5 (Karikatur Mindestlohn), 2024-25 B 3.4 ("stellen Sie den Eingriff in einer Marktgrafik dar"). Die Grafik oben ist genau diese Marktgrafik: Lohn nach oben, Arbeitsmenge nach rechts, Mindestlohn als waagerechte Linie über dem Gleichgewicht.</div>
+</div></section>
+
+<script>
+{
+const {$,num}=L;
+const AR={f:['friktionell (Sucharbeitslosigkeit)','Zeit zwischen zwei Jobs: Kündigung, Umzug, Berufsstart. Die Stelle gibt es, die Suche dauert.','Absolventin sucht drei Monate nach dem Studium.','bessere Vermittlung, Jobbörsen, Transparenz','var(--em)',18],s:['saisonal','Jahreszeit oder Wetter: Bau und Landwirtschaft im Winter, Tourismus außerhalb der Saison.','Dachdecker im Januar.','Saison-Kurzarbeitergeld, Winterbau-Förderung','var(--card)',12],k:['konjunkturell','Zu wenig Nachfrage im Abschwung. Unternehmen produzieren weniger und brauchen weniger Personal. Betrifft viele Branchen zugleich.','Zulieferer entlässt in der Rezession.','antizyklische Fiskalpolitik, Kurzarbeitergeld, Zinssenkung','var(--pk)',30],st:['strukturell','Wandel der Wirtschaft: Branchen schrumpfen (Kohle, Verbrenner-Zulieferer), Regionen fallen zurück, Technik ersetzt Arbeit, Qualifikation passt nicht zur Nachfrage (Mismatch).','Bergmann in der Lausitz nach dem Kohleausstieg.','Umschulung, Weiterbildung, Strukturförderung, Mobilität','var(--yel)',40]};
+function render(){
+const al=L.val('al'),et=L.val('et'),sr=L.val('sr'),ep=al+et,q=al/(ep||1)*100,q2=(al+sr)/((ep+sr)||1)*100,S=600/((ep+sr)||1);
+$('qb').innerHTML=`<rect x="20" y="20" width="${et*S}" height="44" rx="4" fill="var(--em)"/><text x="${20+et*S/2}" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#04140d">Erwerbstätige ${num(et,1)} Mio.</text><rect x="${20+et*S}" y="20" width="${al*S}" height="44" fill="var(--red)"/><rect x="${20+ep*S}" y="20" width="${sr*S}" height="44" fill="var(--red)" opacity=".35"/><text x="${20+et*S}" y="84" font-size="12" fill="var(--red)" text-anchor="end">Arbeitslose ${num(al,2)} Mio. ▲</text><text x="620" y="104" font-size="12" fill="var(--mut)" text-anchor="end">stille Reserve ${num(sr,1)} Mio. (nicht in der Quote) ▲</text><line x1="20" x2="${20+ep*S}" y1="12" y2="12" stroke="var(--ink)"/><text x="20" y="9" font-size="11" fill="var(--ink)">Erwerbspersonen ${num(ep,2)} Mio.</text>`;
+$('o1').innerHTML=`<div><small>Erwerbspersonen</small><b>${num(ep,2)} Mio.</b></div><div class="hi"><small>Arbeitslosenquote</small><b>${num(q,2)} %</b></div><div><small>mit stiller Reserve</small><b>${num(q2,2)} %</b></div><div><small>falsch: durch Erwerbstätige</small><b>${num(al/(et||1)*100,2)} %</b></div>`;
+const a=AR[L.state.a];let s='',ang=-90;Object.entries(AR).forEach(([k,v])=>{const a0=ang*Math.PI/180,a1=(ang+v[5]*3.6)*Math.PI/180,R=k===L.state.a?96:88,c=[160,112],big=v[5]>50?1:0;s+=`<path data-a="${k}" d="M${c[0]},${c[1]} L${c[0]+R*Math.cos(a0)},${c[1]+R*Math.sin(a0)} A${R},${R} 0 ${big} 1 ${c[0]+R*Math.cos(a1)},${c[1]+R*Math.sin(a1)} Z" fill="${v[4]}" stroke="${k===L.state.a?'var(--ink)':'var(--bg)'}" stroke-width="${k===L.state.a?3:2}" style="cursor:pointer"/>`;const am=(ang+v[5]*1.8)*Math.PI/180;s+=`<text x="${c[0]+62*Math.cos(am)}" y="${c[1]+62*Math.sin(am)+4}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" pointer-events="none">${v[0].split(' ')[0]}</text>`;ang+=v[5]*3.6});
+s+=`<text x="160" y="234" text-anchor="middle" font-size="10" fill="var(--mut)">Anteile nur schematisch</text>`;$('ar').innerHTML=s;
+$('ad').innerHTML=`<h3 style="margin-top:0">${a[0]}</h3><div class="gl"><div><b>Ursache</b>${a[1]}</div><div><b>Beispiel</b>${a[2]}</div><div><b>Gegenmaßnahme</b>${a[3]}</div></div>`;
+// Arbeitsmarkt: Nachfrage N(w)=a-b w, Angebot A(w)=c+d w, Gleichgewicht bei ge, Menge 30 Mio
+const ml=L.val('ml'),ge=L.val('ge'),qe=30,b=2.2,d=1.6,Nq=w=>qe-b*(w-ge),Aq=w=>qe+d*(w-ge);
+const X=L.scale(10,46,60,620),Y=L.scale(8,20,300,20);let m='';
+for(let w=8;w<=20;w+=2)m+=`<line x1="60" x2="620" y1="${Y(w)}" y2="${Y(w)}" stroke="var(--line)"/><text x="52" y="${Y(w)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${w} €</text>`;
+const seg=(fq,c,lab,wl)=>{const w0=8,w1=20;return `<line x1="${X(fq(w0))}" y1="${Y(w0)}" x2="${X(fq(w1))}" y2="${Y(w1)}" stroke="${c}" stroke-width="3.5"/><text x="${X(fq(wl))+10}" y="${Y(wl)+4}" font-size="13" font-weight="700" fill="${c}">${lab}</text>`};
+m+=seg(Aq,'var(--em)','Angebot an Arbeit (Haushalte)',8.8)+seg(Nq,'var(--pkt)','Nachfrage nach Arbeit (Unternehmen)',19.3);
+m+=`<circle cx="${X(qe)}" cy="${Y(ge)}" r="6" fill="var(--ink)"/><text x="${X(qe)-12}" y="${Y(ge)+18}" text-anchor="end" font-size="12" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">Gleichgewicht ${num(ge,2)} €</text>`;
+const bind=ml>ge;
+m+=`<line x1="60" x2="620" y1="${Y(ml)}" y2="${Y(ml)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="${bind?'':'6 5'}"/><text x="616" y="${Y(ml)-8}" text-anchor="end" font-size="13" font-weight="700" fill="var(--red)">Mindestlohn ${num(ml,2)} €</text>`;
+if(bind){const n=Nq(ml),a2=Aq(ml);m+=`<rect x="${X(n)}" y="${Y(ml)}" width="${X(a2)-X(n)}" height="10" fill="var(--red)" opacity=".35"/><text x="${(X(n)+X(a2))/2}" y="${Y(ml)-10}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">Angebotsüberhang = Arbeitslosigkeit</text><line x1="${X(n)}" x2="${X(n)}" y1="${Y(ml)}" y2="300" stroke="var(--pkt)" stroke-dasharray="3 3"/><line x1="${X(a2)}" x2="${X(a2)}" y1="${Y(ml)}" y2="300" stroke="var(--em)" stroke-dasharray="3 3"/>`;
+$('o2').innerHTML=`<div><small>nachgefragte Arbeit</small><b>${num(n,1)} Mio.</b></div><div><small>angebotene Arbeit</small><b>${num(a2,1)} Mio.</b></div><div class="hi"><small>Überhang im Modell</small><b>${num(a2-n,1)} Mio.</b></div>`}
+else $('o2').innerHTML=`<div class="hi"><small>Mindestlohn unter dem Gleichgewicht</small><b>wirkungslos</b></div><div><small>Beschäftigung</small><b>${num(qe,1)} Mio.</b></div>`;
+m+=`<text x="620" y="325" text-anchor="end" font-size="12" fill="var(--mut)">Arbeitsmenge (Mio. Personen, Modell) →</text><text x="62" y="14" font-size="12" fill="var(--mut)">↑ Lohn je Stunde</text>`;
+for(let k=10;k<=46;k+=6)m+=`<text x="${X(k)}" y="312" text-anchor="middle" font-size="10" fill="var(--mut)">${k}</text>`;
+$('mk').innerHTML=m;
+}
+$('ar').addEventListener('click',e=>{const p=e.target.closest('[data-a]');if(p){L.state.a=p.dataset.a;document.querySelectorAll('.seg[data-g="a"] button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===L.state.a)));render()}});
+L.init(render);
+}
+</script>
