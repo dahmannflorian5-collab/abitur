@@ -80,6 +80,9 @@ async function loadState(fach){
   p.data.forEach(r=>S.prog[r.aufgabe]=r);
   n.data.forEach(r=>S.lbn[r.lb]=r);
   a.data.forEach(r=>S.ampel[r.thema]=r.status);
+  S.tags={};
+  if(fach==='wirtschaft'){const g=await sb.from('abi_aufgaben_tags').select('task_id,key,quelle').eq('fach',fach);
+    if(!g.error)(g.data||[]).forEach(r=>(S.tags[r.task_id]=S.tags[r.task_id]||[]).push({key:r.key,quelle:r.quelle}))}
   return S;
 }
 const pr=id=>S.prog[id]||{done:false,note:''};
@@ -271,6 +274,17 @@ function umTaskHTML(d,t,um){
   if(!own.length&&!lsg)return'';
   return `<div class="panel umt"><h3>Im Unterricht nachlesen</h3><p class="anl">${own.length?lab+'. Öffnet direkt auf der passenden Seite.':''}</p>${own.map(r=>`<div class="umrow">${umLink(r,'umlink big')}${r.h?`<small>${esc(r.h)}</small>`:''}</div>`).join('')}${lsg&&umDoc(lsg)?`<div class="row" style="margin-top:10px"><a class="btn" href="#" data-um="${esc(lsg)}" data-pg="1">${esc(umDoc(lsg).t)}</a></div>`:''}</div>`;
 }
+/* Themen-Tags je Abituraufgabe (Vorschläge aus aufgaben_tags.json, korrigierbar; Tabelle abi_aufgaben_tags) */
+function themaOf(d,k){const [l,b,i]=k.split('.').map(Number);const B=((d.lb(l)||{}).blocks||[])[b];return B&&B.items[i]?{l,it:B.items[i],lbn:(d.lb(l)||{}).name}:null}
+function tagsHTML(d,t,um,id){
+  if(id!=='wirtschaft'||!S.tags)return'';
+  const own=(S.tags[t.id]||[]).map(x=>({...x,th:themaOf(d,x.key)})).filter(x=>x.th);
+  const have=new Set(own.map(x=>x.key));
+  let opts='';(d.lbs||[]).forEach(L=>{const o=(L.blocks||[]).map((B,bi)=>B.items.map((it,ii)=>{const k=`${L.n}.${bi}.${ii}`;return have.has(k)?'':`<option value="${k}">${esc(k)} ${esc(it.n)}</option>`}).join('')).join('');if(o)opts+=`<optgroup label="LB ${L.n}">${o}</optgroup>`});
+  return `<div class="panel tagp"><h3>Themen dieser Aufgabe</h3><p class="anl">Automatisch vorgeschlagen, nicht geprüft. Falsche Tags kannst du entfernen und eigene ergänzen.</p>
+  ${own.length?own.map(x=>`<div class="tagrow"><a class="pill c" style="--c:${(d.lb(x.th.l)||{}).col||'#6a8dff'};text-decoration:none" href="${href('f',id,'lb',x.th.l)}" title="Zur Themenliste in LB ${x.th.l}">${esc(x.key)} · ${esc(x.th.it.n)}</a><span class="pill">${x.quelle==='auto'?'Vorschlag':'eigen'}</span><button class="btn" data-act="tagdel" data-t="${esc(t.id)}" data-k="${esc(x.key)}" type="button" aria-label="Tag entfernen">Entfernen</button>${um?umRefsHTML((um.themen||{})[x.key],'Verweise'):''}</div>`).join(''):'<p style="color:var(--mut);margin:6px 0">Noch keine Themen zugeordnet.</p>'}
+  <div class="row" style="margin-top:10px"><select id="tagsel" aria-label="Thema ergänzen"><option value="">Thema ergänzen …</option>${opts}</select><button class="btn" data-act="tagadd" data-t="${esc(t.id)}" type="button">Hinzufügen</button></div></div>`;
+}
 async function viewTask(id,tid){
   const d=await loadFach(id);await loadState(id);const t=d.byId[tid];if(!t)return await viewFach(id);const um=await loadUM(id);
   const m=d.byId[t.main];const p=pr(t.id);const lbs=d.lbOf(t);const c=(d.lb(lbs[0])||{}).col||'#6a8dff';
@@ -281,6 +295,7 @@ async function viewTask(id,tid){
   <div class="panel"><div class="ft">${fmtText(t.text)}</div>${d.pdfonly?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Formeln, Grafiken und Tabellen fehlen in diesem Text. Die vollständige Aufgabe steht im PDF.</p>':t.ws?'<p style="color:var(--warn);font-size:13px;margin:12px 0 0">Zu dieser Aufgabe gehört eine Grafik oder Tabelle. Sie steht nur im PDF.</p>':''}</div>
   ${anhangHTML(d,t)}
   ${umTaskHTML(d,t,um)}
+  ${tagsHTML(d,t,um,id)}
   ${nachHTML(d,t)}
   <div class="row"><a class="btn pri" target="_blank" rel="noopener" data-pv="${esc(d.pdfs[t.y])}" data-pg="${t.page}" href="${esc(d.pdfs[t.y])}#page=${t.page}">Prüfung als PDF öffnen (Seite ${t.page})</a>${(d.lsg||{})[t.y]?`<a class="btn" target="_blank" rel="noopener" data-pv="${esc(d.lsg[t.y])}" href="${esc(d.lsg[t.y])}">${esc(d.lsgname||'Lösung')} als PDF</a>`:''}<button class="btn" data-act="toggledone" data-id="${esc(t.id)}" type="button">${p.done?'Als offen markieren':'Als gelöst markieren'}</button>
   <span class="grow"></span><span class="timer" id="tm" data-sec="${tmin(t)*60}">${tmin(t)}:00</span><button class="btn" id="tmb" type="button">Zeit starten</button></div>
@@ -370,6 +385,11 @@ document.addEventListener('click',async ev=>{
   if(a==='toggledone'){await setProg(b.dataset.id,{done:!pr(b.dataset.id).done});render();return}
   if(a==='random'){const d=D[S.fach];const n=+b.dataset.lb||0;const L=(n?d.lbT[n]:d.T).filter(t=>!pr(t.id).done);
     if(!L.length)return toast('Alles gelöst, stark.');const t=L[Math.floor(Math.random()*L.length)];location.hash=href('f',S.fach,'a',enc(t.id));return}
+  if(a==='tagdel'){const {error}=await sb.from('abi_aufgaben_tags').delete().eq('fach',S.fach).eq('task_id',b.dataset.t).eq('key',b.dataset.k);
+    if(error)return toast('Entfernen fehlgeschlagen');S.tags[b.dataset.t]=(S.tags[b.dataset.t]||[]).filter(x=>x.key!==b.dataset.k);render();return}
+  if(a==='tagadd'){const k=($('#tagsel')||{}).value;if(!k)return toast('Erst ein Thema wählen.');
+    const {error}=await sb.from('abi_aufgaben_tags').upsert({user_id:user.id,fach:S.fach,task_id:b.dataset.t,key:k,quelle:'manuell'},{onConflict:'user_id,fach,task_id,key'});
+    if(error)return toast('Speichern fehlgeschlagen');(S.tags[b.dataset.t]=S.tags[b.dataset.t]||[]).push({key:k,quelle:'manuell'});render();return}
   if(a==='neweigene'){const {data,error}=await sb.from('abi_eigene').insert({fach:S.fach,lb:+b.dataset.lb,titel:'Neue Aufgabe'}).select().single();
     if(error)return toast('Anlegen fehlgeschlagen');S.eigene.push(data);location.hash=href('f',S.fach,'e',data.id);return}
   if(a==='eigdone'){const e=S.eigene.find(x=>x.id===b.dataset.id);e.done=!e.done;await sb.from('abi_eigene').update({done:e.done}).eq('id',e.id);render();return}
